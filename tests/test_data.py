@@ -22,6 +22,10 @@ class T(unittest.TestCase):
                      'オイカワ':'コイ科','ヤマカガシ':'ナミヘビ科','ヤマセミ':'カワセミ科','ニホンカモシカ':'ウシ科','カワネズミ':'トガリネズミ科','ラッコ':'イタチ科'}.items(): self.assertEqual(line(s)[1], f)
     def test_homonyms(self):  # 同じ綴りの別分類群と取り違えていないか
         self.assertIn('脊索動物', line('脊椎動物')); self.assertEqual(line('カワゲラ目')[1], '昆虫綱'); self.assertIn('カワゲラ目', line('カワゲラ科'))
+    def test_checklist(self):
+        for x in D:
+            if x['rank'] == '種' and x['ja'] != 'ニワトリ' and {'鳥綱', '両生綱', 'カメ目', '有鱗目'} & set(line(x['ja'])): self.assertIn('checked', x, x['ja'])
+        self.assertEqual(J['ニホンスッポン']['sci'], 'Pelodiscus japonicus'); self.assertIn('Astur gentilis', J['オオタカ']['alt'])
     def test_db(self):
         with tempfile.TemporaryDirectory() as t:
             p = Path(t)/'x.sqlite'; self.assertEqual(make_db.build(p), len(D)); c = sqlite3.connect(p)

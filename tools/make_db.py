@@ -8,13 +8,13 @@ def build(path=R/'db/keitou.sqlite'):
     con = sqlite3.connect(path)
     con.executescript('''
     CREATE TABLE taxon(id INTEGER PRIMARY KEY, parent_id INTEGER REFERENCES taxon(id), rank TEXT NOT NULL,
-      ja TEXT NOT NULL, sci TEXT NOT NULL, note TEXT NOT NULL, alt TEXT NOT NULL, ncbi_family TEXT, pos INTEGER NOT NULL);
+      ja TEXT NOT NULL, sci TEXT NOT NULL, note TEXT NOT NULL, alt TEXT NOT NULL, ncbi_family TEXT, checked TEXT, pos INTEGER NOT NULL);
     CREATE INDEX taxon_parent ON taxon(parent_id, pos);
     CREATE TABLE closure(ancestor INTEGER NOT NULL, descendant INTEGER NOT NULL, depth INTEGER NOT NULL,
       PRIMARY KEY(ancestor, descendant)) WITHOUT ROWID;
     CREATE INDEX closure_desc ON closure(descendant, depth);''')
     for n, r in enumerate(rows):
-        con.execute('INSERT INTO taxon VALUES(?,?,?,?,?,?,?,?,?)', (r['id'], r['parent'], r['rank'], r['ja'], r['sci'], r['note'], '/'.join(r.get('alt', [])), r.get('ncbi_family'), n))
+        con.execute('INSERT INTO taxon VALUES(?,?,?,?,?,?,?,?,?,?)', (r['id'], r['parent'], r['rank'], r['ja'], r['sci'], r['note'], '/'.join(r.get('alt', [])), r.get('ncbi_family'), r.get('checked'), n))
         a, d = r['id'], 0
         while a is not None: con.execute('INSERT INTO closure VALUES(?,?,?)', (a, r['id'], d)); a, d = parent[a], d + 1
     con.commit(); con.close(); return len(rows)

@@ -44,6 +44,14 @@ out = list(G.values()) + S
 ids = [x['id'] for x in out]
 if len(ids) != len(set(ids)): bad.append(('dup', [i for i in ids if ids.count(i) > 1]))
 for x in out: x['parent'] = next((i for i in lin[x['id']][1:] if i in G), None)
+SRC = {'H': '日本産爬虫両生類標準和名リスト（2026年7月2日版）', 'B': '日本鳥類目録 改訂第8版（準拠リストで照合）'}
+J, P = {x['ja']: x for x in S}, {x['id']: x for x in out}
+for ja, sci, fam, src in rows('checklist.psv'):  # 学名は目録を優先し、NCBIの学名は別名に回す
+    x = J.get(ja)
+    if not x: bad.append(('checklist', ja)); continue
+    if P[x['parent']]['ja'] != fam: bad.append(('科の不一致', ja, P[x['parent']]['ja'], fam))
+    if sci != x['sci']: x['alt'] = [x['sci']] + [a for a in x['alt'] if a != sci]; x['sci'] = sci
+    x['checked'] = SRC[src]
 if bad: print(*bad, sep='\n'); sys.exit('未解決の項目があります')
 (R/'docs/taxa.json').write_text('[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in out) + '\n]\n', 'utf8')
 print('ncbi-taxon-db', version('ncbi-taxon-db'), 'groups', len(G), 'species', len(S))
