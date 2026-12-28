@@ -1,0 +1,834 @@
+{
+"Bacteria": [
+"細菌界",
+""
+],
+"Cyanobacteriota": [
+"藍色細菌門（藍藻門）",
+""
+],
+"Cyanophyceae": [
+"藍藻綱",
+""
+],
+"Nostocales": [
+"ネンジュモ目",
+""
+],
+"Chromista": [
+"クロミスタ界",
+"褐藻を植物界に入れる図鑑もあり、扱いは分かれる"
+],
+"Ochrophyta": [
+"不等毛植物門（オクロ植物門）",
+""
+],
+"Animalia": [
+"動物界",
+""
+],
+"Cnidaria": [
+"刺胞動物門",
+""
+],
+"Mollusca": [
+"軟体動物門",
+""
+],
+"Arthropoda": [
+"節足動物門",
+""
+],
+"Arachnida": [
+"クモ綱",
+""
+],
+"Malacostraca": [
+"軟甲綱",
+""
+],
+"Insecta": [
+"昆虫綱",
+""
+],
+"Chordata": [
+"脊索動物門",
+""
+],
+"Actinopterygii": [
+"条鰭綱",
+""
+],
+"Amphibia": [
+"両生綱",
+""
+],
+"Reptilia": [
+"爬虫綱",
+""
+],
+"Aves": [
+"鳥綱",
+""
+],
+"Mammalia": [
+"哺乳綱",
+""
+],
+"Plantae": [
+"植物界",
+""
+],
+"Tracheophyta": [
+"維管束植物門",
+""
+],
+"Anthozoa": [
+"花虫綱",
+""
+],
+"Actiniaria": [
+"イソギンチャク目",
+""
+],
+"Scyphozoa": [
+"鉢虫綱",
+""
+],
+"Semaeostomeae": [
+"旗口クラゲ目",
+""
+],
+"Platyhelminthes": [
+"扁形動物門",
+""
+],
+"Rhabditophora": [
+"有棒状体綱",
+"以前は渦虫綱とされた"
+],
+"Tricladida": [
+"三岐腸目",
+""
+],
+"Annelida": [
+"環形動物門",
+""
+],
+"Clitellata": [
+"環帯綱",
+"以前はミミズを貧毛綱、ヒルをヒル綱と分けた"
+],
+"Crassiclitellata": [
+"厚環帯目",
+"図鑑ではナガミミズ目とするものがある"
+],
+"Gastropoda": [
+"腹足綱",
+""
+],
+"Architaenioglossa": [
+"原始紐舌目",
+""
+],
+"Stylommatophora": [
+"柄眼目",
+""
+],
+"Bivalvia": [
+"二枚貝綱",
+""
+],
+"Venerida": [
+"マルスダレガイ目",
+""
+],
+"Ostreida": [
+"カキ目",
+""
+],
+"Cephalopoda": [
+"頭足綱",
+""
+],
+"Octopoda": [
+"タコ目（八腕形目）",
+""
+],
+"Myopsida": [
+"閉眼目",
+"図鑑ではツツイカ目閉眼亜目とするものがある"
+],
+"Oegopsida": [
+"開眼目",
+"図鑑ではツツイカ目開眼亜目とするものがある"
+],
+"Araneae": [
+"クモ目",
+""
+],
+"Merostomata": [
+"節口綱",
+""
+],
+"Xiphosura": [
+"カブトガニ目（剣尾目）",
+""
+],
+"Chilopoda": [
+"ムカデ綱",
+""
+],
+"Scolopendromorpha": [
+"オオムカデ目",
+""
+],
+"Decapoda": [
+"十脚目",
+""
+],
+"Isopoda": [
+"等脚目",
+""
+],
+"Branchiopoda": [
+"鰓脚綱",
+""
+],
+"Notostraca": [
+"カブトエビ目（背甲目）",
+""
+],
+"Diplostraca": [
+"双殻目",
+"図鑑では枝角目（ミジンコ目）とするものが多い"
+],
+"Odonata": [
+"トンボ目",
+""
+],
+"Orthoptera": [
+"バッタ目",
+""
+],
+"Mantodea": [
+"カマキリ目",
+""
+],
+"Hemiptera": [
+"カメムシ目",
+""
+],
+"Coleoptera": [
+"コウチュウ目",
+""
+],
+"Lepidoptera": [
+"チョウ目",
+""
+],
+"Hymenoptera": [
+"ハチ目",
+""
+],
+"Diptera": [
+"ハエ目",
+""
+],
+"Neuroptera": [
+"アミメカゲロウ目",
+""
+],
+"Echinodermata": [
+"棘皮動物門",
+""
+],
+"Asteroidea": [
+"ヒトデ綱",
+""
+],
+"Forcipulatida": [
+"マヒトデ目",
+""
+],
+"Holothuroidea": [
+"ナマコ綱",
+""
+],
+"Aspidochirotida": [
+"楯手目",
+"マナマコをSynallactida（和名未定）に移す説がある"
+],
+"Ascidiacea": [
+"ホヤ綱",
+""
+],
+"Stolidobranchia": [
+"マボヤ目（壁性目）",
+""
+],
+"Hyperoartia": [
+"ヤツメウナギ綱",
+"図鑑では頭甲綱とするものもある"
+],
+"Petromyzontiformes": [
+"ヤツメウナギ目",
+""
+],
+"Chondrichthyes": [
+"軟骨魚綱",
+""
+],
+"Myliobatiformes": [
+"トビエイ目",
+""
+],
+"Carcharhiniformes": [
+"メジロザメ目",
+""
+],
+"Cypriniformes": [
+"コイ目",
+""
+],
+"Siluriformes": [
+"ナマズ目",
+""
+],
+"Osmeriformes": [
+"キュウリウオ目",
+""
+],
+"Salmoniformes": [
+"サケ目",
+""
+],
+"Beloniformes": [
+"ダツ目",
+""
+],
+"Cyprinodontiformes": [
+"カダヤシ目",
+""
+],
+"Perciformes": [
+"スズキ目",
+"イトヨは図鑑ではトゲウオ目とするものが多い"
+],
+"Anguilliformes": [
+"ウナギ目",
+""
+],
+"Spariformes": [
+"タイ目",
+"図鑑ではスズキ目とするものが多い"
+],
+"Scombriformes": [
+"サバ目",
+"図鑑ではスズキ目とするものが多い"
+],
+"Carangiformes": [
+"アジ目",
+"図鑑ではスズキ目とするものが多い"
+],
+"Pleuronectiformes": [
+"カレイ目",
+""
+],
+"Tetraodontiformes": [
+"フグ目",
+""
+],
+"Anura": [
+"無尾目",
+""
+],
+"Caudata": [
+"有尾目",
+""
+],
+"Testudines": [
+"カメ目",
+""
+],
+"Squamata": [
+"有鱗目",
+""
+],
+"Galliformes": [
+"キジ目",
+""
+],
+"Anseriformes": [
+"カモ目",
+""
+],
+"Accipitriformes": [
+"タカ目",
+""
+],
+"Falconiformes": [
+"ハヤブサ目",
+""
+],
+"Strigiformes": [
+"フクロウ目",
+""
+],
+"Piciformes": [
+"キツツキ目",
+""
+],
+"Coraciiformes": [
+"ブッポウソウ目",
+""
+],
+"Cuculiformes": [
+"カッコウ目",
+""
+],
+"Columbiformes": [
+"ハト目",
+""
+],
+"Pelecaniformes": [
+"ペリカン目",
+""
+],
+"Gruiformes": [
+"ツル目",
+""
+],
+"Passeriformes": [
+"スズメ目",
+""
+],
+"Primates": [
+"霊長目",
+""
+],
+"Rodentia": [
+"齧歯目",
+""
+],
+"Lagomorpha": [
+"兎形目",
+""
+],
+"Eulipotyphla": [
+"真無盲腸目",
+""
+],
+"Chiroptera": [
+"翼手目",
+""
+],
+"Carnivora": [
+"食肉目",
+""
+],
+"Artiodactyla": [
+"鯨偶蹄目",
+""
+],
+"Perissodactyla": [
+"奇蹄目",
+""
+],
+"Phaeophyceae": [
+"褐藻綱",
+""
+],
+"Laminariales": [
+"コンブ目",
+""
+],
+"Fucales": [
+"ヒバマタ目",
+""
+],
+"Rhodophyta": [
+"紅色植物門（紅藻）",
+""
+],
+"Bangiophyceae": [
+"ウシケノリ綱",
+""
+],
+"Bangiales": [
+"ウシケノリ目",
+""
+],
+"Florideophyceae": [
+"真正紅藻綱",
+""
+],
+"Gelidiales": [
+"テングサ目",
+""
+],
+"Chlorophyta": [
+"緑藻植物門",
+""
+],
+"Ulvophyceae": [
+"アオサ藻綱",
+""
+],
+"Ulvales": [
+"アオサ目",
+""
+],
+"Marchantiophyta": [
+"ゼニゴケ植物門（苔類）",
+""
+],
+"Marchantiopsida": [
+"ゼニゴケ綱",
+""
+],
+"Marchantiales": [
+"ゼニゴケ目",
+""
+],
+"Bryophyta": [
+"マゴケ植物門（蘚類）",
+""
+],
+"Polytrichopsida": [
+"スギゴケ綱",
+""
+],
+"Polytrichales": [
+"スギゴケ目",
+""
+],
+"Polypodiopsida": [
+"ウラボシ綱（シダ類）",
+""
+],
+"Equisetales": [
+"トクサ目",
+""
+],
+"Polypodiales": [
+"ウラボシ目",
+""
+],
+"Osmundales": [
+"ゼンマイ目",
+""
+],
+"Ginkgoopsida": [
+"イチョウ綱",
+""
+],
+"Ginkgoales": [
+"イチョウ目",
+""
+],
+"Pinopsida": [
+"マツ綱",
+""
+],
+"Pinales": [
+"マツ目",
+""
+],
+"Cupressales": [
+"ヒノキ目",
+""
+],
+"Magnoliopsida": [
+"モクレン綱（被子植物）",
+"単子葉類をユリ綱として分ける図鑑もある"
+],
+"Magnoliales": [
+"モクレン目",
+""
+],
+"Laurales": [
+"クスノキ目",
+""
+],
+"Piperales": [
+"コショウ目",
+""
+],
+"Liliales": [
+"ユリ目",
+""
+],
+"Asparagales": [
+"キジカクシ目",
+""
+],
+"Poales": [
+"イネ目",
+""
+],
+"Alismatales": [
+"オモダカ目",
+""
+],
+"Commelinales": [
+"ツユクサ目",
+""
+],
+"Ranunculales": [
+"キンポウゲ目",
+""
+],
+"Rosales": [
+"バラ目",
+""
+],
+"Fabales": [
+"マメ目",
+""
+],
+"Fagales": [
+"ブナ目",
+""
+],
+"Brassicales": [
+"アブラナ目",
+""
+],
+"Sapindales": [
+"ムクロジ目",
+""
+],
+"Malvales": [
+"アオイ目",
+""
+],
+"Malpighiales": [
+"キントラノオ目",
+""
+],
+"Cucurbitales": [
+"ウリ目",
+""
+],
+"Crossosomatales": [
+"クロッソソマ目",
+""
+],
+"Asterales": [
+"キク目",
+""
+],
+"Lamiales": [
+"シソ目",
+""
+],
+"Solanales": [
+"ナス目",
+""
+],
+"Apiales": [
+"セリ目",
+""
+],
+"Ericales": [
+"ツツジ目",
+""
+],
+"Caryophyllales": [
+"ナデシコ目",
+""
+],
+"Fungi": [
+"菌界",
+""
+],
+"Ascomycota": [
+"子嚢菌門",
+""
+],
+"Saccharomycetes": [
+"サッカロミケス綱",
+""
+],
+"Saccharomycetales": [
+"サッカロミケス目",
+""
+],
+"Eurotiomycetes": [
+"ユーロチウム菌綱",
+""
+],
+"Eurotiales": [
+"ユーロチウム目",
+""
+],
+"Basidiomycota": [
+"担子菌門",
+""
+],
+"Agaricomycetes": [
+"ハラタケ綱",
+""
+],
+"Agaricales": [
+"ハラタケ目",
+""
+],
+"Hydrozoa": [
+"ヒドロ虫綱",
+""
+],
+"Siphonophorae": [
+"管クラゲ目",
+""
+],
+"Hirudinida": [
+"ヒル目",
+"図鑑では吻無蛭目や顎蛭目とするものがある"
+],
+"Polyplacophora": [
+"多板綱",
+""
+],
+"Chitonida": [
+"クサズリガイ目",
+""
+],
+"Lepetellida": [
+"ミミガイ目",
+"以前は古腹足目とされた"
+],
+"Trochida": [
+"ニシキウズ目",
+"以前は古腹足目とされた"
+],
+"Neogastropoda": [
+"新腹足目",
+""
+],
+"Mytilida": [
+"イガイ目",
+""
+],
+"Unionida": [
+"イシガイ目",
+""
+],
+"Pectinida": [
+"イタヤガイ目",
+""
+],
+"Sepiida": [
+"コウイカ目",
+""
+],
+"Ixodida": [
+"マダニ目",
+""
+],
+"Thecostraca": [
+"鞘甲綱",
+""
+],
+"Balanomorpha": [
+"フジツボ目",
+"図鑑では完胸目フジツボ亜目とするものがある"
+],
+"Amphipoda": [
+"端脚目",
+""
+],
+"Anostraca": [
+"ホウネンエビ目（無甲目）",
+""
+],
+"Ephemeroptera": [
+"カゲロウ目",
+""
+],
+"Plecoptera": [
+"カワゲラ目",
+""
+],
+"Trichoptera": [
+"トビケラ目",
+""
+],
+"Megaloptera": [
+"ヘビトンボ目",
+""
+],
+"Dermaptera": [
+"ハサミムシ目",
+""
+],
+"Blattodea": [
+"ゴキブリ目",
+""
+],
+"Valvatida": [
+"アカヒトデ目",
+""
+],
+"Echinoidea": [
+"ウニ綱",
+""
+],
+"Camarodonta": [
+"ホンウニ目",
+""
+],
+"Leptocardii": [
+"ナメクジウオ綱",
+""
+],
+"Amphioxiformes": [
+"ナメクジウオ目",
+""
+],
+"Mugiliformes": [
+"ボラ目",
+""
+],
+"Anabantiformes": [
+"キノボリウオ目",
+"図鑑ではスズキ目とするものが多い"
+],
+"Centrarchiformes": [
+"サンフィッシュ目",
+"図鑑ではスズキ目とするものが多い"
+],
+"Acropomatiformes": [
+"ホタルジャコ目",
+"図鑑ではスズキ目とするものが多い"
+],
+"Gobiiformes": [
+"ハゼ目",
+"図鑑ではスズキ目とするものが多い"
+],
+"Podicipediformes": [
+"カイツブリ目",
+""
+],
+"Suliformes": [
+"カツオドリ目",
+""
+],
+"Ciconiiformes": [
+"コウノトリ目",
+""
+],
+"Charadriiformes": [
+"チドリ目",
+""
+],
+"Caprimulgiformes": [
+"ヨタカ目",
+""
+],
+"Apodiformes": [
+"アマツバメ目",
+""
+]
+}

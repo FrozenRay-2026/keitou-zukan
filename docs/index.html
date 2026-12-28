@@ -36,6 +36,8 @@ nav a{padding:10px 0;text-decoration:none;font-weight:700;border-bottom:3px soli
 #kids li{border-bottom:1px solid var(--line)}#kids button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;text-align:left;border:0;background:none;padding:14px 2px}
 #kids button:hover{background:var(--soft)}#kids b{font-size:18px}#kids small{grid-column:1/-1;font-size:14px;color:var(--sub);line-height:1.55}#kids em{font-style:normal;font-size:14px;color:var(--sub);align-self:center}
 .src{padding:20px 0 48px;color:var(--sub);font-size:15px}
+.rk{border-collapse:collapse;width:100%;margin-top:14px;line-height:1.4}.rk th{width:2.6em;text-align:left;color:#cfe3d2;font-weight:700;vertical-align:top;padding:7px 0}.rk td{padding:7px 0;border-top:1px solid #ffffff2b}.rk th{border-top:1px solid #ffffff2b}.rk button{border:0;background:none;padding:0;min-height:28px;text-decoration:underline;text-underline-offset:4px;text-align:left}.rk i{font-size:17px;margin-left:6px;overflow-wrap:anywhere}.rk small{display:block;font-size:13px;color:#cfe3d2}
+.read{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.read a{display:inline-flex;align-items:center;min-height:44px;border-radius:8px;padding:4px 16px;font-weight:700;text-decoration:none;border:1px solid #c4ec62;color:#c4ec62}.read a:first-child{background:#c4ec62;color:#0f3b2c}
 @media(max-width:640px){.hero>div{grid-template-columns:minmax(0,1fr)}#ring{max-width:min(86vw,370px)}.hero .txt{order:-1}}
 </style>
 <main>
@@ -70,7 +72,7 @@ pre{overflow-x:auto;background:var(--deep);color:#f3faec;padding:16px;border-rad
 </style>
 <section id="v-data" class="w pad" hidden><h2>データの出どころと注意</h2>
 <p class="lead">学名と親子関係はNCBI Taxonomy（2026年10月22日版のオフライン配布物）と照合しました。和名と特徴の説明はClaudeが書いたもので、専門家の校閲は受けていません。試験前には図鑑で確かめてください。</p>
-<p>鳥類（ニワトリを除く）は日本鳥類目録 改訂第8版、爬虫類・両生類は日本爬虫両棲類学会の標準和名リスト（2026年7月2日版）に、学名と科を合わせました。鳥類は学会の原本ではなく、第8版に準拠した公開リスト（<a href="https://naturalism-2003.com/kansatsu/animal/bird/bird_list_2024_1.html">日本鳥類リスト2024</a>）で照合しています。哺乳類、魚類、昆虫類、そのほかの動物と植物は、まだ日本の目録と照合していません。</p><p>照合していない分類群の科は、図鑑で一般的と思われる扱いを優先しました。NCBIと違う種には、NCBIでの科名も示しています。検定がどの分類体系を使うかは案内に書かれていません。</p><p>階層は学習用に間引いてあり、NCBIにある途中の階級の一部は省いています。空の分類群は「説明のみ」です。</p>
+<p>鳥類（ニワトリを除く）は日本鳥類目録 改訂第8版、爬虫類・両生類は日本爬虫両棲類学会の標準和名リスト（2026年7月2日版）に、学名と科を合わせました。鳥類は学会の原本ではなく、第8版に準拠した公開リスト（<a href="https://naturalism-2003.com/kansatsu/animal/bird/bird_list_2024_1.html">日本鳥類リスト2024</a>）で照合しています。哺乳類、魚類、昆虫類、そのほかの動物と植物は、まだ日本の目録と照合していません。</p><p>照合していない分類群の科は、図鑑で一般的と思われる扱いを優先しました。NCBIと違う種には、NCBIでの科名も示しています。検定がどの分類体系を使うかは案内に書かれていません。</p><p>階層は学習用に間引いてあり、NCBIにある途中の階級の一部は省いています。空の分類群は「説明のみ」です。</p><p>「解説を読む」は日本語版Wikipediaの記事を開きます。種の記事がないものは、仲間の記事を開きます。属の和名は確かめられる資料がないため、学名だけを示しています。目や綱はNCBIを基本に、図鑑と違いやすいものへ補足を付けました。</p>
 <h3>確認に使えるデータベース</h3><ul class="db" id="dbs"></ul>
 <h3>2級動物部門の範囲</h3><p>公式案内では、生物学の基礎や関連法規などの共通問題と、日本の動物の分類、生態、形態、分布、標本作製などの専門問題が出ます。択一式と記述式があり、受験資格はありません（2026年度、<a href="https://www.jwrc.or.jp/service/approval/examinee/second.htm">公式ページ</a>）。このページが扱うのは主に分類と形態で、法規、標本、写真や図での識別は含みません。</p></section>
 </main>
@@ -79,7 +81,7 @@ pre{overflow-x:auto;background:var(--deep);color:#f3faec;padding:16px;border-rad
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),rnd=a=>a[Math.random()*a.length|0];
 const mixup=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 $('dbs').innerHTML=[['Catalogue of Life','https://www.catalogueoflife.org/','全生物の種リスト。学名と分類を調べる第一候補。'],['ChecklistBank','https://www.checklistbank.org/','Catalogue of Lifeなどのデータ本体。APIとダウンロードがある。'],['NCBI Taxonomy','https://www.ncbi.nlm.nih.gov/taxonomy','DNA配列とつながる分類。系統関係を反映した中間の分類群が多い。'],['Open Tree of Life','https://tree.opentreeoflife.org/','研究論文の系統樹を合成した巨大な系統樹。'],['WoRMS','https://www.marinespecies.org/','海の生き物に強い。'],['日本爬虫両棲類学会 標準和名リスト','https://herpetology.jp/wamei/index_j.php','日本の爬虫類・両生類の和名、学名、科。随時更新される。'],['日本鳥類目録 改訂第8版','https://ornithology.jp/checklist.html','日本鳥学会による鳥類の基準。リストと正誤表がある。'],['日本産魚類全種目録','https://www.museum.kagoshima-u.ac.jp/staff/motomura/jaf.html','日本の魚類すべての和名と学名。Excelで更新が続く。'],['世界哺乳類標準和名リスト','https://www.mammalogy.jp/list/','日本哺乳類学会の標準和名。最新は2021年度版。'],['YList','http://ylist.info/','日本の植物の和名と学名を調べる。']].map(d=>`<li><a href="${d[1]}">${d[0]}</a><span>${d[2]}</span></li>`).join('');
-const start=T=>{
+const start=([T,RN])=>{
 const M=new Map(T.map(t=>[t.id,t])),K=new Map();for(const t of T){t.kids=[];K.set(t.id,t.kids)}
 const roots=T.filter(t=>t.parent===null);for(const t of T)if(t.parent!==null)K.get(t.parent).push(t);
 const line=t=>{const a=[];for(;t;t=M.get(t.parent))a.unshift(t);return a},isSp=t=>t.rank==='種';
@@ -95,12 +97,17 @@ const P=(r,a)=>`${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)}`;
 const seg=t=>{const p=M.get(t.parent),r=p?p.r:0,a=p?p.a:t.a;return `M${P(r,a)}A${r} ${r} 0 ${Math.abs(t.a-a)>Math.PI?1:0} ${t.a>a?1:0} ${P(r,t.a)}L${P(t.r,t.a)}`};
 const LAB=['Insecta','Vertebrata','Mammalia','Aves','Actinopterygii','Liliopsida','rosids','asterids','Fungi','Mollusca'].map(by);
 $('ring').innerHTML=T.map(t=>`<path d="${seg(t)}" stroke="${col(t)}" stroke-width="1.3" opacity=".5"/>`).join('')+'<g id="hot"></g>'+LAB.filter(t=>t.sci!=='Vertebrata').map(t=>{const l=spp(t),a=(l[0].a+l.at(-1).a)/2;return `<text transform="translate(${P(268,a)})" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="700" fill="${col(t)}" data-go="${t.id}" style="cursor:pointer">${esc({Actinopterygii:'魚',Insecta:'昆虫',Aves:'鳥',Mammalia:'哺乳類',Fungi:'菌類',Mollusca:'貝・イカ',Liliopsida:'単子葉'}[t.sci]||short(t))}</text>`}).join('');
+const NAME=new Map(T.map(t=>[t.sci,t])),RK=['界','門','綱','目','科','属'];
+const table=t=>{if(!t.cls)return'';const row=(k,ja,sci,id,n)=>`<tr><th scope="row">${k}</th><td>${id?`<button data-go="${id}">${esc(ja)}</button>`:esc(ja)}${sci?` <i>${esc(sci)}</i>`:''}${n?`<small>${esc(n)}</small>`:''}</td></tr>`;
+return `<table class="rk"><tbody>${t.cls.map((s,i)=>{if(!s)return row(RK[i],'定説なし（NCBIに該当する階級がない）');const n=NAME.get(s),rn=RN[s];return i===5?row('属','',s):i===4?row('科',short(M.get(t.parent)),s,t.parent):row(RK[i],rn?rn[0]:s,s,n&&n!==t&&n.sci!=='Bacteria'?n.id:0,rn?.[1])}).join('')}${row(t.rank,t.ja,t.sci)}</tbody></table>`};
+const wiki=t=>'https://ja.wikipedia.org/wiki/'+encodeURIComponent(t.wiki.replace(/ /g,'_'));
+const read=t=>isSp(t)?`<div class="read"><a href="${wiki(t)}" target="_blank" rel="noopener">${t.wiki_group?`解説を読む（仲間の「${esc(t.wiki)}」の記事）`:'解説を読む（Wikipedia）'}</a><a href="https://www.google.com/search?hl=ja&q=${encodeURIComponent(short(t)+' '+t.sci+' 図鑑 特徴 生態')}" target="_blank" rel="noopener">ほかの図鑑サイトを探す</a></div>`:'';
 let cur=null;
 const go=id=>{const h=id?'#t-'+id:'#tree';if(location.hash===h)route();else location.hash=h};
 const show=t=>{cur=t;const l=t?line(t):[],hot=t?[...l,...(function f(x){return x.kids.flatMap(k=>[k,...f(k)])})(t)]:[];
 $('hot').innerHTML=hot.map(x=>`<path d="${seg(x)}" stroke="${l.includes(x)?'#fff':col(x)}" stroke-width="${l.includes(x)?5:2.6}"/>`).join('')+(t?`<circle cx="${t.r*Math.cos(t.a)}" cy="${t.r*Math.sin(t.a)}" r="9" fill="${col(t)}" stroke="#fff" stroke-width="3"/>`:'');
 $('up').innerHTML=t?`<button data-go="0">全生物</button>`+l.slice(0,-1).map(x=>`<span>›</span><button data-go="${x.id}">${esc(short(x))}</button>`).join(''):'';
-$('now').innerHTML=t?`<span class="tag" style="--c:${col(t)}">${t.rank}</span><h2>${esc(t.ja)}</h2><i>${esc(t.sci)}</i><p>${esc(t.note)}</p>${t.alt?.length?`<p>図鑑などで見る別の学名: <i style="font-size:16px">${t.alt.map(esc).join(', ')}</i></p>`:''}${t.ncbi_family?`<p>NCBIでの科は <i style="font-size:16px">${esc(t.ncbi_family)}</i>。ここでは図鑑の扱いに合わせています。</p>`:''}${isSp(t)?`<p>${t.checked?'学名と科を照合した資料: '+esc(t.checked):'日本の目録との照合: まだ'}</p>`:''}${t.id>0?`<p><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=${t.id}">NCBIで確かめる</a></p>`:''}`:`<h2><span style="white-space:nowrap">細菌からヒトまで、</span><wbr><span style="white-space:nowrap">一本の樹で</span></h2><p>${SP.length}種と${T.length-SP.length}の分類群を収録。下の一覧から階層を下りるか、樹のまわりの名前を選んでください。</p>`;
+$('now').innerHTML=t?`<span class="tag" style="--c:${col(t)}">${t.rank}</span><h2>${esc(t.ja)}</h2><i>${esc(t.sci)}</i><p>${esc(t.note)}</p>${read(t)}${table(t)}${t.alt?.length?`<p>図鑑などで見る別の学名: <i style="font-size:16px">${t.alt.map(esc).join(', ')}</i></p>`:''}${t.ncbi_family?`<p>NCBIでの科は <i style="font-size:16px">${esc(t.ncbi_family)}</i>。ここでは図鑑の扱いに合わせています。</p>`:''}${isSp(t)?`<p>${t.checked?'学名と科を照合した資料: '+esc(t.checked):'日本の目録との照合: まだ'}</p>`:''}${t.id>0?`<p><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=${t.id}">NCBIで確かめる</a></p>`:''}`:`<h2><span style="white-space:nowrap">細菌からヒトまで、</span><wbr><span style="white-space:nowrap">一本の樹で</span></h2><p>${SP.length}種と${T.length-SP.length}の分類群を収録。下の一覧から階層を下りるか、樹のまわりの名前を選んでください。</p>`;
 const ks=t?(t.kids.length?t.kids:isSp(t)?M.get(t.parent).kids.filter(x=>x!==t):[]):[...roots,...['Metazoa','Viridiplantae','Fungi','Vertebrata','Insecta','Magnoliopsida'].map(by)];
 $('kids').innerHTML=(t&&isSp(t)&&ks.length?`<li style="grid-column:1/-1;border:0"><h3>同じ${esc(short(M.get(t.parent)))}の仲間</h3></li>`:'')+ks.map(k=>`<li><button data-go="${k.id}"><span><b>${esc(k.ja)}</b> <i>${esc(k.sci)}</i></span><em>${isSp(k)?'種':k.rank+'・'+(k.kids.length?spp(k).length+'種':'説明のみ')}</em><small>${esc(k.note)}</small></button></li>`).join('')};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){$('hits').hidden=true;$('find').value='';go(+b.dataset.go);if(b.closest('#kids,#weak,#cmp'))scrollTo(0,0)}else if(!e.target.closest('.find'))$('hits').hidden=true});
@@ -149,6 +156,6 @@ addEventListener('hashchange',route);route();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({c:[1,2,3].map(n=>$('c'+n).value),s:$('scope').value,k:$('kind').value,Q}));
 const d=hot?.data;if(d&&d.c){d.c.forEach((v,i)=>$('c'+(i+1)).value=v);cmp();$('scope').value=d.s;$('kind').value=d.k;if(d.Q&&[d.Q.f,...d.Q.c].every(i=>M.has(i))){Q=d.Q;paint()}}
 };
-fetch('taxa.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(e=>{console.error(e);$('now').innerHTML='<p>データを読み込めませんでした。ページを開き直してください。</p>'});
+Promise.all(['taxa.json','ranks.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(start).catch(e=>{console.error(e);$('now').innerHTML='<p>データを読み込めませんでした。ページを開き直してください。</p>'});
 }
 </script></body></html>

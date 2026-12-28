@@ -52,6 +52,35 @@ for ja, sci, fam, src in rows('checklist.psv'):  # 学名は目録を優先し�
     if P[x['parent']]['ja'] != fam: bad.append(('科の不一致', ja, P[x['parent']]['ja'], fam))
     if sci != x['sci']: x['alt'] = [x['sci']] + [a for a in x['alt'] if a != sci]; x['sci'] = sci
     x['checked'] = SRC[src]
+# 界・門・綱・目・科・属（学名）。和名は docs/ranks.json に分ける
+RJ = {a: [b, c] for a, b, c in rows('ranks.psv')}
+KING = {'Metazoa': 'Animalia', 'Viridiplantae': 'Plantae', 'Rhodophyta': 'Plantae', 'Fungi': 'Fungi', 'Stramenopiles': 'Chromista', 'Bacteria': 'Bacteria'}
+PHY = {'Tracheophyta': 'Tracheophyta', 'Marchantiophyta': 'Marchantiophyta', 'Bryophyta': 'Bryophyta', 'Phaeophyceae': 'Ochrophyta'}
+CLS = {'Testudines': 'Reptilia', 'Lepidosauria': 'Reptilia', 'Actinopterygii': 'Actinopterygii', 'Tricladida': 'Rhabditophora'}
+GJ = {x['sci']: x['ja'].split('（')[0] for x in G.values()}
+used = {}
+def classify(ids):
+    L = [taxoniq.Taxon(i) for i in ids if i > 0]; names = [t.scientific_name for t in L]; r = {t.rank.name: t.scientific_name for t in L}
+    pick = lambda m, k: next((m[n] for n in names if n in m), r.get(k, ''))
+    return [pick(KING, 'kingdom'), pick(PHY, 'phylum'), pick(CLS, 'class'), r.get('order', '')]
+for x in out:
+    n = {'種': 4, '科': 4, '目': 3, '綱': 2}.get(x['rank'])
+    if not n: continue
+    c = classify(lin[x['id']])[:n]
+    for s in c:
+        if s and s not in used:
+            if s in RJ: used[s] = RJ[s]
+            elif s in GJ: used[s] = [GJ[s], '']
+            else: bad.append(('階級の和名なし', s, x['ja']))
+    x['cls'] = c + ([P[x['parent']]['sci'], x['sci'].split()[0]] if x['rank'] == '種' else [])
+ART = {a: (b, c) for a, b, c in rows('articles.psv')}
+for a in ART:
+    if a not in J: bad.append(('articles', a))
+for x in S:
+    t, g = ART.get(x['ja'], (x['ja'].split('（')[0], ''))
+    x['wiki'] = t
+    if g: x['wiki_group'] = 1
 if bad: print(*bad, sep='\n'); sys.exit('未解決の項目があります')
 (R/'docs/taxa.json').write_text('[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in out) + '\n]\n', 'utf8')
+(R/'docs/ranks.json').write_text(json.dumps(used, ensure_ascii=False, indent=0) + '\n', 'utf8')
 print('ncbi-taxon-db', version('ncbi-taxon-db'), 'groups', len(G), 'species', len(S))

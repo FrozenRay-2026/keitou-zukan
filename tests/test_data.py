@@ -26,6 +26,15 @@ class T(unittest.TestCase):
         for x in D:
             if x['rank'] == '種' and x['ja'] != 'ニワトリ' and {'鳥綱', '両生綱', 'カメ目', '有鱗目'} & set(line(x['ja'])): self.assertIn('checked', x, x['ja'])
         self.assertEqual(J['ニホンスッポン']['sci'], 'Pelodiscus japonicus'); self.assertIn('Astur gentilis', J['オオタカ']['alt'])
+    def test_classification(self):
+        rn = json.loads((R/'docs/ranks.json').read_text('utf8'))
+        for x in D:
+            if x['rank'] == '種':
+                self.assertEqual(len(x['cls']), 6, x['ja']); self.assertTrue(x['wiki']); self.assertEqual(x['cls'][5], x['sci'].split()[0])
+                for s in x['cls'][:4]: self.assertTrue(s in rn or (s == '' and x['ja'] == 'カワニナ'), (x['ja'], s))
+        self.assertEqual(J['オナガ']['cls'], ['Animalia', 'Chordata', 'Aves', 'Passeriformes', 'Corvidae', 'Cyanopica'])
+        self.assertEqual(J['ニホンイシガメ']['cls'][2], 'Reptilia'); self.assertEqual(J['ホオジロ']['cls'][3:5], ['Passeriformes', 'Emberizidae'])
+        self.assertEqual(J['ワカメ']['cls'][:3], ['Chromista', 'Ochrophyta', 'Phaeophyceae'])
     def test_db(self):
         with tempfile.TemporaryDirectory() as t:
             p = Path(t)/'x.sqlite'; self.assertEqual(make_db.build(p), len(D)); c = sqlite3.connect(p)
