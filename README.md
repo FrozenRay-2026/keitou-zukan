@@ -1,2 +1,53 @@
-# keitou-zukan
-生物分類学検定２級の勉強のため、系統について勉強ができるWebページを作成します。
+# 系統図鑑
+
+生き物の分類を階層でたどって学ぶ、日本語の学習ページです。生物分類技能検定2級動物部門の学習を念頭に、日本の動物を中心に収録しています。検定の公式教材ではありません。
+
+- 階層: ドメインから種までたどる。円形の系統樹で現在地がわかる
+- 比較: 2〜3種をすべて含む最も小さい分類群を調べる
+- クイズ: 同じ科、科名、特徴、科名の記述。間違えた科を復習できる
+
+## 構成
+
+| 場所 | 内容 |
+|---|---|
+| `docs/` | 学習ページ（GitHub Pagesでそのまま公開できます） |
+| `docs/taxa.json` | ページが読むデータ |
+| `db/keitou.sqlite` | 同じ内容のSQLiteデータベース |
+| `data/` | 編集用の元データ |
+| `tools/`, `tests/` | データの作成と検査 |
+
+## 公開する
+
+GitHubの Settings → Pages で、Source を「Deploy from a branch」、ブランチを `main`、フォルダを `/docs` にします。
+
+手元で見るとき: `python -m http.server -d docs` を実行し、http://localhost:8000 を開きます。
+
+## 生き物を増やす
+
+1. `data/species.psv` に `和名|学名|特徴` を足します。学名の候補は `/` で区切ります。
+2. 新しい科は `data/groups.psv` に `学名|和名|特徴` で足します。
+3. 次を実行します。
+
+```
+pip install taxoniq
+python tools/build.py
+python tools/make_db.py
+python -m unittest discover tests
+```
+
+親子関係はNCBIの系統から自動で決まります。図鑑とNCBIで科が違うものは `data/family_overrides.psv` で図鑑側に合わせています。
+
+## SQLの例
+
+```sql
+-- 鳥綱に含まれる種
+SELECT s.ja, s.sci FROM closure c
+JOIN taxon a ON a.id = c.ancestor JOIN taxon s ON s.id = c.descendant
+WHERE a.ja = '鳥綱' AND s.rank = '種';
+```
+
+## データについて
+
+- 学名と親子関係: NCBI Taxonomy（PyPIの ncbi-taxon-db 2026.10.22）
+- 和名、特徴の説明、科の扱いの調整: Claudeが作成。専門家の校閲は受けていません
+- 途中の階級の一部は省いています。IDはNCBI Taxonomy ID、負の数はNCBIに科がないものです

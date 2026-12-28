@@ -1,0 +1,49 @@
+"""data/*.psv + NCBI Taxonomy(オフライン版) → docs/taxa.json
+使い方: pip install taxoniq && python tools/build.py
+親子関係はNCBIの系統から自動で決める。科だけは data/family_overrides.psv で図鑑の扱いを優先できる。"""
+import json, sys
+from importlib.metadata import version
+from pathlib import Path
+import taxoniq
+R = Path(__file__).resolve().parent.parent
+RANK = dict(domain='ドメイン', kingdom='界', phylum='門', subphylum='亜門', superclass='上綱', **{'class': '綱'},
+  subclass='亜綱', infraclass='下綱', superorder='上目', order='目', suborder='亜目', infraorder='下目', superfamily='上科', family='科', species='種')
+def rows(f): return [l.split('|') for l in (R/'data'/f).read_text('utf8').splitlines() if l.strip() and l[0] != '#']
+def find(names):
+    if '@' in names:  # 同名の別分類群があるときは「学名@taxid」で指定
+        n, i = names.split('@'); return taxoniq.Taxon(int(i)), n
+    for n in names.split('/'):
+        try: return taxoniq.Taxon(scientific_name=n), n
+        except Exception: pass
+    return None, None
+import zlib
+OV = [(a, b, c) for a, b, c in rows('family_overrides.psv')]
+MANUAL = {b: c for _, b, c in OV if c}
+bad, G, S, lin = [], {}, [], {}
+for sci, ja, desc in rows('groups.psv'):
+    if sci in MANUAL:  # NCBIに科として無いものは負のIDを付ける
+        i = -(zlib.crc32(sci.encode()) & 0x7fffffff); p = find(MANUAL[sci])[0]
+        G[i] = dict(id=i, sci=sci, ja=ja, rank='科', note=desc); lin[i] = [i] + [x.tax_id for x in p.lineage]; continue
+    t, n = find(sci)
+    if not t: bad.append(('group', sci)); continue
+    G[t.tax_id] = dict(id=t.tax_id, sci=n, ja=ja, rank=RANK.get(t.rank.name, '系統群'), note=desc); lin[t.tax_id] = [x.tax_id for x in t.lineage]
+for ja, sci, note in rows('species.psv'):
+    t, n = find(sci)
+    if not t: bad.append(('species', ja, sci)); continue
+    if t.rank.name != 'species': print('RANK', ja, n, t.rank.name)
+    S.append(dict(id=t.tax_id, sci=n, ja=ja, rank='種', note=note, alt=[a for a in sci.split('/') if a != n])); lin[t.tax_id] = [x.tax_id for x in t.lineage]
+    names = [x.scientific_name for x in t.lineage]
+    fam = [x.scientific_name for x in t.lineage if x.rank.name == 'family']
+    o = next((b for a, b, _ in OV if a in names), None)
+    if o:
+        g = next((k for k, x in G.items() if x['sci'] == o), None)
+        if g is None: bad.append(('override', o)); continue
+        lin[t.tax_id] = [t.tax_id] + lin[g]; S[-1]['ncbi_family'] = fam[0] if fam else ''
+    elif not fam or taxoniq.Taxon(scientific_name=fam[0]).tax_id not in G: bad.append(('nofamily', ja, n, fam))
+out = list(G.values()) + S
+ids = [x['id'] for x in out]
+if len(ids) != len(set(ids)): bad.append(('dup', [i for i in ids if ids.count(i) > 1]))
+for x in out: x['parent'] = next((i for i in lin[x['id']][1:] if i in G), None)
+if bad: print(*bad, sep='\n'); sys.exit('未解決の項目があります')
+(R/'docs/taxa.json').write_text('[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in out) + '\n]\n', 'utf8')
+print('ncbi-taxon-db', version('ncbi-taxon-db'), 'groups', len(G), 'species', len(S))

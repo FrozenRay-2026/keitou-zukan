@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>系統図鑑</title>
+<meta name="claude:search" content="生き物の分類を階層でたどって学ぶ日本語の学習ページ。円形の系統樹で現在地を確認しながら、ドメインから科、種まで下りていく。複数の生き物の共通の分類群を調べる比較と、同じ科を選ぶ4択と記述のクイズがある。深い緑の地に色分けした系統樹を描いた、生物図鑑・分類クイズ。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Spectral:ital@1&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1f18);--ink:light-dark(#10291f,#eaf5ec);--sub:light-dark(#4d6359,#a5bfb0);--line:light-dark(#d5e0d8,#2a4539);--deep:#0f3b2c;--soft:light-dark(#edf5e6,#143326);--act:light-dark(#0f3b2c,#c4ec62);--on:light-dark(#fff,#0b1f18);--ng:light-dark(#b3261e,#ff9d8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}
+i{font-family:Spectral,Georgia,serif;font-weight:400}
+h1,h2,h3,p{margin:0}h2{font-size:26px;line-height:1.25;font-weight:900}h3{font-size:18px}
+button,input,select{font:inherit;color:inherit;min-height:44px}button{cursor:pointer}
+a{color:inherit}:focus-visible{outline:3px solid #ff7a59;outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--deep);color:#f3faec}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;padding-block:8px}
+h1{font-size:22px;font-weight:900;margin-right:auto}
+nav a{padding:10px 0;text-decoration:none;font-weight:700;border-bottom:3px solid transparent}nav a[aria-current]{border-color:#c4ec62}
+</style>
+<header><div class="w"><nav><h1>系統図鑑</h1><a href="#tree">階層</a><a href="#compare">比較</a><a href="#quiz">クイズ</a><a href="#data">データ</a></nav></div></header>
+<style>
+.hero{background:var(--deep);color:#f3faec;padding-bottom:24px}
+.hero>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;align-items:center}
+#ring{width:100%;max-width:520px;margin:auto;display:block}#ring path{fill:none;stroke-linecap:round}
+.find{position:relative}.find input{width:100%;border:0;border-radius:8px;background:#fff;color:#10291f;padding:0 14px}
+.hits{position:absolute;z-index:5;left:0;right:0;top:48px;background:var(--bg);color:var(--ink);border-radius:8px;box-shadow:0 8px 28px #0006;overflow:auto;max-height:300px}
+.hits button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 14px}.hits button:hover{background:var(--soft)}.hits p{padding:12px 14px}
+.now{margin-top:18px}.now h2{font-size:clamp(30px,5vw,44px);line-height:1.15;text-wrap:balance}.now i{font-size:19px;color:#cfe3d2}.now p{margin-top:8px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:99px;background:var(--c);color:#0f2a20}
+.up{display:flex;flex-wrap:wrap;gap:0 4px;padding-top:12px}.up button{border:0;background:none;text-decoration:underline;text-underline-offset:4px;padding:0 4px}.up span{align-self:center;opacity:.6}
+#kids{list-style:none;margin:0;padding:22px 0 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 28px}
+#kids li{border-bottom:1px solid var(--line)}#kids button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;text-align:left;border:0;background:none;padding:14px 2px}
+#kids button:hover{background:var(--soft)}#kids b{font-size:18px}#kids small{grid-column:1/-1;font-size:14px;color:var(--sub);line-height:1.55}#kids em{font-style:normal;font-size:14px;color:var(--sub);align-self:center}
+.src{padding:20px 0 48px;color:var(--sub);font-size:15px}
+@media(max-width:640px){.hero>div{grid-template-columns:minmax(0,1fr)}#ring{max-width:min(86vw,370px)}.hero .txt{order:-1}}
+</style>
+<main>
+<section id="v-tree"><div class="hero"><div class="w"><svg id="ring" viewBox="-316 -290 632 580" role="img" aria-label="収録した生き物の円形の系統樹。明るい線が現在地までの系統"></svg>
+<div class="txt"><div class="find"><input id="find" type="search" autocomplete="off" placeholder="和名・学名でさがす" aria-label="和名・学名でさがす"><div class="hits" id="hits" hidden></div></div>
+<div class="up" id="up"></div><div class="now" id="now" aria-live="polite"><p>データを読み込んでいます。</p></div></div></div></div>
+<div class="w"><ul id="kids"></ul></div></section>
+<style>
+.pad{padding-block:28px 60px}.lead{color:var(--sub);margin:6px 0 18px;max-width:44em}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.pick label{font-size:14px;font-weight:700}
+select{width:100%;border:1px solid var(--sub);border-radius:8px;background:var(--bg);padding:0 10px}
+.ans{background:var(--deep);color:#f3faec;border-radius:12px;padding:20px;margin:20px 0}.ans h3{font-size:30px;line-height:1.25;font-weight:900}
+.cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;text-align:center}.cols div{background:var(--soft);padding:8px 4px;border-radius:6px;font-size:14px;line-height:1.4}.cols .all{grid-column:1/-1}.cols .same{background:var(--act);color:var(--on);font-weight:700}.cols .end{border:2px solid var(--act);background:none;font-weight:700}
+.go{border:0;border-radius:8px;background:var(--act);color:var(--on);font-weight:700;padding:8px 20px}.alt{border:1px solid var(--act);border-radius:8px;background:none;padding:8px 16px}
+</style>
+<section id="v-compare" class="w pad" hidden><h2>どこで枝分かれした？</h2><p class="lead">2つか3つ選ぶと、すべてを含む最も小さい分類群がわかります。</p>
+<div class="pick" id="pick"></div><p style="margin-top:12px"><button class="alt" id="mix">紛らわしい組み合わせを出す</button></p><div id="cmp" aria-live="polite"></div></section>
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:22px}.bar label{flex:1 1 150px;font-size:14px;font-weight:700}.bar p{flex:1 1 100%}
+.q{font-size:clamp(22px,4vw,30px);font-weight:900;line-height:1.35;text-wrap:balance}.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(280px,34%)),1fr));gap:10px;margin:18px 0}
+.ch button{border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:12px 16px;text-align:left;font-size:18px;font-weight:700}.ch small{display:block;font-weight:400;font-size:14px}.ch button:not(:disabled):hover{border-color:var(--act)}.ch button:disabled{cursor:default;opacity:1;color:var(--ink)}.ch .ok:disabled{background:var(--act);color:var(--on);border-color:var(--act)}.ch .ng:disabled{border-color:var(--ng);color:var(--ng)}
+.wf{display:flex;gap:10px;margin:18px 0;max-width:520px}.wf input{flex:1;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 14px;font-size:18px}.wf button{flex:none}
+#why{min-height:120px}#why p{margin-bottom:12px}#weak{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}#weak button{margin:8px 8px 0 0}
+</style>
+<section id="v-quiz" class="w pad" hidden><h2>分類クイズ</h2><p class="lead">問題は収録データから自動で作ります。公式の過去問ではありません。</p>
+<div class="bar"><label>範囲<select id="scope"></select></label><label>形式<select id="kind"><option value="mix">すべて</option><option value="same">同じ科を選ぶ</option><option value="fam">何科か答える</option><option value="note">特徴から科を当てる</option><option value="sp">特徴から種を当てる</option><option value="write">科名を書く（記述）</option></select></label><p id="score"></p></div>
+<div id="quiz"></div><div id="why" aria-live="polite"></div><div id="weak"></div></section>
+<style>
+#v-data h3{margin:28px 0 8px}.db{list-style:none;padding:0;margin:0}.db li{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:0 20px}.db a{font-weight:700}
+pre{overflow-x:auto;background:var(--deep);color:#f3faec;padding:16px;border-radius:10px;font-size:14px}
+@media(max-width:640px){.db li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-data" class="w pad" hidden><h2>データの出どころと注意</h2>
+<p class="lead">学名と親子関係はNCBI Taxonomy（2026年10月22日版のオフライン配布物）と照合しました。和名と特徴の説明はClaudeが書いたもので、専門家の校閲は受けていません。試験前には図鑑で確かめてください。</p>
+<p>科は、図鑑で一般的と思われる扱いを優先しました。NCBIと違う種には、NCBIでの科名も示しています。検定がどの分類体系を使うかは案内に書かれていません。</p><p>階層は学習用に間引いてあり、NCBIにある途中の階級の一部は省いています。空の分類群は「説明のみ」です。</p>
+<h3>確認に使えるデータベース</h3><ul class="db" id="dbs"></ul>
+<h3>2級動物部門の範囲</h3><p>公式案内では、生物学の基礎や関連法規などの共通問題と、日本の動物の分類、生態、形態、分布、標本作製などの専門問題が出ます。択一式と記述式があり、受験資格はありません（2026年度、<a href="https://www.jwrc.or.jp/service/approval/examinee/second.htm">公式ページ</a>）。このページが扱うのは主に分類と形態で、法規、標本、写真や図での識別は含みません。</p></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),rnd=a=>a[Math.random()*a.length|0];
+const mixup=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+$('dbs').innerHTML=[['Catalogue of Life','https://www.catalogueoflife.org/','全生物の種リスト。学名と分類を調べる第一候補。'],['ChecklistBank','https://www.checklistbank.org/','Catalogue of Lifeなどのデータ本体。APIとダウンロードがある。'],['NCBI Taxonomy','https://www.ncbi.nlm.nih.gov/taxonomy','DNA配列とつながる分類。系統関係を反映した中間の分類群が多い。'],['Open Tree of Life','https://tree.opentreeoflife.org/','研究論文の系統樹を合成した巨大な系統樹。'],['WoRMS','https://www.marinespecies.org/','海の生き物に強い。'],['YList','http://ylist.info/','日本の植物の和名と学名を調べる。']].map(d=>`<li><a href="${d[1]}">${d[0]}</a><span>${d[2]}</span></li>`).join('');
+const start=T=>{
+const M=new Map(T.map(t=>[t.id,t])),K=new Map();for(const t of T){t.kids=[];K.set(t.id,t.kids)}
+const roots=T.filter(t=>t.parent===null);for(const t of T)if(t.parent!==null)K.get(t.parent).push(t);
+const line=t=>{const a=[];for(;t;t=M.get(t.parent))a.unshift(t);return a},isSp=t=>t.rank==='種';
+const spp=t=>isSp(t)?[t]:t.kids.flatMap(spp),SP=T.filter(isSp),by=n=>T.find(t=>t.sci===n);
+const COL=[['Metazoa','#ff9a7d'],['Viridiplantae','#c4ec62'],['Fungi','#f3b8de'],['Rhodophyta','#7fd6ee'],['Stramenopiles','#7fd6ee']].map(([n,c])=>[by(n).id,c]);
+const col=t=>{const l=line(t);return (COL.find(([i])=>l.some(x=>x.id===i))||[0,'#d9e6dc'])[1]};
+const short=t=>t.ja.replace(/（.*/,'');
+// 円形の系統樹
+let leaf=0;const total=T.filter(t=>!t.kids.length).length,maxd=Math.max(...T.map(t=>line(t).length));
+const place=(t,d)=>{t.d=d;t.kids.forEach(k=>place(k,d+1));t.a=t.kids.length?(t.kids[0].a+t.kids.at(-1).a)/2:(leaf++/total)*Math.PI*2-Math.PI/2;t.r=t.kids.length?22+d/maxd*205:236};
+roots.forEach(t=>place(t,1));
+const P=(r,a)=>`${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)}`;
+const seg=t=>{const p=M.get(t.parent),r=p?p.r:0,a=p?p.a:t.a;return `M${P(r,a)}A${r} ${r} 0 ${Math.abs(t.a-a)>Math.PI?1:0} ${t.a>a?1:0} ${P(r,t.a)}L${P(t.r,t.a)}`};
+const LAB=['Insecta','Vertebrata','Mammalia','Aves','Actinopterygii','Liliopsida','rosids','asterids','Fungi','Mollusca'].map(by);
+$('ring').innerHTML=T.map(t=>`<path d="${seg(t)}" stroke="${col(t)}" stroke-width="1.3" opacity=".5"/>`).join('')+'<g id="hot"></g>'+LAB.filter(t=>t.sci!=='Vertebrata').map(t=>{const l=spp(t),a=(l[0].a+l.at(-1).a)/2;return `<text transform="translate(${P(268,a)})" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="700" fill="${col(t)}" data-go="${t.id}" style="cursor:pointer">${esc({Actinopterygii:'魚',Insecta:'昆虫',Aves:'鳥',Mammalia:'哺乳類',Fungi:'菌類',Mollusca:'貝・イカ',Liliopsida:'単子葉'}[t.sci]||short(t))}</text>`}).join('');
+let cur=null;
+const go=id=>{const h=id?'#t-'+id:'#tree';if(location.hash===h)route();else location.hash=h};
+const show=t=>{cur=t;const l=t?line(t):[],hot=t?[...l,...(function f(x){return x.kids.flatMap(k=>[k,...f(k)])})(t)]:[];
+$('hot').innerHTML=hot.map(x=>`<path d="${seg(x)}" stroke="${l.includes(x)?'#fff':col(x)}" stroke-width="${l.includes(x)?5:2.6}"/>`).join('')+(t?`<circle cx="${t.r*Math.cos(t.a)}" cy="${t.r*Math.sin(t.a)}" r="9" fill="${col(t)}" stroke="#fff" stroke-width="3"/>`:'');
+$('up').innerHTML=t?`<button data-go="0">全生物</button>`+l.slice(0,-1).map(x=>`<span>›</span><button data-go="${x.id}">${esc(short(x))}</button>`).join(''):'';
+$('now').innerHTML=t?`<span class="tag" style="--c:${col(t)}">${t.rank}</span><h2>${esc(t.ja)}</h2><i>${esc(t.sci)}</i><p>${esc(t.note)}</p>${t.alt?.length?`<p>図鑑などで見る別の学名: <i style="font-size:16px">${t.alt.map(esc).join(', ')}</i></p>`:''}${t.ncbi_family?`<p>NCBIでの科は <i style="font-size:16px">${esc(t.ncbi_family)}</i>。ここでは図鑑の扱いに合わせています。</p>`:''}${t.id>0?`<p><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=${t.id}">NCBIで確かめる</a></p>`:''}`:`<h2><span style="white-space:nowrap">細菌からヒトまで、</span><wbr><span style="white-space:nowrap">一本の樹で</span></h2><p>${SP.length}種と${T.length-SP.length}の分類群を収録。下の一覧から階層を下りるか、樹のまわりの名前を選んでください。</p>`;
+const ks=t?(t.kids.length?t.kids:isSp(t)?M.get(t.parent).kids.filter(x=>x!==t):[]):[...roots,...['Metazoa','Viridiplantae','Fungi','Vertebrata','Insecta','Magnoliopsida'].map(by)];
+$('kids').innerHTML=(t&&isSp(t)&&ks.length?`<li style="grid-column:1/-1;border:0"><h3>同じ${esc(short(M.get(t.parent)))}の仲間</h3></li>`:'')+ks.map(k=>`<li><button data-go="${k.id}"><span><b>${esc(k.ja)}</b> <i>${esc(k.sci)}</i></span><em>${isSp(k)?'種':k.rank+'・'+(k.kids.length?spp(k).length+'種':'説明のみ')}</em><small>${esc(k.note)}</small></button></li>`).join('')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){$('hits').hidden=true;$('find').value='';go(+b.dataset.go);if(b.closest('#kids,#weak,#cmp'))scrollTo(0,0)}else if(!e.target.closest('.find'))$('hits').hidden=true});
+const kana=s=>s.toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt()+96)).trim();
+const match=v=>{v=kana(v);return T.filter(t=>kana([t.ja,t.sci,...(t.alt||[])].join('|')).includes(v)).sort((a,b)=>(kana(b.ja).startsWith(v)-kana(a.ja).startsWith(v))||a.ja.length-b.ja.length).slice(0,20)};
+$('find').oninput=e=>{const v=e.target.value,h=v.trim()?match(v):[];$('hits').hidden=!v.trim();$('hits').innerHTML=h.map(t=>`<button data-go="${t.id}"><b>${esc(t.ja)}</b> <i>${esc(t.sci)}</i></button>`).join('')||'<p>見つかりません。ひらがな、カタカナ、学名で探せます。</p>'};
+$('find').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('hits').querySelector('button')?.click()};
+// 比較
+const names=[...SP].sort((a,b)=>a.ja.localeCompare(b.ja,'ja'));
+$('pick').innerHTML=[1,2,3].map(n=>`<label>生き物${n}${n>2?'（なくてもよい）':''}<select id="c${n}">${n>2?'<option value="">選ばない</option>':''}${names.map(t=>`<option value="${t.id}">${esc(t.ja)}</option>`).join('')}</select></label>`).join('');
+const SETS=[['Gekko japonicus','Cynops pyrrhogaster','Takydromus tachydromoides'],['Tachypleus tridentatus','Eriocheir japonica','Trichonephila clavata'],['Tarsiger cyanurus','Turdus eunomus','Terpsiphone atrocaudata'],['Sieboldius albardae','Anax parthenope','Asiagomphus melaenops'],['Apus pacificus','Hirundo rustica','Caprimulgus jotaka'],['Falco peregrinus','Milvus migrans','Passer montanus'],['Crocidura dsinezumi','Apodemus speciosus','Mogera imaizumii'],['Capricornis crispus','Cervus nippon','Bos taurus'],['Undaria pinnatifida','Ulva australis','Pyropia yezoensis'],['Tricholoma matsutake','Pinus densiflora','Homo sapiens'],['Solanum tuberosum','Ipomoea batatas','Colocasia esculenta'],['Magnolia kobus','Stachyurus praecox'],['Ranatra chinensis','Tenodera sinensis','Halyomorpha halys']].filter(s=>s.every(by));
+const cmp=()=>{const s=[...new Set([1,2,3].map(n=>+$('c'+n).value).filter(Boolean))].map(i=>M.get(i));if(s.length<2){$('cmp').innerHTML='<p style="margin-top:20px">別の生き物を選んでください。</p>';return}
+const L=s.map(line),com=L[0].filter(x=>L.every(l=>l.includes(x))),a=com.at(-1);
+let pair='';if(s.length===3){const ds=[[0,1],[0,2],[1,2]].map(([i,j])=>[i,j,L[i].filter(x=>L[j].includes(x)).length]).sort((x,y)=>y[2]-x[2]);pair=ds[0][2]>ds[1][2]?`<p style="margin-top:8px">3つの中では、${esc(short(s[ds[0][0]]))}と${esc(short(s[ds[0][1]]))}が近い関係です。</p>`:'<p style="margin-top:8px">収録した階層では、どの2つが近いかまでは分かれません。</p>'}
+$('cmp').innerHTML=`<div class="ans"><p>${s.map(x=>esc(short(x))).join('・')}をすべて含む最も小さい分類群</p><h3>${a?esc(a.ja):'全生物'}</h3><p>${a?esc(a.note):'ドメインの段階で分かれています。'}</p>${pair}</div><div class="cols" style="--n:${s.length}">${com.slice(-3).map(x=>`<div class="all ${x===a?'same':''}">${esc(x.ja)}</div>`).join('')}${L.map(l=>`<div style="background:none;padding:0;display:grid;gap:4px;align-content:start">${l.slice(com.length).map(x=>`<div class="${isSp(x)?'end':''}">${esc(short(x))}</div>`).join('')}</div>`).join('')}</div>`};
+let si=0;const put=s=>{[1,2,3].forEach(n=>$('c'+n).value=s[n-1]?by(s[n-1]).id:'');cmp()};
+$('mix').onclick=()=>put(SETS[++si%SETS.length]);$('pick').onchange=cmp;put(SETS[0]);
+// クイズ
+let log={n:0,ok:0,bad:{}};try{const o=JSON.parse(localStorage.getItem('bunrui-1'));if(o&&o.bad)log=o}catch{}
+const save=()=>{try{localStorage.setItem('bunrui-1',JSON.stringify(log))}catch{}};
+const SC=[['動物すべて（2級動物）',['Metazoa']],['鳥類',['Aves']],['哺乳類',['Mammalia']],['爬虫類・両生類',['Testudines','Squamata','Amphibia']],['魚類',['Actinopterygii','Chondrichthyes','Cyclostomata']],['昆虫類',['Insecta']],['昆虫以外の節足動物',['Chelicerata','Myriapoda','Malacostraca','Branchiopoda','Thecostraca']],['軟体動物',['Mollusca']],['植物',['Viridiplantae']],['全生物',null]];
+$('scope').innerHTML=SC.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('')+'<option value="weak">苦手な科</option>';
+const FAM=T.filter(t=>t.rank==='科'),near=(f,ok)=>{const l=line(f).slice(0,-1).reverse();for(const a of l){const o=ok(a);if(o.length>=3)return mixup(o).slice(0,3)}return mixup(ok(null)).slice(0,3)};
+const under=(a,x)=>!a||line(x).includes(a);let Q=null,last=0;const clue=t=>t.note.length>=15&&!t.note.includes(short(t));
+const make=()=>{const v=$('scope').value;let fs=v==='weak'?FAM.filter(f=>log.bad[f.id]):FAM.filter(f=>!SC[v][1]||SC[v][1].some(n=>under(by(n),f)));if(!fs.length)return null;
+let k=$('kind').value;if(k==='mix')k=rnd(['same','same','fam','note','sp','write']);if(k==='sp'){const g=fs.filter(f=>f.kids.some(clue));if(g.length)fs=g;else k='fam'}if(k==='same'){const g=fs.filter(f=>f.kids.length>1);if(g.length)fs=g;else k='fam'}
+if(fs.length>1)fs=fs.filter(f=>f.id!==last);const f=rnd(fs);last=f.id;
+if(k==='same'){const [b,a]=mixup(f.kids);return{f:f.id,q:`${b.ja}と同じ科に属するものはどれ？`,a:a.id,c:mixup([a,...near(f,x=>SP.filter(s=>s.parent!==f.id&&under(x,s)))]).map(x=>x.id)}}
+if(k==='sp'){const a=rnd(f.kids.filter(clue)),sib=mixup(f.kids.filter(x=>x!==a)).slice(0,3),o=near(f,x=>SP.filter(s=>s.parent!==f.id&&under(x,s)));return{f:f.id,q:`最もよく当てはまる種はどれ？「${a.note}」`,a:a.id,c:mixup([a,...[...sib,...o].slice(0,3)]).map(x=>x.id)}}
+if(k==='write'){const b=rnd(f.kids);return{f:f.id,w:1,q:`${b.ja}は何科？ 科名を書いてください。`,a:f.id,c:[]}}
+const c=mixup([f,...near(f,x=>FAM.filter(g=>g!==f&&under(x,g)))]).map(x=>x.id);
+let note=f.note;const hide=short(f).replace(/科$/,'');if(k==='note'&&note.includes(hide))k='fam';
+return{f:f.id,q:k==='note'?`次の特徴をもつ科はどれ？「${note}」`:`${rnd(f.kids).ja}は何科？`,a:f.id,c}};
+const stat=()=>{$('score').textContent=log.n?`これまで ${log.n}問中 ${log.ok}問正解（${Math.round(log.ok/log.n*100)}%）`:'';const b=Object.entries(log.bad).filter(([i])=>M.has(+i)).sort((x,y)=>y[1]-x[1]).slice(0,8);$('weak').innerHTML=b.length?'<h3>復習したい科</h3>'+b.map(([i])=>`<button class="alt" data-go="${i}">${esc(M.get(+i).ja)}</button>`).join(''):''};
+const paint=()=>{if(!Q){$('quiz').innerHTML='<p>苦手な科はまだありません。間違えた科がここにたまります。</p>';$('why').innerHTML='';return}
+const d=Q.p!==undefined;if(Q.w){$('quiz').innerHTML=`<p class="q">${esc(Q.q)}</p><form id="wf" class="wf"><input id="wi" aria-label="科名" placeholder="例: 〇〇科" autocomplete="off" autocapitalize="off" ${d?'disabled':''} value="${esc(Q.t||'')}"><button class="go" ${d?'hidden':''}>答え合わせ</button></form>`}else $('quiz').innerHTML=`<p class="q">${esc(Q.q)}</p><div class="ch">${Q.c.map(i=>{const t=M.get(i);return `<button data-a="${i}" ${d?'disabled':''} class="${d?(i===Q.a?'ok':i===Q.p?'ng':''):''}">${esc(t.ja)}${d?`<small>${isSp(t)?esc(M.get(t.parent).ja):`<i>${esc(t.sci)}</i>`}${i===Q.a?'（正解）':i===Q.p?'（選んだ答え）':''}</small>`:''}</button>`}).join('')}</div>`;
+const f=M.get(Q.f);$('why').innerHTML=d?`<p><b>${Q.p===Q.a?'正解です。':'不正解です。'}</b> ${esc(f.ja)}: ${esc(f.note)}</p><button class="go" id="next">次の問題</button> <button class="alt" data-go="${f.id}">この科を見る</button>`:''};
+const next=()=>{Q=make();paint()};
+const done=p=>{Q.p=p;log.n++;if(Q.p===Q.a){log.ok++;if(log.bad[Q.f]&&--log.bad[Q.f]<=0)delete log.bad[Q.f]}else log.bad[Q.f]=(log.bad[Q.f]||0)+1;save();paint();stat();$('next').focus({preventScroll:true})};
+const fam=v=>kana(v.normalize('NFKC')).replace(/\s/g,'').replace(/科$/,'');
+$('quiz').onsubmit=e=>{e.preventDefault();const v=$('wi').value;if(!v.trim()||Q.p!==undefined)return;Q.t=v;const f=M.get(Q.a);done([fam(short(f)),fam(f.sci)].includes(fam(v))?Q.a:0)};
+$('quiz').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||!Q||Q.p!==undefined)return;done(+b.dataset.a)};
+$('why').onclick=e=>{if(e.target.id==='next')next()};$('scope').onchange=$('kind').onchange=next;next();stat();
+const route=()=>{const h=location.hash.slice(1),v=['compare','quiz','data'].includes(h)?h:'tree';for(const x of['tree','compare','quiz','data']){$('v-'+x).hidden=x!==v;document.querySelector(`nav a[href="#${x}"]`).toggleAttribute('aria-current',x===v)}if(v==='tree')show(M.get(+h.slice(2))||null)};
+addEventListener('hashchange',route);route();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({c:[1,2,3].map(n=>$('c'+n).value),s:$('scope').value,k:$('kind').value,Q}));
+const d=hot?.data;if(d&&d.c){d.c.forEach((v,i)=>$('c'+(i+1)).value=v);cmp();$('scope').value=d.s;$('kind').value=d.k;if(d.Q&&[d.Q.f,...d.Q.c].every(i=>M.has(i))){Q=d.Q;paint()}}
+};
+fetch('taxa.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(e=>{console.error(e);$('now').innerHTML='<p>データを読み込めませんでした。ページを開き直してください。</p>'});
+}
+</script></body></html>
