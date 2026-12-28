@@ -36,6 +36,8 @@ class T(unittest.TestCase):
         self.assertFalse([k for k, v in rn.items() if v[0] == 'スズキ目'])
         self.assertEqual(J['ニホンイシガメ']['cls'][2], 'Reptilia'); self.assertEqual(J['ホオジロ']['cls'][3:5], ['Passeriformes', 'Emberizidae'])
         self.assertEqual(J['ワカメ']['cls'][:3], ['Chromista', 'Ochrophyta', 'Phaeophyceae'])
+    def test_stamp(self):
+        import stamp; self.assertIn('?v=' + stamp.stamp(), (R/'docs/index.html').read_text('utf8'), 'python tools/stamp.py を実行してください')
     def test_db(self):
         with tempfile.TemporaryDirectory() as t:
             p = Path(t)/'x.sqlite'; self.assertEqual(make_db.build(p), len(D)); c = sqlite3.connect(p)

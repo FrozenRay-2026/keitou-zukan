@@ -81,9 +81,11 @@ pre{overflow-x:auto;background:var(--deep);color:#f3faec;padding:16px;border-rad
 <h3>クイズの配分の根拠</h3><p>公式案内にあるのは範囲だけで、問題数の内訳はありません。そこで、受験者が公開している記録（<a href="https://note.com/seakasan/n/n490f3beca36c">合格体験記</a>、<a href="https://midikanasizen.com/2022/11/11/seibutubunrui/">勉強法と問題数</a>、<a href="https://kontyuki.com/%E7%94%9F%E7%89%A9%E5%88%86%E9%A1%9E%E6%8A%80%E8%83%BD%E6%A4%9C%E5%AE%9A2%E7%B4%9A%EF%BC%88%E5%8B%95%E7%89%A9%E9%83%A8%E9%96%80%EF%BC%89%E3%81%AE%E5%8B%89%E5%BC%B7%E6%B3%95%E3%81%A8%E5%8F%82%E8%80%83/">2024年の問題数</a>）と、公式の3・4級の出題例から重みを決めました。過去問の文章は使っていません。</p>
 <h3>2級動物部門の範囲</h3><p>公式案内では、生物学の基礎や関連法規などの共通問題と、日本の動物の専門問題が出ます。対象は哺乳類、鳥類、爬虫類、両生類、淡水・汽水の魚類、昆虫などの節足動物、軟体動物などです（<a href="https://www.jwrc.or.jp/service/approval/examinee/second.htm">公式ページ</a>）。このページでは、法規、標本作製、細かい計測値（歯式や鱗の数など）は練習できません。</p></section>
 </main>
-<script src="quiz.js"></script>
 <script>
 {
+// 版の印。ブラウザに残った古いファイルと新しいページが混ざるのを防ぐ（tools/stamp.py が書き換える）
+const V=location.hostname.endsWith('github.io')?'?v=305ac839':'';
+const engine=new Promise((ok,ng)=>{const e=document.createElement('script');e.src='quiz.js'+V;e.onload=()=>ok();e.onerror=ng;document.head.append(e)});
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),rnd=a=>a[Math.random()*a.length|0];
 const mixup=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 $('dbs').innerHTML=[['Catalogue of Life','https://www.catalogueoflife.org/','全生物の種リスト。学名と分類を調べる第一候補。'],['ChecklistBank','https://www.checklistbank.org/','Catalogue of Lifeなどのデータ本体。APIとダウンロードがある。'],['NCBI Taxonomy','https://www.ncbi.nlm.nih.gov/taxonomy','DNA配列とつながる分類。系統関係を反映した中間の分類群が多い。'],['Open Tree of Life','https://tree.opentreeoflife.org/','研究論文の系統樹を合成した巨大な系統樹。'],['WoRMS','https://www.marinespecies.org/','海の生き物に強い。'],['日本爬虫両棲類学会 標準和名リスト','https://herpetology.jp/wamei/index_j.php','日本の爬虫類・両生類の和名、学名、科。随時更新される。'],['日本鳥類目録 改訂第8版','https://ornithology.jp/checklist.html','日本鳥学会による鳥類の基準。リストと正誤表がある。'],['日本産魚類全種目録','https://www.museum.kagoshima-u.ac.jp/staff/motomura/jaf.html','日本の魚類すべての和名と学名。Excelで更新が続く。'],['世界哺乳類標準和名リスト','https://www.mammalogy.jp/list/','日本哺乳類学会の標準和名。最新は2021年度版。'],['YList','http://ylist.info/','日本の植物の和名と学名を調べる。']].map(d=>`<li><a href="${d[1]}">${d[0]}</a><span>${d[2]}</span></li>`).join('');
@@ -189,6 +191,6 @@ addEventListener('hashchange',route);route();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({c:[1,2,3].map(n=>$('c'+n).value),s:$('scope').value,k:$('kind').value,Q}));
 const d=hot?.data;if(d&&d.c){d.c.forEach((v,i)=>$('c'+(i+1)).value=v);cmp();$('scope').value=d.s;$('kind').value=d.k;if(d.Q&&d.Q.e&&M.has(d.Q.f)){turn++;Q=d.Q;paint()}}
 };
-Promise.all(['taxa.json','ranks.json','traits.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(start).catch(e=>{console.error(e);$('now').innerHTML='<p>データを読み込めませんでした。ページを開き直してください。</p>'});
+Promise.all([...['taxa.json','ranks.json','traits.json'].map(u=>fetch(u+V).then(r=>{if(!r.ok)throw 0;return r.json()})),engine]).then(start).catch(e=>{console.error(e);$('now').innerHTML='<p>データを読み込めませんでした。ページを開き直してください。</p>'});
 }
 </script></body></html>

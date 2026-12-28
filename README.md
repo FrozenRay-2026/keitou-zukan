@@ -38,6 +38,7 @@ GitHubの Settings → Pages で、Source を「Deploy from a branch」、ブラ
 pip install taxoniq
 python tools/build.py
 python tools/make_db.py
+python tools/stamp.py
 python -m unittest discover tests
 node tests/quiz.mjs
 ```
