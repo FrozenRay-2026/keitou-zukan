@@ -82,12 +82,12 @@ for x in S:
     if g: x['wiki_group'] = 1
 TR = []
 JS = {x['ja'].split('（')[0]: x for x in S} | {x['ja']: x for x in S}
-for q, y, n, why in rows('traits.psv'):
+for q, y, n, why, *ref in rows('traits.psv'):
     y, n = y.split(','), n.split(',')
     for a in y + n:
         if a not in JS: bad.append(('traits', q, a))
     if set(y) & set(n) or len(n) < 3: bad.append(('traits 重複か不足', q))
-    TR.append(dict(q=q, yes=y, no=n, why=why))
+    TR.append(dict(q=q, yes=y, no=n, why=why, **({'ref': ref} if ref else {})))
 if bad: print(*bad, sep='\n'); sys.exit('未解決の項目があります')
 (R/'docs/taxa.json').write_text('[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in out) + '\n]\n', 'utf8')
 (R/'docs/ranks.json').write_text(json.dumps(used, ensure_ascii=False, indent=0) + '\n', 'utf8')

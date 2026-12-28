@@ -43,7 +43,7 @@ g.Quiz = function (T, RN, TR) {
   const area = new Map(SP.map(t => [t.id, t.cls[0] === 'Plantae' ? '植物' : t.cls[0] !== 'Animalia' ? 'ほか' : k(t, '綱') === 'Mammalia' ? '哺乳類' : k(t, '綱') === 'Aves' ? '鳥類' : ['Reptilia', 'Amphibia'].includes(k(t, '綱')) ? '爬虫類・両生類' :
     under(t, 'Vertebrata') ? '魚類' : k(t, '綱') === 'Insecta' ? '昆虫類' : k(t, '門') === 'Arthropoda' ? '昆虫以外の節足動物' : 'ほか']));
   const sw = t => RARE.has(short(t)) ? .12 : 1;
-  const opt = (t, r, extra) => ({ i: t.id, t: t.ja, s: r ? gname(t, r) + (r === '属' ? '属' : '') : extra ? extra(t) : short(fam(t)) });
+  const opt = (t, r, extra) => ({ i: t.id, r: t.id, t: t.ja, s: r ? gname(t, r) + (r === '属' ? '属' : '') : extra ? extra(t) : short(fam(t)) });
   const up = r => LV[r] - 1, lower = { 門: '綱', 綱: '目', 目: '科' };
   // 同じ上位階級の中から誤答を選ぶ。足りなければ1つずつ範囲を広げる
   const rivals = (b, r, n, w, pool) => { const o = []; for (let u = up(r); u >= 0 && o.length < n; u--) o.push(...take(pool.filter(x => !o.includes(x) && settled(x, r) && x.cls[u] === b.cls[u] && k(x, r) !== k(b, r)), n - o.length, x => w(x) * dist(r, x))); return o };
@@ -58,7 +58,7 @@ g.Quiz = function (T, RN, TR) {
     const g0 = r === '属' ? '' : gname(b, r), a = pick(m, x => sw(x) * (alike(short(x), short(b)) ? .3 : 1));
     const d = rivals(b, r, 3, x => sw(x) * (alike(short(x), short(b)) || (g0 && has(short(x), g0)) ? 6 : 1), SP); if (d.length < 3) return;
     const h = alike(short(a), short(b)) || (g0 && has(short(a), g0) && has(short(b), g0)), t = d.some(x => alike(short(x), short(b)) || (g0 && has(short(x), g0)));
-    return { q: `${b.ja}と同じ${r}に属するものはどれ？`, a: a.id, c: [a, ...d].map(x => opt(x, r)), f: b.parent, w: score(h, t) * (giveaway(short(b), short(a), d.map(short)) ? .03 : 1), e: `${short(b)}と${short(a)}は${r === '属' ? k(b, r) + '属' : gname(b, r)}。` };
+    return { b: b.id, q: `${b.ja}と同じ${r}に属するものはどれ？`, a: a.id, c: [a, ...d].map(x => opt(x, r)), f: b.parent, w: score(h, t) * (giveaway(short(b), short(a), d.map(short)) ? .03 : 1), e: `${short(b)}と${short(a)}は${r === '属' ? k(b, r) + '属' : gname(b, r)}。` };
   };
   const odd = (r, b, pool) => {
     if (!settled(b, r)) return;
@@ -74,34 +74,34 @@ g.Quiz = function (T, RN, TR) {
     const seen = new Map(), n = short(b); for (let u = up(r); u >= 0 && seen.size < 3; u--) { const c = new Map(); for (const x of SP) if (settled(x, r) && x.cls[u] === b.cls[u] && k(x, r) !== k(b, r) && !seen.has(k(x, r))) c.set(k(x, r), x); for (const x of take([...c.values()], 3 - seen.size, x => r !== '属' && has(n, gname(x, r)) ? 30 : 1)) seen.set(k(x, r), x) }
     if (seen.size < 3) return;
     const all = [b, ...seen.values()], h = r !== '属' && has(n, gname(b, r)), t = r !== '属' && [...seen.values()].some(x => has(n, gname(x, r)));
-    return { q: r === '属' ? `${b.ja}の属（学名）はどれ？` : `${b.ja}は何${r}？`, a: k(b, r), c: all.map(x => ({ i: k(x, r), t: gname(x, r), s: r === '属' ? '例: ' + short(x) : k(x, r) })), f: b.parent, w: score(h && !t, t) * (h && t ? .1 : 1), e: `${short(b)}は${gname(b, r)}${r === '属' ? '属' : ''}（${b.sci}）。` };
+    return { b: b.id, q: r === '属' ? `${b.ja}の属（学名）はどれ？` : `${b.ja}は何${r}？`, a: k(b, r), c: all.map(x => ({ i: k(x, r), r: x.id, t: gname(x, r), s: r === '属' ? '例: ' + short(x) : k(x, r) })), f: b.parent, w: score(h && !t, t) * (h && t ? .1 : 1), e: `${short(b)}は${gname(b, r)}${r === '属' ? '属' : ''}（${b.sci}）。` };
   };
   const near = (b, pool) => {
     const lb = L.get(b.id), dep = x => { const l = L.get(x.id); let i = 0; while (l[i] === lb[i]) i++; return i };
     const c = SP.filter(x => x !== b && x.parent !== b.parent && x.cls[0] === b.cls[0] && dep(x) > 3).map(x => [x, dep(x)]); const a = pick(c, x => (3 ** x[1]) * sw(x[0])); if (!a) return;
     const lo = c.filter(x => x[1] < a[1]), d = take(lo, 3, x => (4 ** x[1]) * sw(x[0]) * (alike(short(x[0]), short(b)) ? 8 : 1)); if (d.length < 3) return;
     const anc = M.get(lb[a[1] - 1]), h = alike(short(a[0]), short(b)), t = d.some(x => alike(short(x[0]), short(b)));
-    return { q: `${b.ja}にもっとも近縁なものはどれ？`, a: a[0].id, c: [a[0], ...d.map(x => x[0])].map(x => opt(x, null, y => { const l = L.get(y.id); let i = 0; while (l[i] === lb[i]) i++; return short(M.get(lb[i - 1])) + 'まで共通' })), f: b.parent, w: score(h, t) * (giveaway(short(b), short(a[0]), d.map(x => short(x[0]))) ? .03 : 1) * (area.get(b.id) === 'ほか' ? 2 : 1) * (['Animalia', 'Metazoa', 'Bilateria'].includes(anc.sci) ? 0 : 1), e: `この中では、${short(b)}と${short(a[0])}だけが${short(anc)}に含まれます。` };
+    return { b: b.id, q: `${b.ja}にもっとも近縁なものはどれ？`, a: a[0].id, c: [a[0], ...d.map(x => x[0])].map(x => opt(x, null, y => { const l = L.get(y.id); let i = 0; while (l[i] === lb[i]) i++; return short(M.get(lb[i - 1])) + 'まで共通' })), f: b.parent, w: score(h, t) * (giveaway(short(b), short(a[0]), d.map(x => short(x[0]))) ? .03 : 1) * (area.get(b.id) === 'ほか' ? 2 : 1) * (['Animalia', 'Metazoa', 'Bilateria'].includes(anc.sci) ? 0 : 1), e: `この中では、${short(b)}と${short(a[0])}だけが${short(anc)}に含まれます。` };
   };
   const sci = (b, pool) => {
     if ((b.alt || []).length) return;
     const d = rivals(b, '属', 3, x => sw(x) * ((x.alt || []).length ? 0 : 1) * (x.parent === b.parent ? 3 : 1), SP); if (d.length < 3 || new Set(d.map(x => x.sci)).size < 3) return;
     const all = [b, ...d], rev = Math.random() < .35;
-    return { q: rev ? `学名が ${b.sci} の生き物はどれ？` : `${b.ja}の学名はどれ？`, a: b.id, c: all.map(x => ({ i: x.id, t: rev ? x.ja : x.sci, s: rev ? x.sci : x.ja, sci: !rev })), f: b.parent, w: area.get(b.id) === 'ほか' ? .3 : 1, e: `${short(b)}の学名は ${b.sci}（${short(fam(b))}）。` };
+    return { q: rev ? `学名が ${b.sci} の生き物はどれ？` : `${b.ja}の学名はどれ？`, a: b.id, c: all.map(x => ({ i: x.id, r: x.id, t: rev ? x.ja : x.sci, s: rev ? x.sci : x.ja, sci: !rev })), f: b.parent, w: area.get(b.id) === 'ほか' ? .3 : 1, e: `${short(b)}の学名は ${b.sci}（${short(fam(b))}）。` };
   };
   const trait = pool => {
     const x = rnd(TR), y = x.yes.map(n => J.get(n)).filter(t => pool.has(t.id)); if (!y.length) return;
     const a = rnd(y), d = mix(x.no.map(n => J.get(n))).slice(0, 3), t = d.some(z => alike(short(z), short(a)));
-    return { q: `次のうち、${x.q}はどれ？`, a: a.id, c: [a, ...d].map(z => opt(z)), f: a.parent, w: (t ? 1.5 : 1) * Math.min(1.4, .5 + x.yes.length * .15), e: x.why };
+    return { q: `次のうち、${x.q}はどれ？`, a: a.id, c: [a, ...d].map(z => opt(z)), f: a.parent, w: (t ? 1.5 : 1) * Math.min(1.4, .5 + x.yes.length * .15), e: x.why, ref: x.ref };
   };
   const feature = (b, pool) => {
     if (Math.random() < .3) { const f = fam(b), s = short(f).replace(/科$/, ''); if (f.note.includes(s) || f.note.includes(short(b))) return; const all = [b]; for (const x of mix(rivals(b, '科', 12, () => 1, SP))) if (all.length < 4 && !all.some(y => y.parent === x.parent)) all.push(x); if (all.length < 4) return;
-      return { q: `次の特徴をもつ科はどれ？「${f.note}」`, a: f.id, c: all.map(x => ({ i: x.parent, t: short(fam(x)), s: '例: ' + short(x) })), f: f.id, w: 1, e: `${short(f)}（${f.sci}）。` } }
+      return { q: `次の特徴をもつ科はどれ？「${f.note}」`, a: f.id, c: all.map(x => ({ i: x.parent, r: x.id, t: short(fam(x)), s: '例: ' + short(x) })), f: f.id, w: 1, e: `${short(f)}（${f.sci}）。` } }
     if (b.note.length < 15 || b.note.includes(short(b)) || /ない。$/.test(b.note) && b.note.length < 20) return;
     const d = [...take(SP.filter(x => x !== b && x.parent === b.parent), 2, sw)]; d.push(...rivals(b, '科', 3 - d.length, x => sw(x), SP)); if (d.length < 3) return;
     return { q: `最もよく当てはまるものはどれ？「${b.note}」`, a: b.id, c: [b, ...d].map(x => opt(x)), f: b.parent, w: d.some(x => x.parent === b.parent) ? 1.5 : 1, e: `${short(b)}（${short(fam(b))}）。` };
   };
-  const write = b => ({ q: `${b.ja}は何科？ 科名を書いてください。`, a: b.parent, c: [], in: 1, f: b.parent, w: has(short(b), short(fam(b))) ? .01 : has(short(b), 'ネズミ科') || SP.some(x => x.parent !== b.parent && x.cls[3] === b.cls[3] && has(short(b), short(fam(x)))) ? 3 : 1, e: `${short(b)}は${short(fam(b))}（${fam(b).sci}）。` });
+  const write = b => ({ b: b.id, q: `${b.ja}は何科？ 科名を書いてください。`, a: b.parent, c: [], in: 1, f: b.parent, w: has(short(b), short(fam(b))) ? .01 : has(short(b), 'ネズミ科') || SP.some(x => x.parent !== b.parent && x.cls[3] === b.cls[3] && has(short(b), short(fam(x)))) ? 3 : 1, e: `${short(b)}は${short(fam(b))}（${fam(b).sci}）。` });
 
   const photo = b => {
     if (b.wiki_group || /酵母|カビ/.test(b.ja)) return;

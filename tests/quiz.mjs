@@ -7,6 +7,7 @@ const N = +process.argv[2] || 3000, cnt = {}, ar = {}, sample = {}; let easy = 0
 for (let i = 0; i < N; i++) {
   const q = Z.make({ pool: A, kind: 'mix' }); assert(q); cnt[q.k] = (cnt[q.k] || 0) + 1; ar[Z.area.get(T.find(t => t.parent === q.f).id)] = (ar[Z.area.get(T.find(t => t.parent === q.f).id)] || 0) + 1;
   (sample[q.k] ||= []).push(q.q + ' [' + q.c.map(c => (c.i === q.a ? '◎' : '') + c.t.split('（')[0]).join('/') + ']');
+  for (const c of q.c) assert(M.get(c.r)?.rank === '種', q.q); if (q.b) assert(M.get(q.b).rank === '種');
   if (q.in) { assert(Z.judge(q, M.get(q.a).ja)); continue }
   assert.equal(q.c.length, 4); assert.equal(new Set(q.c.map(c => c.i)).size, 4, q.q); assert.equal(new Set(q.c.map(c => c.t)).size, 4, q.q); assert.equal(q.c.filter(c => c.i === q.a).length, 1);
   if (LV[q.k]) { lev++; const g = c => M.get(c.i)?.cls?.[LV[q.k]];
