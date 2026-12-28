@@ -33,6 +33,7 @@ class T(unittest.TestCase):
                 self.assertEqual(len(x['cls']), 6, x['ja']); self.assertTrue(x['wiki']); self.assertEqual(x['cls'][5], x['sci'].split()[0])
                 for s in x['cls'][:4]: self.assertTrue(s in rn or (s == '' and x['ja'] == 'カワニナ'), (x['ja'], s))
         self.assertEqual(J['オナガ']['cls'], ['Animalia', 'Chordata', 'Aves', 'Passeriformes', 'Corvidae', 'Cyanopica'])
+        self.assertFalse([k for k, v in rn.items() if v[0] == 'スズキ目'])
         self.assertEqual(J['ニホンイシガメ']['cls'][2], 'Reptilia'); self.assertEqual(J['ホオジロ']['cls'][3:5], ['Passeriformes', 'Emberizidae'])
         self.assertEqual(J['ワカメ']['cls'][:3], ['Chromista', 'Ochrophyta', 'Phaeophyceae'])
     def test_db(self):
