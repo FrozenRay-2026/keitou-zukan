@@ -4,7 +4,7 @@
 'use strict';
 const LV = { 門: 1, 綱: 2, 目: 3, 科: 4, 属: 5 };
 // 2級動物部門の出題数の目安（受験者の公開記録）に合わせた、分類群の重み
-const AREA = { 哺乳類: 10, 鳥類: 11, '爬虫類・両生類': 11, 魚類: 12, 昆虫類: 16, '昆虫以外の節足動物': 7, ほか: 8, 植物: 0 };
+const AREA = { 哺乳類: 10, 鳥類: 11, '爬虫類・両生類': 10, 魚類: 8.5, 昆虫類: 19, '昆虫以外の節足動物': 8, ほか: 9, 植物: 0 };
 // 問題の種類の重み
 // 写真は、Wikipediaに接続できるときだけ出す（受験者の記録では100問中10問ほどが写真問題）
 const CAT = { 写真: 11, 門: 6, 綱: 6, 目: 14, 科: 28, 属: 10, 学名: 8, 近縁: 6, 生態: 20, 特徴: 10, 記述: 6 };
@@ -108,30 +108,38 @@ g.Quiz = function (T, RN, TR) {
     const d = [...take(SP.filter(x => x !== b && x.parent === b.parent), 3, sw)]; if (d.length < 3) d.push(...rivals(b, '科', 3 - d.length, sw, SP)); if (d.length < 3) return;
     return { q: '写真の生き物はどれ？', a: b.id, c: [b, ...d].map(x => opt(x)), f: b.parent, w: 1, photo: b.id, e: `${short(b)}（${short(fam(b))}）。${b.note}` };
   };
-  let recent = [];
-  /* o.pool: 出題範囲の種, o.kind: 'mix'か種類名, o.mul: 種類ごとの倍率, o.even: 分類群の重みを使わない */
+  let recent = [], past = [];   // past: 最近出した問題の分類群
+  // 分類群の重み。最近出しすぎたものを下げ、少ないものを上げて、偏りや連続をならす
+  const areaW = (a, o, cat) => {
+    const base = x => (o.even ? 1 : AREA[x] || .001) * (o.area && x in o.area ? o.area[x] : 1), all = [...o.areas].reduce((s, x) => s + base(x), 0) || 1;
+    const want = base(a) / all * past.length, got = past.filter(x => x === a).length;
+    return base(a) * (MEAN[cat] ? MEAN[cat][a] : 1) * ((want + 1) / (got + 1)) ** 2 * (past[past.length - 1] === a && o.areas.size > 2 ? .35 : 1);
+  };
+  /* o.area: 分類群ごとの倍率, o.pool: 出題範囲の種, o.kind: 'mix'か種類名, o.mul: 種類ごとの倍率, o.even: 分類群の重みを使わない */
   const make = o => {
     const pool = o.pool, ids = new Set(pool.map(t => t.id)); if (!pool.length) return null;
     const kinds = o.kind && o.kind !== 'mix' ? [o.kind] : Object.keys(CAT).filter(c => c !== '写真' || o.photo);
     for (let turn = 0; turn < 12; turn++) {
       const cat = pick(kinds, c => kinds.length === 1 ? 1 : CAT[c] * (o.mul && c in o.mul ? o.mul[c] : 1)); if (!cat) return null;
-      const by = {}; for (const t of pool) (by[area.get(t.id)] ||= []).push(t);
+      const by = {}; for (const t of pool) (by[area.get(t.id)] ||= []).push(t); o.areas = new Set(Object.keys(by));
       const cand = [];
       for (let i = 0; i < 90; i++) {
-        const ar = pick(Object.keys(by), a => (o.even ? 1 : AREA[a] || .001) * (MEAN[cat] ? MEAN[cat][a] : 1)); if (!ar) break;
+        const ar = pick(Object.keys(by), a => areaW(a, o, cat)); if (!ar) break;
         const b = pick(by[ar], sw);
         const x = cat === '生態' ? trait(ids) : cat === '特徴' ? feature(b, pool) : cat === '記述' ? write(b) : cat === '写真' ? photo(b) : cat === '学名' ? sci(b, pool) : cat === '近縁' ? near(b, pool) :
           pick([same, odd, which], f => f === same ? 5 : f === odd ? 3 : cat === '属' ? .8 : cat === '綱' ? 1.2 : 2.5)(cat, b, pool);
-        if (x && x.w > 0 && !recent.includes(x.q + (x.photo || ''))) cand.push(x);
+        if (x && x.w > 0 && !recent.includes(x.q + (x.photo || ''))) { x.ar = area.get(x.b || x.photo || x.c.find(c => c.i === x.a).r); cand.push(x) }
       }
-      const x = pick(cand, c => c.w); if (!x || (x.w < .1 && turn < 11)) continue;
+      // 先に分類群を決め、その中から問題を選ぶ（作りやすい分類群に偏らないように）
+      const best = {}; for (const c of cand) best[c.ar] = Math.max(best[c.ar] || 0, c.w);
+      const ar = pick(Object.keys(best), a => areaW(a, o, cat) * Math.min(1, best[a])), x = ar && pick(cand.filter(c => c.ar === ar), c => c.w); if (!x || (x.w < .1 && turn < 11)) continue;
       recent.push(x.q + (x.photo || '')); if (recent.length > 40) recent.shift();
-      x.k = cat; x.c = mix(x.c); return x;
+      past.push(x.ar); if (past.length > 20) past.shift(); x.k = cat; x.c = mix(x.c); return x;
     }
     return null;
   };
   const norm = v => kata(v.toLowerCase()).replace(/\s/g, '').replace(/科$/, '');
   const judge = (q, v) => { const f = M.get(q.a); return [norm(short(f)), norm(f.sci)].includes(norm(v)) };
-  return { make, judge, giveaway, cats: Object.keys(CAT), has, alike, area };
+  return { make, judge, giveaway, areas: Object.keys(AREA).filter(a => a !== '植物'), cats: Object.keys(CAT), has, alike, area };
 };
 })(typeof window === 'undefined' ? globalThis : window);

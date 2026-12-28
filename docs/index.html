@@ -61,13 +61,13 @@ select{width:100%;border:1px solid var(--sub);border-radius:8px;background:var(-
 .q{font-size:clamp(22px,4vw,30px);font-weight:900;line-height:1.35;text-wrap:balance}.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(280px,34%)),1fr));gap:10px;margin:18px 0}
 .ch button{border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:12px 16px;text-align:left;font-size:18px;font-weight:700}.ch small{display:block;font-weight:400;font-size:14px}.ch button:not(:disabled):hover{border-color:var(--act)}.ch button:disabled{cursor:default;opacity:1;color:var(--ink)}.ch .ok:disabled{background:var(--act);color:var(--on);border-color:var(--act)}.ch .ng:disabled{border-color:var(--ng);color:var(--ng)}
 .wf{display:flex;gap:10px;margin:18px 0;max-width:520px}.wf input{flex:1;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 14px;font-size:18px}.wf button{flex:none}
-.mul{margin:-8px 0 22px}.mul summary{cursor:pointer;padding:10px 0;font-weight:700}#mul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}#mul label{font-size:14px}.kd{font-size:14px;color:var(--sub);font-weight:700}
+.mul{margin:-8px 0 22px}.mul summary{cursor:pointer;padding:10px 0;font-weight:700}.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}.mg label{font-size:14px}.kd{font-size:14px;color:var(--sub);font-weight:700}
 .rate{display:grid;grid-template-columns:11em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px;margin-top:8px}.rate i{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.rate b{display:block;height:100%;background:var(--act)}.rate span:last-child{text-align:right}
 #why{min-height:120px}.ch3{margin:22px 0 6px}.card{border-top:1px solid var(--line)}.card:last-child{border-bottom:1px solid var(--line)}.card summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;min-height:52px;padding:8px 0}.card summary::after{content:"開く";margin-left:auto;font-size:14px;text-decoration:underline;text-underline-offset:4px}.card[open] summary::after{content:"閉じる"}.card summary span{font-size:13px;font-weight:700;border:1px solid var(--sub);border-radius:99px;padding:0 10px}.card summary .good{background:var(--act);color:var(--on);border-color:var(--act)}.card summary b{font-size:18px}.card small{font-weight:400;font-size:14px}.card>div{padding:0 0 18px}#why .card p{margin-bottom:6px}#why .ln{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.ln a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}#why .rh{font-weight:700;font-size:14px;margin:12px 0 2px}.refs{margin:0;padding-left:1.2em;font-size:15px}#why p{margin-bottom:12px}#weak{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}#weak button{margin:8px 8px 0 0}
 </style>
 <section id="v-quiz" class="w pad" hidden><h2>分類クイズ</h2><p class="lead">分類群と問題の種類の割合を、2級動物部門の出題傾向に近づけています。名前だけで答えがわかる問題は避け、紛らわしいものを多く出します。公式の過去問ではありません。</p>
 <div class="bar"><label>範囲<select id="scope"></select></label><label>形式<select id="kind"></select></label><p id="score"></p></div>
-<details class="mul"><summary>問題の種類ごとの出やすさを変える</summary><div id="mul"></div></details>
+<details class="mul"><summary>出やすさを変える</summary><h3>分類群</h3><p class="lead">範囲が「2級動物」のときに効きます。</p><div class="mg" id="amul"></div><h3 style="margin-top:16px">問題の種類</h3><div class="mg" id="mul"></div></details>
 <div id="quiz"></div><div id="why" aria-live="polite"></div><div id="weak"></div></section>
 <style>
 #v-data h3{margin:28px 0 8px}.db{list-style:none;padding:0;margin:0}.db li{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:0 20px}.db a{font-weight:700}
@@ -84,7 +84,7 @@ pre{overflow-x:auto;background:var(--deep);color:#f3faec;padding:16px;border-rad
 <script>
 {
 // 版の印。ブラウザに残った古いファイルと新しいページが混ざるのを防ぐ（tools/stamp.py が書き換える）
-const V=location.hostname.endsWith('github.io')?'?v=305ac839':'';
+const V=location.hostname.endsWith('github.io')?'?v=69a90776':'';
 const engine=new Promise((ok,ng)=>{const e=document.createElement('script');e.src='quiz.js'+V;e.onload=()=>ok();e.onerror=ng;document.head.append(e)});
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),rnd=a=>a[Math.random()*a.length|0];
 const mixup=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -163,13 +163,14 @@ document.addEventListener('toggle',e=>{if(e.target.matches?.('.card'))fill(e.tar
 // クイズ（問題の作り方と重みは quiz.js）
 const Z=Quiz(T,RN,TR),LVN=['出さない','少なめ','標準','多め'],LVM=[0,.4,1,2.5];
 let log={n:0,ok:0,bad:{}};try{const o=JSON.parse(localStorage.getItem('bunrui-1'));if(o&&o.bad)log=o}catch{}
-log.by??={};log.mul??={};
+log.by??={};log.mul??={};log.amul??={};
 const save=()=>{try{localStorage.setItem('bunrui-1',JSON.stringify(log))}catch{}};
 const SC=[['2級動物（出題傾向の配分）',['Metazoa']],['鳥類',['Aves']],['哺乳類',['Mammalia']],['爬虫類・両生類',['Testudines','Squamata','Amphibia']],['魚類',['Actinopterygii','Chondrichthyes','Cyclostomata']],['昆虫類',['Insecta']],['昆虫以外の節足動物',['Chelicerata','Myriapoda','Malacostraca','Branchiopoda','Thecostraca']],['軟体動物',['Mollusca']],['植物',['Viridiplantae']]].map(([n,g])=>[n,SP.filter(t=>g.some(x=>under(x,t)))]).concat([['全生物',SP]]);
 $('scope').innerHTML=SC.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('')+'<option value="weak">苦手な科</option>';
 const KN={門:'門を問う',綱:'綱を問う',目:'目を問う',科:'科を問う',属:'属を問う',学名:'学名',近縁:'もっとも近縁なもの',生態:'生態・分布・外来種',特徴:'特徴から当てる',記述:'科名を書く（記述）',写真:'写真から種名'};
 $('kind').innerHTML='<option value="mix">おまかせ（出題傾向の配分）</option>'+['門','綱','目','科','属','学名','近縁','生態','特徴','記述','写真'].map(k=>`<option value="${k}">${KN[k]}</option>`).join('');
 $('mul').innerHTML=Object.keys(KN).map(k=>`<label>${KN[k]}<select id="mul-${Z.cats.indexOf(k)}" data-k="${k}">${LVN.map((n,i)=>`<option value="${i}" ${i===(log.mul[k]??2)?'selected':''}>${n}</option>`).join('')}</select></label>`).join('');
+$('amul').innerHTML=Z.areas.map((k,n)=>`<label>${k==='ほか'?'そのほかの動物':k}<select id="amul-${n}" data-k="${k}">${LVN.map((x,i)=>`<option value="${i}" ${i===(log.amul[k]??2)?'selected':''}>${x}</option>`).join('')}</select></label>`).join('');
 let Q=null,turn=0,online=location.hostname.endsWith('github.io')||location.hostname==='localhost';
 const stat=()=>{$('score').textContent=log.n?`これまで ${log.n}問中 ${log.ok}問正解（${Math.round(log.ok/log.n*100)}%）`:'';const by=Object.entries(log.by).filter(([k])=>KN[k]);const b=Object.entries(log.bad).filter(([i])=>M.has(+i)).sort((x,y)=>y[1]-x[1]).slice(0,8);
 $('weak').innerHTML=(b.length?'<h3>復習したい科</h3>'+b.map(([i])=>`<button class="alt" data-go="${i}">${esc(short(M.get(+i)))}</button>`).join(''):'')+(by.length?`<h3 style="margin-top:20px">種類ごとの正解率</h3>${by.map(([k,[n,o]])=>`<div class="rate"><span>${KN[k]}</span><i><b style="width:${o/n*100}%"></b></i><span>${o}/${n}</span></div>`).join('')}`:'')};
@@ -177,13 +178,14 @@ const paint=()=>{if(!Q){$('quiz').innerHTML=`<p>${$('scope').value==='weak'?'苦
 const d=Q.p!==undefined;$('quiz').innerHTML=`<p class="kd">${KN[Q.k]}</p><p class="q">${esc(Q.q)}</p>${Q.photo?'<figure class="pic" id="qp"></figure>':''}`+(Q.in?`<form id="wf" class="wf"><input id="wi" aria-label="科名" placeholder="例: 〇〇科" autocomplete="off" autocapitalize="off" ${d?'disabled':''} value="${esc(Q.t||'')}"><button class="go" ${d?'hidden':''}>答え合わせ</button></form>`:`<div class="ch">${Q.c.map((c,i)=>`<button data-a="${i}" ${d?'disabled':''} class="${d?(c.i===Q.a?'ok':c.i===Q.p?'ng':''):''}">${c.sci||(Q.k==='属'&&typeof c.i==='string')?`<i>${esc(c.t)}</i>`:esc(c.t)}${d?`<small>${esc(c.s)}${c.i===Q.a?'（正解）':c.i===Q.p?'（選んだ答え）':''}</small>`:''}</button>`).join('')}</div>`);
 if(Q.photo)showPic($('qp'),M.get(Q.photo),d,'問題の写真');
 const f=M.get(Q.f);$('why').innerHTML=d?`<p><b>${Q.p===Q.a?'正解です。':'不正解です。'}</b> ${esc(Q.e)}</p>${['科','記述'].includes(Q.k)?`<p>${esc(short(f))}: ${esc(f.note)}</p>`:''}<button class="go" id="next">次の問題</button>${Q.k==='生態'?`<p class="rh">問題の根拠</p><p style="font-size:15px">${Q.ref?`<a href="${esc(Q.ref[1])}" target="_blank" rel="noopener">${esc(Q.ref[0])}</a>`:'この問題の解説は、特定の文献と照合していません。下の解説ページや図鑑で確かめてください。'}</p>`:''}${cards(Q)}`:'';document.querySelectorAll('#why .card').forEach(fill)};
-const next=async()=>{const y=$('quiz').getBoundingClientRect().top;if(y<0)scrollTo(0,scrollY+y-90);const me=++turn,v=$('scope').value,kind=$('kind').value;const pool=v==='weak'?SP.filter(t=>log.bad[t.parent]):SC[v][1];const o={pool,kind,even:v!=='0',mul:Object.fromEntries(Object.keys(KN).map(k=>[k,LVM[log.mul[k]??2]]))};
+const next=async()=>{const y=$('quiz').getBoundingClientRect().top;if(y<0)scrollTo(0,scrollY+y-90);const me=++turn,v=$('scope').value,kind=$('kind').value;const pool=v==='weak'?SP.filter(t=>log.bad[t.parent]):SC[v][1];const o={pool,kind,even:v!=='0',area:v==='0'?Object.fromEntries(Z.areas.map(k=>[k,LVM[log.amul[k]??2]])):null,mul:Object.fromEntries(Object.keys(KN).map(k=>[k,LVM[log.mul[k]??2]]))};
 let q=null;for(let i=0;i<4;i++){q=Z.make({...o,photo:online||kind==='写真'});if(!q?.photo)break;const x=await photo(M.get(q.photo)).catch(()=>{online=false;return null});if(me!==turn)return;if(x)break;q=null}
 if(!q&&kind!=='写真')q=Z.make({...o,photo:false});if(me!==turn)return;Q=q;paint()};
 const done=p=>{Q.p=p;const ok=p===Q.a,y=log.by[Q.k]??=[0,0];log.n++;y[0]++;if(ok){log.ok++;y[1]++;if(log.bad[Q.f]&&--log.bad[Q.f]<=0)delete log.bad[Q.f]}else log.bad[Q.f]=(log.bad[Q.f]||0)+1;save();paint();stat();$('next').focus({preventScroll:true})};
 $('quiz').onsubmit=e=>{e.preventDefault();const v=$('wi').value;if(!v.trim()||Q.p!==undefined)return;Q.t=v;done(Z.judge(Q,v)?Q.a:0)};
 $('quiz').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||!Q||Q.p!==undefined)return;done(Q.c[+b.dataset.a].i)};
 $('why').onclick=e=>{if(e.target.id==='next')next()};$('scope').onchange=$('kind').onchange=next;
+$('amul').onchange=e=>{log.amul[e.target.dataset.k]=+e.target.value;save()};
 $('mul').onchange=e=>{log.mul[e.target.dataset.k]=+e.target.value;save()};
 next();stat();
 const route=()=>{const h=location.hash.slice(1),v=['compare','quiz','data'].includes(h)?h:'tree';for(const x of['tree','compare','quiz','data']){$('v-'+x).hidden=x!==v;document.querySelector(`nav a[href="#${x}"]`).toggleAttribute('aria-current',x===v)}if(v==='tree')show(M.get(+h.slice(2))||null)};
