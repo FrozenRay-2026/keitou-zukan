@@ -6800,7 +6800,7 @@
 {"id":252964,"sci":"Spongia officinalis","ja":"モクヨクカイメン","rank":"種","parent":119429,"cls":["Animalia","Porifera","Demospongiae","Dictyoceratida","Spongiidae","Spongia"]},
 {"id":400682,"sci":"Amphimedon queenslandica","ja":"アンフィメドン海綿","rank":"種","parent":178475,"cls":["Animalia","Porifera","Demospongiae","Haplosclerida","Niphatidae","Amphimedon"]},
 {"id":936045,"sci":"Euplectella aspergillum","ja":"カイロウドウケツ","rank":"種","note":"ガラス質の骨をもつ筒形の深海のカイメン。中につがいのエビがすむ。","jp":1,"en":"Venus's flower basket","parent":472140,"cls":["Animalia","Porifera","Hexactinellida","Lyssacinosida","Euplectellidae","Euplectella"]},
-{"id":7764,"sci":"Eptatretus burgeri","ja":"ヌタウナギ（大西洋種）","rank":"種","note":"あごがなく、触れると大量の粘液を出す。えら穴は6対。死んだ魚などを食べる。","jp":1,"en":"inshore hagfish","parent":7762,"checked":"日本産魚類全種目録（本村浩之、2020年5月版）","cls":["Animalia","Chordata","Myxini","Myxiniformes","Myxinidae","Eptatretus"]},
+{"id":7764,"sci":"Eptatretus burgeri","ja":"ヌタウナギ","rank":"種","note":"あごがなく、触れると大量の粘液を出す。えら穴は6対。死んだ魚などを食べる。","jp":1,"en":"inshore hagfish","parent":7762,"checked":"日本産魚類全種目録（本村浩之、2020年5月版）","cls":["Animalia","Chordata","Myxini","Myxiniformes","Myxinidae","Eptatretus"]},
 {"id":6536,"sci":"Helix pomatia","ja":"リンゴマイマイ","rank":"種","parent":6533,"cls":["Animalia","Mollusca","Gastropoda","Stylommatophora","Helicidae","Helix"]},
 {"id":6535,"sci":"Cornu aspersum","ja":"ヒメリンゴマイマイ","rank":"種","parent":6533,"cls":["Animalia","Mollusca","Gastropoda","Stylommatophora","Helicidae","Cornu"]},
 {"id":2067768,"sci":"Ariolimax columbianus","ja":"バナナナメクジ","rank":"種","parent":6540,"cls":["Animalia","Mollusca","Gastropoda","Stylommatophora","Arionidae","Ariolimax"]},
