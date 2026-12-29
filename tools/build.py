@@ -266,7 +266,6 @@ print('和名未確認の階級', len(lack), '科', sum('nameless' in x for x in
 ART = {a: (b, c) for a, b, c in rows('articles.psv')}
 for a in ART:
     if a not in J: bad.append(('articles', a))
-ASKED = {'国内希少野生動植物種', '特定外来生物', '特別天然記念物', '天然記念物'}
 WIKI = collections.defaultdict(set)
 for k, n in rows('wiki.psv'): WIKI[k].add(n)
 KEEP = {n for l in (R/'data'/'keep.txt').read_text('utf8').splitlines() if l[:1] != '#' for n in l.split()}
@@ -279,10 +278,8 @@ for x in S:
     if x['src'] == 'law' and not x['jp'] and short(x['ja']) not in KEEP and ('・' in x['ja'] or all(LAWS[l]['name'] == '国際希少野生動植物種' for l in x['law'])): x['rare'] = 1
     # 辞書から機械的に入った海外の種は、代表種（world.psv と keep.txt）と、説明のある種、特定外来生物などを除いてクイズに出さない
     if x['src'] != 'world' and not x['jp'] and not x.get('note') and short(x['ja']) not in KEEP and not any(LAWS[l]['name'] == '特定外来生物' for l in x.get('law', {})): x['rare'] = 1
-    # Wikipediaに記事か写真がない種はクイズに出さない（rare）。法令の指定種は法令の問題にだけ出す（lo）。手書きの基本種は、記事も写真もないときだけ外す
-    na, np = x['ja'] in WIKI['記事なし'], x['ja'] in WIKI['写真なし']
-    if not x.get('rare') and ((na and np) if x['src'] == 'hand' else (na or np)):
-        x['lo' if any(LAWS[l]['name'] in ASKED and not n.startswith('地域指定') for l, n in x.get('law', {}).items()) else 'rare'] = 1
+    # Wikipediaに記事か写真がない種は、写真問題（写真から種名）にだけ使わない
+    if x['ja'] in WIKI['記事なし'] or x['ja'] in WIKI['写真なし']: x['np'] = 1
 miss = KEEP - {short(x['ja']) for x in S}
 if miss: bad.append(('keep.txt', sorted(miss)))
 TR = []

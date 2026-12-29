@@ -37,11 +37,10 @@ const take = (a, n, w) => { a = [...a]; const o = []; while (o.length < n && a.l
 
 g.Quiz = function (T, RN, TR, LAW, STUDY) {
   const { rl: RLS, st: STN, sim: SIM, com: COM } = STUDY || { rl: [], st: [], sim: [], com: [] };
-  const M = new Map(T.map(t => [t.id, t])), AL = T.filter(t => t.rank === '種' && !t.rare), SP = AL.filter(t => !t.lo), J = new Map([...SP].reverse().map(t => [short(t), t]));
-  // lo: 記事や写真がない法令種。法令の問題にだけ使う
+  const M = new Map(T.map(t => [t.id, t])), SP = T.filter(t => t.rank === '種' && !t.rare), J = new Map([...SP].reverse().map(t => [short(t), t]));
   for (const t of SP) J.set(t.ja, t);
   const line = t => { const a = []; for (; t; t = M.get(t.parent)) a.unshift(t.id); return a };
-  const L = new Map(AL.map(t => [t.id, line(t)])), under = (t, s) => L.get(t.id).some(i => M.get(i).sci === s);
+  const L = new Map(SP.map(t => [t.id, line(t)])), under = (t, s) => L.get(t.id).some(i => M.get(i).sci === s);
   // 階級ごとの索引。種が多いので、全種を見て回らないようにする
   const IX = [0, 1, 2, 3, 4, 5].map(u => { const m = new Map(); for (const t of SP) { const a = m.get(t.cls[u]); a ? a.push(t) : m.set(t.cls[u], [t]) } return m }), IN = new Map();
   for (const t of SP) for (const i of L.get(t.id)) { const a = IN.get(i); a ? a.push(t) : IN.set(i, [t]) }
@@ -50,10 +49,10 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   const fam = t => M.get(t.parent), k = (t, r) => t.cls[LV[r]];
   const gname = (t, r) => r === '属' ? k(t, r) : r === '科' ? short(fam(t)) : (RN[k(t, r)] || [k(t, r)])[0].replace(/（.*/, '');
   const settled = (t, r) => !!k(t, r) && (r === '科' ? !fam(t).nameless : r === '属' ? !(t.alt || []).some(a => a.split(' ')[0] !== k(t, r)) : !(RN[k(t, r)] || [])[1]);
-  const area = new Map(AL.map(t => [t.id, t.cls[0] === 'Plantae' ? '植物' : t.cls[0] !== 'Animalia' ? 'ほか' : k(t, '綱') === 'Mammalia' ? '哺乳類' : k(t, '綱') === 'Aves' ? '鳥類' : ['Reptilia', 'Amphibia'].includes(k(t, '綱')) ? '爬虫類・両生類' :
+  const area = new Map(SP.map(t => [t.id, t.cls[0] === 'Plantae' ? '植物' : t.cls[0] !== 'Animalia' ? 'ほか' : k(t, '綱') === 'Mammalia' ? '哺乳類' : k(t, '綱') === 'Aves' ? '鳥類' : ['Reptilia', 'Amphibia'].includes(k(t, '綱')) ? '爬虫類・両生類' :
     under(t, 'Vertebrata') ? '魚類' : k(t, '綱') === 'Insecta' ? '昆虫類' : k(t, '門') === 'Arthropoda' ? '昆虫以外の節足動物' : 'ほか']));
   const VAG = STN.findIndex(n => /まれな鳥/.test(n));
-  const sw = t => (RARE.has(short(t)) ? .12 : 1) * (t.st && t.st.includes(VAG) ? .15 : 1) * (t.note ? 1.5 : .8) * (t.ssp ? .4 : 1) * (t.lo ? .3 : 1) * wt(t);
+  const sw = t => (RARE.has(short(t)) ? .12 : 1) * (t.st && t.st.includes(VAG) ? .15 : 1) * (t.note ? 1.5 : .8) * (t.ssp ? .4 : 1) * wt(t);
   const opt = (t, r, extra) => ({ i: t.id, r: t.id, t: t.ja, s: r ? gname(t, r) + (r === '属' ? '属' : '') : extra ? extra(t) : short(fam(t)) });
   const up = r => LV[r] - 1, lower = { 門: '綱', 綱: '目', 目: '科' };
   // 同じ上位階級の中から誤答を選ぶ。足りなければ1つずつ範囲を広げる
@@ -120,8 +119,9 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   const write = b => fam(b).nameless ? null : ({ b: b.id, q: `${b.ja}は何科？ 科名を書いてください。`, a: b.parent, c: [], in: 1, f: b.parent, w: has(short(b), short(fam(b))) ? .01 : has(short(b), 'ネズミ科') || [...new Set((IX[3].get(b.cls[3]) || []).map(x => x.parent))].some(i => i !== b.parent && has(short(b), short(M.get(i)))) ? 3 : 1, e: `${short(b)}は${short(fam(b))}（${fam(b).sci}）。` });
 
   const photo = b => {
-    if (b.wiki_group || /酵母|カビ/.test(b.ja)) return;
-    const d = [...take(some(IN.get(b.parent), 60).filter(x => x !== b), 3, sw)]; if (d.length < 3) d.push(...rivals(b, '科', 3 - d.length, sw, SP)); if (d.length < 3) return;
+    // np: Wikipediaに記事か写真がない種。答えにも選択肢にも使わない
+    if (b.np || b.wiki_group || /酵母|カビ/.test(b.ja)) return;
+    const d = [...take(some(IN.get(b.parent), 60).filter(x => x !== b && !x.np), 3, sw)]; if (d.length < 3) d.push(...rivals(b, '科', 3 - d.length, x => x.np ? 0 : sw(x), SP)); if (d.length < 3 || d.some(x => x.np)) return;
     return { q: '写真の生き物はどれ？', a: b.id, c: [b, ...d].map(x => opt(x)), f: b.parent, w: 1, photo: b.id, e: `${short(b)}（${short(fam(b))}）。${b.note || ''}` };
   };
   // 法令。属や科ごと指定されたものがあるので、誤答は「指定された種と同じ属の種」を外して選ぶ
@@ -130,7 +130,7 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   const NO = memo(k => { const [i, ar] = k.split('/'); return LI[i].no.filter(x => area.get(x.id) === ar && !(sib[i] || []).some(j => hasL(x, j))) });
   // 種の指定を問うのは、過去問や受験者の記録に例がある区分だけ（根拠はREADME）
   const ASK = new Set(['国内希少野生動植物種', '特定外来生物', '特別天然記念物', '天然記念物']), asked = i => ASK.has((LAW[i] || {}).name), spot = x => /^地域指定/.test(x[1] || ''), lawQ = t => (t.law || []).some(x => asked(x[0]) && !spot(x));   // spot: 場所だけの指定（正解にも誤答にも使わない）
-  const LI = (LAW || []).map((l, i) => { const m = AL.filter(t => (t.law || []).some(x => x[0] === i && !/一部/.test(x[1] || '') && !spot(x))), gen = new Set(T.filter(t => t.cls && (t.law || []).some(x => x[0] === i)).map(t => t.cls[5])); return { ...l, i, m, no: SP.filter(t => t.jp && t.note && !gen.has(t.cls[5])) } });
+  const LI = (LAW || []).map((l, i) => { const m = SP.filter(t => (t.law || []).some(x => x[0] === i && !/一部/.test(x[1] || '') && !spot(x))), gen = new Set(T.filter(t => t.cls && (t.law || []).some(x => x[0] === i)).map(t => t.cls[5])); return { ...l, i, m, no: SP.filter(t => t.jp && t.note && !gen.has(t.cls[5])) } });
   const hasL = (t, i) => (t.law || []).some(x => x[0] === i), sib = { 4: [5], 5: [4], 1: [2], 2: [1], 0: [6], 6: [0] };
   const listed = (b, pool) => {
     const own = LI.filter(l => asked(l.i) && l.m.includes(b)); if (!own.length) return; const l = rnd(own), ref = [l.ref, l.url], f = b.parent, ar = area.get(b.id);
@@ -144,7 +144,7 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   // 似た種の見分け方。データは data/similar.psv
   const tell = pool => {
     const s = rnd(SIM); if (!s) return; const [id, d] = rnd(s.m), b = M.get(id); if (!pool.has(id)) return;
-    const o = s.m.filter(x => x[0] !== id).map(x => M.get(x[0])).filter(x => !x.rare && !x.lo).slice(0, 3); if (o.length < 3) o.push(...rivals(b, '科', 3 - o.length, x => sw(x) * (o.some(y => y.parent === x.parent) ? 0 : 1), SP)); if (o.length < 3) return;
+    const o = s.m.filter(x => x[0] !== id).map(x => M.get(x[0])).filter(x => !x.rare).slice(0, 3); if (o.length < 3) o.push(...rivals(b, '科', 3 - o.length, x => sw(x) * (o.some(y => y.parent === x.parent) ? 0 : 1), SP)); if (o.length < 3) return;
     return { q: `次の特徴に当てはまるものはどれ？「${d}」`, a: id, c: [b, ...o].map(x => opt(x)), f: b.parent, w: 1.2, e: `${short(b)}。見分けのポイント: ${s.how}。`, sim: SIM.indexOf(s) };
   };
   // 分布・渡り・レッドリスト
@@ -180,12 +180,12 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   const make = o => {
     if (o.tiers) { const w = tierW(o.pool); wt = t => w.get(t.id) ?? .02 } else wt = () => 1;
     if (o.from) { const f = o.from; ok = t => f.has(t.id) } else ok = () => true;
-    const pool = o.pool.filter(t => !t.rare), ids = new Set(pool.filter(t => !t.lo).map(t => t.id)); if (!pool.length) return null;
+    const pool = o.pool.filter(t => !t.rare), ids = new Set(pool.map(t => t.id)); if (!pool.length) return null;
     const kinds = o.kind && o.kind !== 'mix' ? [o.kind] : Object.keys(CAT).filter(c => c !== '写真' || o.photo).filter(c => c !== '共通' || o.common);
     for (let turn = 0; turn < 12; turn++) {
       const cat = pick(kinds, c => kinds.length === 1 ? 1 : CAT[c] * (o.mul && c in o.mul ? o.mul[c] : 1)); if (!cat) return null;
       if (cat === '共通') { const x = general(); if (!x) return null; recent.push(x.q); if (recent.length > 40) recent.shift(); return x }
-      const by = {}; for (const t of pool) if (!t.lo || cat === '法令') (by[area.get(t.id)] ||= []).push(t); o.areas = new Set(Object.keys(by));
+      const by = {}; for (const t of pool) if (cat !== '写真' || !t.np) (by[area.get(t.id)] ||= []).push(t); o.areas = new Set(Object.keys(by));
       const cand = [], lawOf = {};
       for (let i = 0; i < 60; i++) {
         const ar = pick(Object.keys(by), a => areaW(a, o, cat)); if (!ar) break;
