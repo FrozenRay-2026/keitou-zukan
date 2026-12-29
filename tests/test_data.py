@@ -28,7 +28,7 @@ class T(unittest.TestCase):
     def test_homonyms(self):  # 同じ綴りの別分類群と取り違えていないか
         self.assertIn('脊索動物', line('脊椎動物')); self.assertEqual(line('カワゲラ目')[1], '昆虫綱'); self.assertIn('カワゲラ目', line('カワゲラ科'))
     def test_checklist(self):
-        self.assertEqual(sum('checked' in x for x in D), 3750)
+        self.assertEqual(sum('checked' in x for x in D), 4886)
         self.assertEqual(J['ニホンスッポン']['sci'], 'Pelodiscus japonicus'); self.assertIn('Astur gentilis', J['オオタカ']['alt'])
     def test_birds(self): self.assertGreaterEqual(sum(x['rank'] == '種' and x['cls'][2] == 'Aves' and x.get('jp', 0) for x in D), 680); self.assertEqual(J['ベニスズメ（鳥）']['cls'][2], 'Aves'); self.assertEqual(J['シマアジ（鳥）']['cls'][2], 'Aves')
     def test_fish(self):  # 日本産魚類全種目録との照合

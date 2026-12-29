@@ -60,7 +60,7 @@ FSCI = {v[0]: k for k, v in FISH.items()}
 def isfish(sci):
     t, _ = find(sci); t = t or one(sci.split('/')[0].split()[0])
     return bool(t) and bool(FT & {x[1] for x in path(t.tax_id)})
-REN2 = dict(rows('rename.psv')); KSN = {r[0]: r[1:] for r in rows('ksn.psv')}  # 国土交通省の生物リスト
+REN2 = dict(rows('rename.psv')); KSN = {r[0]: r[1:] + ['K'] for r in rows('ksn.psv')} | {r[0]: r[1:] for r in rows('more.psv')}  # 国土交通省の生物リストと、それを補う目録
 def add(ja, sci, src, **kw):
     """種か亜種を1つ登録する。すでに同じ和名か学名があれば、それを返す"""
     ja = REN2.get(ja, ja)
@@ -124,6 +124,8 @@ for r in rows('laws.psv'):
     x.setdefault('law', {})[k] = r[2] if len(r) > 2 else ''
     if LAWS[k]['name'] in JP or short(x['ja']) in REG['国内']: x['jp'] = 1
     x.setdefault('jp', 0)
+    if LAWS[k]['ref'].startswith('環境省 国内') or LAWS[k]['ref'].startswith('環境省 特定') or '別表第二' in LAWS[k]['ref']:
+        if len(r) > 1 and r[1] and r[1].split('/')[0].split()[1:] == x['sci'].split()[1:]: x.setdefault('_lawok', k)
     if len(r) > 1 and r[1] and r[1].split('/')[0] != x['sci']: x.setdefault('lawsci', {})[k] = r[1].split('/')[0]
 for f in ('extra.psv', 'world.psv'):
     for ja, sci in rows(f):
@@ -161,7 +163,7 @@ for k, ja, sci in wide:  # 属・科の全種指定
 if need:
     print('科の和名が必要', len(need)); json.dump(need, open('/tmp/need.json', 'w'), ensure_ascii=False)
     if '--need' in sys.argv: print(' '.join(f"{k}:{v[0]}" for k, v in sorted(need.items())))
-SRC = {'H': '日本産爬虫両生類標準和名リスト（2026年7月2日版）', 'B': '日本鳥類目録 改訂第8版（準拠リストで照合）', 'F': '日本産魚類全種目録（本村浩之、2020年5月版）', 'K': '河川水辺の国勢調査のための生物リスト（国土交通省、令和8年度版）'}
+SRC = {'H': '日本産爬虫両生類標準和名リスト（2026年7月2日版）', 'B': '日本鳥類目録 改訂第8版（準拠リストで照合）', 'F': '日本産魚類全種目録（本村浩之、2020年5月版）', 'K': '河川水辺の国勢調査のための生物リスト（国土交通省、令和8年度版）', 'S': '日本産クモ類目録（谷川明男、ver. 2026 R4）', 'E': '愛媛県の野生動物目録（貝類）', 'Y': '京都府自然環境目録2015（陸産貝類）', 'C': '山陰沖日本海における頭足類相（和田・増田、2013年）', 'T': '館山の海産動物相リスト（2022年版、お茶の水女子大学）', 'G': '国立科学博物館の新種発表資料'}
 # レッドリストと分布
 RL, FW = [], set('Cyprinidae Cobitidae Nemacheilidae Bagridae Siluridae Amblycipitidae Salmonidae Osmeridae Plecoglossidae Adrianichthyidae Gasterosteidae Odontobutidae Petromyzontidae Botiidae'.split()); lost = []
 for r in rows('redlist.psv'):
@@ -216,10 +218,14 @@ for x in S:
     if not mark: x['checked'] = SRC['F']
 for x in S:
     if x['ja'] in KSN and 'checked' not in x and not FT & x['_n']:
-        use, fam, cat, mark = KSN[x['ja']]
+        use, fam, cat, mark, key = KSN[x['ja']]
         if use != x['sci']: x['alt'] = [x['sci']] * (x['sci'].split()[-1][:4] == use.split()[-1][:4]) + [a for a in x['alt'] if a != use]; x['sci'] = use
         if fam and short(P[x['parent']]['ja']) != fam: diff[P[x['parent']]['ja'], fam].append(x['ja'])
-        if not mark: x['checked'] = SRC['K']
+        if key != 'K' and cat: x['alt'] = list(dict.fromkeys(x['alt'] + cat.split('/')))
+        if not mark: x['checked'] = SRC[key]
+for x in S:  # 目録にない種でも、法令の公式一覧にある学名と一致すれば照合済みとする
+    k = x.get('_lawok')
+    if k is not None and 'checked' not in x: x['checked'] = LAWS[k]['ref'] + '（学名だけ照合）'
 print('科の違い', dict(diff))
 # 界・門・綱・目・科・属（学名）。和名は docs/ranks.json に分ける
 RJ = {w.split('=')[0]: [w.split('=')[1].rstrip('*'), '以前はスズキ目とされ、図鑑により扱いが違う' if w[-1] == '*' else ''] for l in (R/'data/rank_names.txt').read_text('utf8').splitlines() if l[0] != '#' for w in l.split()}
@@ -266,7 +272,7 @@ ids = [x['id'] for x in out]
 if len(ids) != len(set(ids)): bad.append(('dup', [i for i, c in collections.Counter(ids).items() if c > 1]))
 if bad or need: print(*bad, sep='\n'); sys.exit('未解決の項目があります')
 def slim(x):
-    x = {k: v for k, v in x.items() if k not in ('_n', '_f', 'src') and not (k in ('alt', 'note', 'jp') and not v and x['rank'] == '種')}
+    x = {k: v for k, v in x.items() if k not in ('_n', '_f', '_lawok', 'src') and not (k in ('alt', 'note', 'jp') and not v and x['rank'] == '種')}
     if 'law' in x: x['law'] = [[k, v] if v else [k] for k, v in sorted(x['law'].items())]
     x.pop('lawsci', None); return x
 dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
