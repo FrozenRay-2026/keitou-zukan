@@ -7,7 +7,7 @@ const LV = { 門: 1, 綱: 2, 目: 3, 科: 4, 属: 5 };
 const AREA = { 哺乳類: 10, 鳥類: 11, '爬虫類・両生類': 10, 魚類: 8.5, 昆虫類: 19, '昆虫以外の節足動物': 8, ほか: 9, 植物: 0 };
 // 問題の種類の重み
 // 写真は、Wikipediaに接続できるときだけ出す（受験者の記録では100問中10問ほどが写真問題）
-const CAT = { 写真: 11, 門: 6, 綱: 6, 目: 14, 科: 28, 属: 10, 学名: 8, 近縁: 6, 生態: 20, 特徴: 10, 記述: 6, 法令: 10, 識別: 14, 分布: 10, 共通: 22 };
+const CAT = { 写真: 11, 門: 6, 綱: 6, 目: 14, 科: 28, 属: 10, 学名: 8, 近縁: 6, 生態: 20, 特徴: 10, 記述: 6, 法令: 6, 識別: 14, 分布: 10, 共通: 22 };
 // 種の範囲を「おまかせ」にしたときの割合。試験には国内と世界の両方が出るので、国内を中心に世界も混ぜる
 const TIER = { 法令種: .25, 国内: .5, 世界: .25 };
 // その階級を問う意味があるか（鳥に「何綱？」と聞いても簡単すぎる）
@@ -123,19 +123,21 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
     return { q: '写真の生き物はどれ？', a: b.id, c: [b, ...d].map(x => opt(x)), f: b.parent, w: 1, photo: b.id, e: `${short(b)}（${short(fam(b))}）。${b.note || ''}` };
   };
   // 法令。属や科ごと指定されたものがあるので、誤答は「指定された種と同じ属の種」を外して選ぶ
-  // 国際希少は、日本にいる種だけを法令の問題にする
-  const INTL = (LAW || []).findIndex(l => l.name === '国際希少野生動植物種'), lawQ = t => (t.law || []).some(x => x[0] !== INTL || t.jp);
-  const LI = (LAW || []).map((l, i) => { const m = SP.filter(t => (i !== INTL || t.jp) && (t.law || []).some(x => x[0] === i && !/一部/.test(x[1] || ''))), gen = new Set(T.filter(t => t.cls && (t.law || []).some(x => x[0] === i)).map(t => t.cls[5])); return { ...l, i, m, no: SP.filter(t => t.jp && t.note && !gen.has(t.cls[5])) } });
+  // 外来種だが特定外来生物ではない種。過去問で「指定されていないもの」の答えになりやすい
+  const ALIEN = new Set('ハクビシン,コジュケイ,ホンセイインコ,コブハクチョウ,インドクジャク,クサガメ,タイリクバラタナゴ,ニジマス,ブラウントラウト,カワマス,ソウギョ,ハクレン,コクレン,グッピー,カラドジョウ,タイワンドジョウ,カムルチー,ナイルティラピア,ペヘレイ,アオマツムシ,アメリカシロヒトリ,ホソオチョウ,ブタクサハムシ,イネミズゾウムシ,タイワンタケクマバチ,ムネアカハラビロカマキリ,プラタナスグンバイ,セイヨウミツバチ,スクミリンゴガイ,サカマキガイ,コウロエンカワヒバリガイ,ムラサキイガイ,タイワンシジミ,アフリカマイマイ,チャコウラナメクジ,オカダンゴムシ,チチュウカイミドリガニ,マダラヒメグモ'.split(','));
+  const NO = memo(k => { const [i, ar] = k.split('/'); return LI[i].no.filter(x => area.get(x.id) === ar && !(sib[i] || []).some(j => hasL(x, j))) });
+  // 種の指定を問うのは、過去問や受験者の記録に例がある区分だけ（根拠はREADME）
+  const ASK = new Set(['国内希少野生動植物種', '特定外来生物', '特別天然記念物', '天然記念物']), asked = i => ASK.has((LAW[i] || {}).name), lawQ = t => (t.law || []).some(x => asked(x[0]));
+  const LI = (LAW || []).map((l, i) => { const m = SP.filter(t => (t.law || []).some(x => x[0] === i && !/一部/.test(x[1] || ''))), gen = new Set(T.filter(t => t.cls && (t.law || []).some(x => x[0] === i)).map(t => t.cls[5])); return { ...l, i, m, no: SP.filter(t => t.jp && t.note && !gen.has(t.cls[5])) } });
   const hasL = (t, i) => (t.law || []).some(x => x[0] === i), sib = { 4: [5], 5: [4], 1: [2], 2: [1], 0: [6], 6: [0] };
   const listed = (b, pool) => {
-    const own = LI.filter(l => l.m.includes(b)); if (!own.length) return; const l = rnd(own), ref = [l.ref, l.url], f = b.parent, ar = area.get(b.id), kind = Math.random();
-    const bad = x => (sib[l.i] || []).some(j => hasL(x, j)), no = LI[l.i].no.filter(x => area.get(x.id) === ar && !bad(x)), why = x => { const n = (x.law.find(y => y[0] === l.i) || [])[1]; return n ? `（${n}）` : '' };
-    if (kind < .5) { const d = take(no, 3, sw); if (d.length < 3) return;
-      return { q: `次のうち、${l.name}に指定されているものはどれ？`, a: b.id, c: [b, ...d].map(x => opt(x)), f, w: 1, ref, e: `${short(b)}は${l.name}${why(b)}。${l.law}にもとづく区分です。` } }
-    if (kind < .75) { const y = take(l.m.filter(x => area.get(x.id) === ar && ok(x)), 3, sw), [z] = take(no, 1, sw); if (y.length < 3 || !z) return;
+    const own = LI.filter(l => asked(l.i) && l.m.includes(b)); if (!own.length) return; const l = rnd(own), ref = [l.ref, l.url], f = b.parent, ar = area.get(b.id);
+    const no = NO(l.i + '/' + ar), why = x => { const n = (x.law.find(y => y[0] === l.i) || [])[1]; return n ? `（${n}）` : '' };
+    // 過去問に多い「指定されていないもの」を多めに。誤答と紛らわしい、希少種や外来種を正解にしやすくする
+    if (Math.random() < .65) { const y = take(l.m.filter(x => x !== b && area.get(x.id) === ar && ok(x)), 2, sw), fx = l.name === '特定外来生物', like = no.filter(x => fx ? ALIEN.has(short(x)) : x.rl || x.rlp), [z] = take(like.length ? like : no, 1, x => sw(x) * (x.cls[3] === b.cls[3] ? 4 : 1)); if (y.length < 2 || !z) return; y.push(b);
       return { q: `${l.name}に指定されていないものはどれ？`, a: z.id, c: [z, ...y].map(x => opt(x)), f: z.parent, w: 1, ref, e: `${y.map(short).join('、')}は${l.name}に指定されています。` } }
-    const d = mix(LI.filter(x => x.i !== l.i && !hasL(b, x.i) && !(sib[l.i] || []).includes(x.i))).slice(0, 3); if (d.length < 3) return;
-    return { b: b.id, q: `${b.ja}は、次のどれに指定されている？`, a: 'L' + l.i, c: [l, ...d].map(x => ({ i: 'L' + x.i, r: x === l ? b.id : rnd(x.m).id, t: x.name, s: x.law })), f, w: 1, ref, e: `${short(b)}は${l.name}${why(b)}。${l.law}にもとづく区分です。` };
+    const d = take(no, 3, sw); if (d.length < 3) return;
+    return { q: `次のうち、${l.name}に指定されているものはどれ？`, a: b.id, c: [b, ...d].map(x => opt(x)), f, w: 1, ref, e: `${short(b)}は${l.name}${why(b)}。${l.law}にもとづく区分です。` };
   };
   // 似た種の見分け方。データは data/similar.psv
   const tell = pool => {
@@ -163,6 +165,8 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   const tier = t => lawQ(t) ? '法令種' : t.jp ? '国内' : '世界', TW = new Map();
   // 「おまかせ」の種の重み: 分類群ごとに、法令種・国内・世界の割合をTIERに近づける
   const tierW = pool => { if (!TW.has(pool)) { const n = {}; for (const t of pool) { const a = area.get(t.id) + tier(t); n[a] = (n[a] || 0) + 1 } TW.set(pool, new Map(pool.map(t => [t.id, TIER[tier(t)] * 200 / n[area.get(t.id) + tier(t)]]))) } return TW.get(pool) };
+  // 問いの文が同じでも、法令と分布は答えの種が違えば別の問題とみなす
+  const key = (x, cat) => x.q + (x.photo || '') + (cat === '法令' || cat === '分布' ? '/' + x.a : '');
   let recent = [], past = [];   // past: 最近出した問題の分類群
   // 分類群の重み。最近出しすぎたものを下げ、少ないものを上げて、偏りや連続をならす
   const areaW = (a, o, cat) => {
@@ -186,18 +190,20 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
         const b = cat === '法令' || cat === '分布' ? pick((lawOf[ar] ||= by[ar].filter(cat === '法令' ? lawQ : t => t.rl || t.st)), sw) : pick(by[ar], sw); if (!b) continue;
         const x = cat === '生態' ? trait(ids) : cat === '特徴' ? feature(b, pool) : cat === '記述' ? write(b) : cat === '写真' ? photo(b) : cat === '法令' ? listed(b, pool) : cat === '識別' ? tell(ids) : cat === '分布' ? where(b) : cat === '学名' ? sci(b, pool) : cat === '近縁' ? near(b, pool) :
           pick([same, odd, which], f => f === same ? 5 : f === odd ? 3 : cat === '属' ? .8 : cat === '綱' ? 1.2 : 2.5)(cat, b, pool);
-        if (x && x.w > 0 && !recent.includes(x.q + (x.photo || ''))) { x.ar = area.get(x.b || x.photo || x.c.find(c => c.i === x.a).r); cand.push(x) }
+        if (x && x.w > 0 && !recent.includes(key(x, cat))) { x.ar = area.get(x.b || x.photo || x.c.find(c => c.i === x.a).r); cand.push(x) }
       }
       // 先に分類群を決め、その中から問題を選ぶ（作りやすい分類群に偏らないように）
       const best = {}; for (const c of cand) best[c.ar] = Math.max(best[c.ar] || 0, c.w);
       const ar = pick(Object.keys(best), a => areaW(a, o, cat) * Math.min(1, best[a])), x = ar && pick(cand.filter(c => c.ar === ar), c => c.w); if (!x || (x.w < .1 && turn < 11)) continue;
-      recent.push(x.q + (x.photo || '')); if (recent.length > 40) recent.shift();
+      recent.push(key(x, cat)); if (recent.length > 40) recent.shift();
       past.push(x.ar); if (past.length > 20) past.shift(); x.k = cat; x.c = mix(x.c); return x;
     }
     return null;
   };
   const norm = v => kata(v.toLowerCase()).replace(/\s/g, '').replace(/科$/, '');
   const judge = (q, v) => { const f = M.get(q.a); return [norm(short(f)), norm(f.sci)].includes(norm(v)) };
-  return { make, judge, tier, giveaway, areas: Object.keys(AREA).filter(a => a !== '植物'), cats: Object.keys(CAT), has, alike, area };
+  // 前に間違えた問題のうち、今は出していない形のもの
+  const old = q => q.k === '共通' ? !COM.some(c => c.q === q.q) : q.k === '法令' && (/次のどれに指定/.test(q.q) || !LAW.some((l, i) => asked(i) && q.q.includes(l.name)) || /条件付|国際希少/.test(q.q));
+  return { make, judge, old, tier, giveaway, areas: Object.keys(AREA).filter(a => a !== '植物'), cats: Object.keys(CAT), has, alike, area };
 };
 })(typeof window === 'undefined' ? globalThis : window);

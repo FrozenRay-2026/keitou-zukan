@@ -10,6 +10,7 @@ for (let i = 0; i < N; i++) {
   if (q.k === '共通') { assert.equal(q.c.length, 4); const o = ST.com.find(c => c.q === q.q); assert.equal(q.c.find(c => c.i === q.a).t, o.a); continue }
   if (q.k === '分布') { const has = c => M.get(c.i), k = ST.st.findIndex(n => q.q.includes('「' + n + '」')); if (k >= 0) assert.deepEqual(q.c.filter(c => (has(c).st || []).includes(k)).map(c => c.i), [q.a], q.q); else if (/絶滅危惧種/.test(q.q)) assert.deepEqual(q.c.filter(c => has(c).rl || has(c).rlp).map(c => c.i), [q.a], q.q); else assert.equal(M.get(q.b).rl, q.a) }
   for (const c of q.c) assert(M.get(c.r)?.rank === '種', q.q); if (q.b) assert(M.get(q.b).rank === '種');
+  assert(!Z.old(q), q.q);
   if (q.k === '法令') { const l = LAW.map((x, i) => [x.name, i]).filter(x => q.q.includes(x[0])).sort((a, b) => b[0].length - a[0].length)[0]?.[1], has = c => (M.get(c.i)?.law || []).some(x => x[0] === l);
     if (/ものはどれ/.test(q.q)) { const neg = /いないもの/.test(q.q); assert.deepEqual(q.c.filter(c => has(c) !== neg).map(c => c.i), [q.a], q.q) } else { const b = M.get(q.b); assert.deepEqual(q.c.filter(c => b.law.some(x => 'L' + x[0] === c.i)).map(c => c.i), [q.a], q.q) } }
   if (q.in) { assert(Z.judge(q, M.get(q.a).ja)); continue }
