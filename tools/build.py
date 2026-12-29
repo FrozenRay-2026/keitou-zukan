@@ -35,11 +35,11 @@ for sci, ja, desc in rows('groups.psv'):
         i = fake(sci); G[i] = dict(id=i, sci=sci, ja=ja, rank='科', note=desc); lin[i] = [i] + [x[0] for x in path(find(MANUAL[sci])[0].tax_id)]; continue
     t, n = find(sci)
     if not t: bad.append(('group', sci)); continue
-    G[t.tax_id] = dict(id=t.tax_id, sci=n, ja=ja, rank=RANK.get(t.rank.name, '系統群'), note=desc); lin[t.tax_id] = [x[0] for x in path(t.tax_id)]
+    G[t.tax_id] = dict(id=t.tax_id, sci=n.split(' (in:')[0], ja=ja, rank=RANK.get(t.rank.name, '系統群'), note=desc); lin[t.tax_id] = [x[0] for x in path(t.tax_id)]
 for l in (R/'data/family_names.txt').read_text('utf8').splitlines():
-    if l[0] == '#': continue
+    if not l.strip() or l[0] == '#': continue
     for w in l.split():
-        a, b = w.split('='); t = one(a)
+        a, b = w.split('='); t = find(a)[0]; a = a.split('@')[0]
         b = re.sub(r'(（.*)?$', lambda m: '科' + (m[1] or ''), b, count=1)
         if t and t.tax_id not in G: G[t.tax_id] = dict(id=t.tax_id, sci=a, ja=b, rank='科', note=''); lin[t.tax_id] = [x[0] for x in path(t.tax_id)]
 GS = {x['sci']: k for k, x in G.items()}
@@ -53,8 +53,19 @@ for l in (R/'data/regions.txt').read_text('utf8').splitlines():
 RENAME = dict(x.split('=') for x in REG.get('名前', ())); DROP = REG['使わ']
 LOAN = re.compile('フィッシュ|フィシュ|ダムゼル|クロミス$|エンジェル|エンゼル|サージャント|サージョン|バタフライ|パファー|トビー|ゴビー|コリス$|テトラ|シクリッド|パロット|ガー$|ブレニー|ーバス$|シャーク|スナッパー|グルーパー|スパインフット|グレゴリー|ヨーロピアン|ヨーロッパ|アメリカ|アフリカ|オーストラリア|ニュージーランド|タイセイヨウ')
 IDS, JA = {}, {x['ja']: k for k, x in G.items()}
+# 魚は日本産魚類全種目録（2020年5月）の和名と学名を優先する
+FISH, FT = {}, {'Actinopteri', 'Actinopterygii', 'Chondrichthyes', 'Myxini', 'Hyperoartia'}
+for ja, use, fam, cat, mark in rows('fish.psv'): FISH[ja] = (use, fam, cat, mark)
+FSCI = {v[0]: k for k, v in FISH.items()}
+def isfish(sci):
+    t, _ = find(sci); t = t or one(sci.split('/')[0].split()[0])
+    return bool(t) and bool(FT & {x[1] for x in path(t.tax_id)})
 def add(ja, sci, src, **kw):
     """種か亜種を1つ登録する。すでに同じ和名か学名があれば、それを返す"""
+    if short(ja) in FISH and isfish(sci):
+        use = FISH[short(ja)][0]; old = sci.split('/')[0].split('@')[0]
+        if old.split()[-1][:5] == use.split()[-1][:5] or FISH[short(ja)][3]: sci = '/'.join(dict.fromkeys([use, *sci.split('/')]))
+        else: sci = use
     if ja in JA: return next((x for x in S if x['ja'] == ja), None)
     if short(ja) in SH and src != 'hand' and not re.search('（(植物|貝|昆虫|藻)）', ja): return SH[short(ja)]
     t, n = find(sci); man = 0
@@ -114,6 +125,7 @@ for f in ('extra.psv', 'world.psv'):
 per = collections.Counter()
 for ja, sci, en, alt in sorted(rows('jmdict.psv'), key=lambda r: bool(LOAN.search(r[0]))):
     if ja in DROP: continue
+    if ja not in FISH and sci in FSCI: ja = FSCI[sci]  # 同じ種の別名は目録の標準和名にそろえる
     x0 = one(sci) and IDS.get(one(sci).tax_id)
     if x0: x0.setdefault('en', en); continue
     names = {x[1] for x in path(one(sci).tax_id)}
@@ -121,10 +133,14 @@ for ja, sci, en, alt in sorted(rows('jmdict.psv'), key=lambda r: bool(LOAN.searc
     jp = int(ja in REG['国内'] if tet else not (ja in REG['世界'] or LOAN.search(ja)))
     fam = next((x[1] for x in path(one(sci).tax_id) if x[2] == 'family'), '')
     if not jp:  # 世界の種は、1つの科に偏らないように上限を付ける
-        if per[fam] >= (6 if 'Viridiplantae' in names else 9): continue
+        if ja not in FISH and per[fam] >= (6 if 'Viridiplantae' in names else 9): continue
     x = add(RENAME.get(ja, ja), sci, 'jmdict')
     if x and x['src'] == 'jmdict': x.setdefault('jp', jp); x['en'] = en; per[fam] += not jp
     elif x is None and not jp: per[fam] += 1
+for x in S:  # 目録にある魚は国内、ない魚は世界
+    k = next((a for a in [short(x['ja'])] + re.findall('（(.+?)）', x['ja']) if a in FISH), None)
+    if FT & x['_n']:
+        x['jp'] = int(bool(k) or short(x['ja']) in REG['国内']); x['_f'] = k
 KOKU = 0
 for ja, note in rows('notes.psv'):
     x = next((y for y in S if y['ja'] == ja), None) or SH.get(short(ja))
@@ -137,7 +153,7 @@ for k, ja, sci in wide:  # 属・科の全種指定
 if need:
     print('科の和名が必要', len(need)); json.dump(need, open('/tmp/need.json', 'w'), ensure_ascii=False)
     if '--need' in sys.argv: print(' '.join(f"{k}:{v[0]}" for k, v in sorted(need.items())))
-SRC = {'H': '日本産爬虫両生類標準和名リスト（2026年7月2日版）', 'B': '日本鳥類目録 改訂第8版（準拠リストで照合）'}
+SRC = {'H': '日本産爬虫両生類標準和名リスト（2026年7月2日版）', 'B': '日本鳥類目録 改訂第8版（準拠リストで照合）', 'F': '日本産魚類全種目録（本村浩之、2020年5月版）'}
 # レッドリストと分布
 RL, FW = [], set('Cyprinidae Cobitidae Nemacheilidae Bagridae Siluridae Amblycipitidae Salmonidae Osmeridae Plecoglossidae Adrianichthyidae Gasterosteidae Odontobutidae Petromyzontidae Botiidae'.split()); lost = []
 for r in rows('redlist.psv'):
@@ -183,6 +199,14 @@ for ja, sci, fam, src in rows('checklist.psv'):  # 学名は目録を優先し�
     if P[x['parent']]['ja'] != fam: bad.append(('科の不一致', ja, P[x['parent']]['ja'], fam))
     if sci != x['sci']: x['alt'] = [x['sci']] + [a for a in x['alt'] if a != sci]; x['sci'] = sci
     x['checked'] = SRC[src]
+diff = collections.defaultdict(list)
+for x in S:
+    if not x.get('_f'): continue
+    use, fam, cat, mark = FISH[x['_f']]
+    if use != x['sci']: x['alt'] = [x['sci']] * (x['sci'].split()[-1][:5] == use.split()[-1][:5]) + [a for a in x['alt'] if a != use]; x['sci'] = use
+    if short(P[x['parent']]['ja']) != fam: diff[P[x['parent']]['ja'], fam].append(x['ja'])
+    if not mark: x['checked'] = SRC['F']
+print('魚の科の違い', dict(diff))
 # 界・門・綱・目・科・属（学名）。和名は docs/ranks.json に分ける
 RJ = {w.split('=')[0]: [w.split('=')[1].rstrip('*'), '以前はスズキ目とされ、図鑑により扱いが違う' if w[-1] == '*' else ''] for l in (R/'data/rank_names.txt').read_text('utf8').splitlines() if l[0] != '#' for w in l.split()}
 RJ |= {a: [b, c] for a, b, c in rows('ranks.psv')}
@@ -228,7 +252,7 @@ ids = [x['id'] for x in out]
 if len(ids) != len(set(ids)): bad.append(('dup', [i for i, c in collections.Counter(ids).items() if c > 1]))
 if bad or need: print(*bad, sep='\n'); sys.exit('未解決の項目があります')
 def slim(x):
-    x = {k: v for k, v in x.items() if k not in ('_n', 'src') and not (k in ('alt', 'note', 'jp') and not v and x['rank'] == '種')}
+    x = {k: v for k, v in x.items() if k not in ('_n', '_f', 'src') and not (k in ('alt', 'note', 'jp') and not v and x['rank'] == '種')}
     if 'law' in x: x['law'] = [[k, v] if v else [k] for k, v in sorted(x['law'].items())]
     x.pop('lawsci', None); return x
 dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))

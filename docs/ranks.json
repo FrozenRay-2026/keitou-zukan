@@ -835,6 +835,26 @@
 "ミズナギドリ目",
 ""
 ],
+"Labriformes": [
+"ベラ目",
+"以前はスズキ目とされ、図鑑により扱いが違う"
+],
+"Lutjaniformes": [
+"フエダイ目",
+"以前はスズキ目とされ、図鑑により扱いが違う"
+],
+"Stomiiformes": [
+"ワニトカゲギス目",
+""
+],
+"Syngnathiformes": [
+"ヨウジウオ目",
+""
+],
+"Priacanthiformes": [
+"キントキダイ目",
+"以前はスズキ目とされ、図鑑により扱いが違う"
+],
 "Acanthuriformes": [
 "ニザダイ目",
 "以前はスズキ目とされ、図鑑により扱いが違う"
@@ -1089,10 +1109,6 @@
 ],
 "Paxillosida": [
 "モミジガイ目",
-""
-],
-"Syngnathiformes": [
-"ヨウジウオ目",
 ""
 ],
 "Auriculariales": [
@@ -1619,10 +1635,6 @@
 "カジキ目",
 "以前はスズキ目とされ、図鑑により扱いが違う"
 ],
-"Labriformes": [
-"ベラ目",
-"以前はスズキ目とされ、図鑑により扱いが違う"
-],
 "Lactobacillales": [
 "Lactobacillales",
 "和名は未確認"
@@ -1662,10 +1674,6 @@
 "Lingulida": [
 "シャミセンガイ目",
 ""
-],
-"Lutjaniformes": [
-"フエダイ目",
-"以前はスズキ目とされ、図鑑により扱いが違う"
 ],
 "Lycopodiales": [
 "ヒカゲノカズラ目",
@@ -1927,10 +1935,6 @@
 "ポリプテルス目",
 ""
 ],
-"Priacanthiformes": [
-"キントキダイ目",
-"以前はスズキ目とされ、図鑑により扱いが違う"
-],
 "Rhinopristiformes": [
 "サカタザメ目",
 ""
@@ -2075,10 +2079,6 @@
 "Heterotrichida",
 "和名は未確認"
 ],
-"Stomiiformes": [
-"ワニトカゲギス目",
-""
-],
 "Struthioniformes": [
 "ダチョウ目",
 ""
@@ -2113,10 +2113,6 @@
 ],
 "Tinamiformes": [
 "シギダチョウ目",
-""
-],
-"Torpediniformes": [
-"シビレエイ目",
 ""
 ],
 "Temnopleuroida": [
@@ -2246,6 +2242,62 @@
 "Beroida": [
 "ウリクラゲ目",
 ""
+],
+"Pempheriformes": [
+"Pempheriformes",
+"和名は未確認"
+],
+"Kurtiformes": [
+"Kurtiformes",
+"和名は未確認"
+],
+"Myctophiformes": [
+"Myctophiformes",
+"和名は未確認"
+],
+"Ateleopodiformes": [
+"Ateleopodiformes",
+"和名は未確認"
+],
+"Echinorhiniformes": [
+"Echinorhiniformes",
+"和名は未確認"
+],
+"Polymixiiformes": [
+"Polymixiiformes",
+"和名は未確認"
+],
+"Torpediniformes": [
+"シビレエイ目",
+""
+],
+"Alepocephaliformes": [
+"Alepocephaliformes",
+"和名は未確認"
+],
+"Notacanthiformes": [
+"Notacanthiformes",
+"和名は未確認"
+],
+"Caproiformes": [
+"Caproiformes",
+"和名は未確認"
+],
+"Lobotiformes": [
+"Lobotiformes",
+"和名は未確認"
+],
+"Ellobiida": [
+"Ellobiida",
+"和名は未確認"
+],
+"Moniligastrida": [
+"Moniligastrida",
+"和名は未確認"
+],
+"Branchiobdellida": [
+"Branchiobdellida",
+"和名は未確認"
 ],
 "Lithobiomorpha": [
 "イシムカデ目",

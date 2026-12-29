@@ -28,8 +28,10 @@ class T(unittest.TestCase):
     def test_homonyms(self):  # 同じ綴りの別分類群と取り違えていないか
         self.assertIn('脊索動物', line('脊椎動物')); self.assertEqual(line('カワゲラ目')[1], '昆虫綱'); self.assertIn('カワゲラ目', line('カワゲラ科'))
     def test_checklist(self):
-        self.assertEqual(sum('checked' in x for x in D), 609)
+        self.assertEqual(sum('checked' in x for x in D), 1847)
         self.assertEqual(J['ニホンスッポン']['sci'], 'Pelodiscus japonicus'); self.assertIn('Astur gentilis', J['オオタカ']['alt'])
+    def test_fish(self):  # 日本産魚類全種目録との照合
+        self.assertEqual(J['アオギハゼ']['sci'], 'Trimma caudomaculatum'); self.assertEqual(J['サドルラス'].get('jp', 0), 0); self.assertEqual(line('アカアマダイ')[1], 'アマダイ科'); self.assertEqual(J['アカメガシワ']['cls'][0], 'Plantae')
     def test_classification(self):
         rn = json.loads((R/'docs/ranks.json').read_text('utf8'))
         for x in D:

@@ -104,11 +104,14 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
     const a = rnd(y), d = mix(x.no.map(n => J.get(n))).slice(0, 3), t = d.some(z => alike(short(z), short(a)));
     return { q: `次のうち、${x.q}はどれ？`, a: a.id, c: [a, ...d].map(z => opt(z)), f: a.parent, w: (t ? 1.5 : 1) * Math.min(1.4, .5 + x.yes.length * .15), e: x.why, ref: x.ref };
   };
+  // 説明が似すぎている種どうしは、答えが1つに決まらないので並べない
+  const bi = s => new Set([...s].slice(0, -1).map((c, i) => c + s[i + 1])), sameText = (x, y) => { if (!x.note || !y.note) return false; const a = bi(x.note), c = bi(y.note); let n = 0; for (const k of a) if (c.has(k)) n++; return n / Math.min(a.size, c.size) > .5 };
   const feature = (b, pool) => {
     if (Math.random() < .3) { const f = fam(b), s = short(f).replace(/科$/, ''); if (!f.note || f.note.includes(s) || f.note.includes(short(b))) return; const all = [b]; for (const x of mix(rivals(b, '科', 12, () => 1, SP))) if (all.length < 4 && !fam(x).nameless && !all.some(y => y.parent === x.parent)) all.push(x); if (all.length < 4) return;
       return { q: `次の特徴をもつ科はどれ？「${f.note}」`, a: f.id, c: all.map(x => ({ i: x.parent, r: x.id, t: short(fam(x)), s: '例: ' + short(x) })), f: f.id, w: 1, e: `${short(f)}（${f.sci}）。` } }
     if (!b.note || b.note.length < 15 || b.note.includes(short(b)) || /ない。$/.test(b.note) && b.note.length < 20) return;
     const d = [...take(some(IN.get(b.parent), 60).filter(x => x !== b), 2, sw)]; d.push(...rivals(b, '科', 3 - d.length, x => sw(x), SP)); if (d.length < 3) return;
+    if (d.some(x => sameText(b, x) || x.parent === b.parent && (!x.note || b.note.length < 20))) return;
     return { q: `最もよく当てはまるものはどれ？「${b.note}」`, a: b.id, c: [b, ...d].map(x => opt(x)), f: b.parent, w: d.some(x => x.parent === b.parent) ? 1.5 : 1, e: `${short(b)}（${short(fam(b))}）。` };
   };
   const write = b => fam(b).nameless ? null : ({ b: b.id, q: `${b.ja}は何科？ 科名を書いてください。`, a: b.parent, c: [], in: 1, f: b.parent, w: has(short(b), short(fam(b))) ? .01 : has(short(b), 'ネズミ科') || [...new Set((IX[3].get(b.cls[3]) || []).map(x => x.parent))].some(i => i !== b.parent && has(short(b), short(M.get(i)))) ? 3 : 1, e: `${short(b)}は${short(fam(b))}（${fam(b).sci}）。` });
@@ -148,8 +151,9 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
       const d = take(SP.filter(x => x.st && !x.st.includes(k) && area.get(x.id) === ar && ok1(x)), 3, sw); if (d.length < 3) return;
       return { q: `次のうち、「${n}」に当てはまるものはどれ？`, a: b.id, c: [b, ...d].map(x => opt(x)), f: b.parent, w: 1, e: `${short(b)}: ${st.map(i => STN[i]).join('、')}。` };
     }
-    if (!b.rl || !RLN[b.rl]) return; const R0 = RLS[b.rs], ref = [R0.name, R0.url], e = `${short(b)}は${RLN[b.rl]}（${R0.name.replace(/（.*/, '')}）。`;
+    const N1 = b.rl === 'CR+EN' ? '絶滅危惧Ⅰ類（CR+EN）' : RLN[b.rl]; if (!N1) return; const R0 = RLS[b.rs], ref = [R0.name, R0.url], e = `${short(b)}は${N1}（${R0.name.replace(/（.*/, '')}）。`;
     if (b.rl !== 'NT' && Math.random() < .5) { const d = take(safe.filter(x => area.get(x.id) === ar), 3, sw); if (d.length === 3) return { q: '次のうち、環境省レッドリストで絶滅危惧種（Ⅰ類・Ⅱ類）とされるものはどれ？', a: b.id, c: [b, ...d].map(x => opt(x)), f: b.parent, w: 1, ref, e } }
+    if (b.rl === 'CR+EN') return;
     return { b: b.id, q: `${b.ja}の、環境省レッドリストのカテゴリーは？`, a: b.rl, c: Object.keys(RLN).map(k => ({ i: k, r: b.id, t: RLN[k], s: '' })), f: b.parent, w: .5, ref, e };
   };
   const general = () => { const l = COM.filter(c => !recent.includes(c.q)); const c = rnd(l.length ? l : COM); return c && { q: c.q, a: 0, c: mix([c.a, ...c.n].map((t, i) => ({ i, t, s: '' }))), f: null, w: 1, e: c.e, ref: c.ref, k: '共通', g: c.g, ar: '共通問題' } };
