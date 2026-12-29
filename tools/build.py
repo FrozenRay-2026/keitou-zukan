@@ -266,12 +266,14 @@ print('和名未確認の階級', len(lack), '科', sum('nameless' in x for x in
 ART = {a: (b, c) for a, b, c in rows('articles.psv')}
 for a in ART:
     if a not in J: bad.append(('articles', a))
+KEEP = {n for l in (R/'data'/'keep.txt').read_text('utf8').splitlines() if l[:1] != '#' for n in l.split()}
 for x in S:
     if x['ja'] in ART:
         t, g = ART[x['ja']]
         if t != short(x['ja']): x['wiki'] = t
         if g: x['wiki_group'] = 1
-    if '・' in x['ja'] and x['src'] == 'law' and not x['jp']: x['rare'] = 1  # 学名の読みをそのまま和名にした種。クイズには出さない
+    # クイズに出さない種: 学名の読みをそのまま和名にした種と、国際希少の一覧にあるだけで日本にいない種（keep.txtの代表種は残す）
+    if x['src'] == 'law' and not x['jp'] and short(x['ja']) not in KEEP and ('・' in x['ja'] or all(LAWS[l]['name'] == '国際希少野生動植物種' for l in x['law'])): x['rare'] = 1
 TR = []
 for q, y, n, why, *ref in rows('traits.psv'):
     y, n = y.split(','), n.split(',')
