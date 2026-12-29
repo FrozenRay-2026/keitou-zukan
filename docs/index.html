@@ -133,8 +133,8 @@ const API=l=>`https://${l}.wikipedia.org/w/api.php?action=query&format=json&form
 const wp=(l,q)=>fetch(API(l)+q).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>j.query||{});
 const plainText=h=>new DOMParser().parseFromString(h||'','text/html').body.textContent.replace(/\s+/g,' ').trim();
 const PQ='redirects=1&prop=pageimages&piprop=thumbnail|name&pithumbsize=640&pilicense=free&titles=';
-// 分布図や図表らしい画像は使わない。写真でPNGのものは少ないので、PNGも除く
-const NG=n=>/\.(svg|gif|png|pdf|djvu|tiff?)$/i.test(n)||/(^|[^a-z])(range|maps?|distribution|distrib|habitat|areal|verbreitung(skarte)?|r[eé]partition|locator|karte)(?![a-z])(?![ _-]*(turtle|butterfly|puffer|fly))|range[ _-]?map|dist[a-z]*[ _-]?map|分布|地図|生息域/i.test(n);
+// 分布図や図表らしい画像は使わない。ファイル名で見分ける
+const NG=n=>/\.(svg|gif|pdf|djvu)$/i.test(n)||/(^|[^a-z])(range|maps?|distribution|distrib|areal|verbreitung(skarte)?|r[eé]partition|locator|karte|występowanie)(?![a-z])(?![ _-]*(turtle|butterfly|puffer|fly))|(range|dist[a-z]*)[ _-]?map|[ _]area\.(png|jpe?g)$|size[ _]comparison|分布|地図|生息域/i.test(n);
 const usable=p=>{if(!p?.thumbnail||NG(p.pageimage))return false;const u=new URL(p.thumbnail.source);return u.protocol==='https:'&&/(^|\.)wikimedia\.org$/.test(u.hostname)};
 const fromJa=async t=>{const p=(await wp('ja',PQ+encodeURIComponent(t.wiki))).pages?.[0];return usable(p)?{p,l:'ja',group:t.wiki_group}:null};
 // 英語版を学名で探す。属や一覧など、種より広い記事へ転送されるものは使わない
