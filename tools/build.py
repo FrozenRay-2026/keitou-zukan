@@ -274,6 +274,10 @@ for x in S:
         if g: x['wiki_group'] = 1
     # クイズに出さない種: 学名の読みをそのまま和名にした種と、国際希少の一覧にあるだけで日本にいない種（keep.txtの代表種は残す）
     if x['src'] == 'law' and not x['jp'] and short(x['ja']) not in KEEP and ('・' in x['ja'] or all(LAWS[l]['name'] == '国際希少野生動植物種' for l in x['law'])): x['rare'] = 1
+    # 辞書から機械的に入った海外の種は、代表種（world.psv と keep.txt）と、説明のある種、特定外来生物などを除いてクイズに出さない
+    if x['src'] != 'world' and not x['jp'] and not x.get('note') and short(x['ja']) not in KEEP and not any(LAWS[l]['name'] == '特定外来生物' for l in x.get('law', {})): x['rare'] = 1
+miss = KEEP - {short(x['ja']) for x in S}
+if miss: bad.append(('keep.txt', sorted(miss)))
 TR = []
 for q, y, n, why, *ref in rows('traits.psv'):
     y, n = y.split(','), n.split(',')

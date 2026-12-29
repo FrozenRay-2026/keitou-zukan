@@ -127,8 +127,8 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   const ALIEN = new Set('ハクビシン,コジュケイ,ホンセイインコ,コブハクチョウ,インドクジャク,クサガメ,タイリクバラタナゴ,ニジマス,ブラウントラウト,カワマス,ソウギョ,ハクレン,コクレン,グッピー,カラドジョウ,タイワンドジョウ,カムルチー,ナイルティラピア,ペヘレイ,アオマツムシ,アメリカシロヒトリ,ホソオチョウ,ブタクサハムシ,イネミズゾウムシ,タイワンタケクマバチ,ムネアカハラビロカマキリ,プラタナスグンバイ,セイヨウミツバチ,スクミリンゴガイ,サカマキガイ,コウロエンカワヒバリガイ,ムラサキイガイ,タイワンシジミ,アフリカマイマイ,チャコウラナメクジ,オカダンゴムシ,チチュウカイミドリガニ,マダラヒメグモ'.split(','));
   const NO = memo(k => { const [i, ar] = k.split('/'); return LI[i].no.filter(x => area.get(x.id) === ar && !(sib[i] || []).some(j => hasL(x, j))) });
   // 種の指定を問うのは、過去問や受験者の記録に例がある区分だけ（根拠はREADME）
-  const ASK = new Set(['国内希少野生動植物種', '特定外来生物', '特別天然記念物', '天然記念物']), asked = i => ASK.has((LAW[i] || {}).name), lawQ = t => (t.law || []).some(x => asked(x[0]));
-  const LI = (LAW || []).map((l, i) => { const m = SP.filter(t => (t.law || []).some(x => x[0] === i && !/一部/.test(x[1] || ''))), gen = new Set(T.filter(t => t.cls && (t.law || []).some(x => x[0] === i)).map(t => t.cls[5])); return { ...l, i, m, no: SP.filter(t => t.jp && t.note && !gen.has(t.cls[5])) } });
+  const ASK = new Set(['国内希少野生動植物種', '特定外来生物', '特別天然記念物', '天然記念物']), asked = i => ASK.has((LAW[i] || {}).name), spot = x => /^地域指定/.test(x[1] || ''), lawQ = t => (t.law || []).some(x => asked(x[0]) && !spot(x));   // spot: 場所だけの指定（正解にも誤答にも使わない）
+  const LI = (LAW || []).map((l, i) => { const m = SP.filter(t => (t.law || []).some(x => x[0] === i && !/一部/.test(x[1] || '') && !spot(x))), gen = new Set(T.filter(t => t.cls && (t.law || []).some(x => x[0] === i)).map(t => t.cls[5])); return { ...l, i, m, no: SP.filter(t => t.jp && t.note && !gen.has(t.cls[5])) } });
   const hasL = (t, i) => (t.law || []).some(x => x[0] === i), sib = { 4: [5], 5: [4], 1: [2], 2: [1], 0: [6], 6: [0] };
   const listed = (b, pool) => {
     const own = LI.filter(l => asked(l.i) && l.m.includes(b)); if (!own.length) return; const l = rnd(own), ref = [l.ref, l.url], f = b.parent, ar = area.get(b.id);

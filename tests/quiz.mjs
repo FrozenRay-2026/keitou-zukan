@@ -12,6 +12,7 @@ for (let i = 0; i < N; i++) {
   for (const c of q.c) assert(M.get(c.r)?.rank === '種', q.q); if (q.b) assert(M.get(q.b).rank === '種');
   assert(!Z.old(q), q.q);
   if (q.k === '法令') { const l = LAW.map((x, i) => [x.name, i]).filter(x => q.q.includes(x[0])).sort((a, b) => b[0].length - a[0].length)[0]?.[1], has = c => (M.get(c.i)?.law || []).some(x => x[0] === l);
+    assert(!q.c.some(c => (M.get(c.i)?.law || []).some(x => x[0] === l && /^地域指定/.test(x[1] || ''))), q.q);
     if (/ものはどれ/.test(q.q)) { const neg = /いないもの/.test(q.q); assert.deepEqual(q.c.filter(c => has(c) !== neg).map(c => c.i), [q.a], q.q) } else { const b = M.get(q.b); assert.deepEqual(q.c.filter(c => b.law.some(x => 'L' + x[0] === c.i)).map(c => c.i), [q.a], q.q) } }
   if (q.in) { assert(Z.judge(q, M.get(q.a).ja)); continue }
   assert.equal(q.c.length, 4); assert.equal(new Set(q.c.map(c => c.i)).size, 4, q.q); assert.equal(new Set(q.c.map(c => c.t)).size, 4, q.q); assert.equal(q.c.filter(c => c.i === q.a).length, 1);
