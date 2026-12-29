@@ -60,8 +60,13 @@ FSCI = {v[0]: k for k, v in FISH.items()}
 def isfish(sci):
     t, _ = find(sci); t = t or one(sci.split('/')[0].split()[0])
     return bool(t) and bool(FT & {x[1] for x in path(t.tax_id)})
+REN2 = dict(rows('rename.psv')); KSN = {r[0]: r[1:] for r in rows('ksn.psv')}  # 国土交通省の生物リスト
 def add(ja, sci, src, **kw):
     """種か亜種を1つ登録する。すでに同じ和名か学名があれば、それを返す"""
+    ja = REN2.get(ja, ja)
+    if ja in KSN and not isfish(sci):
+        use, old = KSN[ja][0], sci.split('/')[0].split('@')[0]
+        if use != old: sci = '/'.join(dict.fromkeys([use, *sci.split('/')])) if old.split()[-1][:4] == use.split()[-1][:4] or old.split()[:2] == use.split()[:2] else use
     if short(ja) in FISH and isfish(sci):
         use = FISH[short(ja)][0]; old = sci.split('/')[0].split('@')[0]
         if old.split()[-1][:5] == use.split()[-1][:5] or FISH[short(ja)][3]: sci = '/'.join(dict.fromkeys([use, *sci.split('/')]))
@@ -85,7 +90,7 @@ def add(ja, sci, src, **kw):
     L = [x for x in L if x[0] == i or x[2] not in ('species', 'subspecies')]
     if not any(x[2] == 'family' for x in L) and n.split()[0] in GF: L = [L[0]] + path(one(GF[n.split()[0]]).tax_id)
     fam = [x for x in L if x[2] == 'family']; names = {x[1] for x in L} | {n.split()[0]}; ids = [x[0] for x in L]
-    o = next((b for a, b, _ in OV if a in names), None)
+    o = next((b for a, b, _ in OV if set(a.split('+')) <= names), None)
     x = dict(id=i, sci=n, ja=ja, rank='種', note='', alt=[a for a in sci.split('/') if a != n], **kw)
     if tri: x['ssp'] = 1
     if man: x['manual'] = 1
@@ -94,7 +99,9 @@ def add(ja, sci, src, **kw):
         need['?' + n].append(ja); return
     elif fam[0][0] not in G:  # 和名を確かめられない科は学名のまま載せる
         k, f = fam[0][:2]; G[k] = dict(id=k, sci=f, ja=f + '（和名未確認）', rank='科', note='', nameless=1); lin[k] = [y[0] for y in path(k)]; GS[f] = k
-    lin[i] = ids; x['_n'] = names; x['src'] = src; IDS[i] = x; JA[ja] = i; SH.setdefault(short(ja), x); S.append(x); return x
+    lin[i] = ids; x['_n'] = names; x['src'] = src; IDS[i] = x; JA[ja] = i; SH.setdefault(short(ja), x); S.append(x)
+    if ja in REN2.values(): SH.setdefault(re.search('（(.+?)）', ja)[1], x)
+    return x
 need = collections.defaultdict(list); SH = {}
 for ja, sci, note in rows('species.psv'):
     x = add(ja, sci, 'hand')
@@ -143,6 +150,7 @@ for x in S:  # 目録にある魚は国内、ない魚は世界
         x['jp'] = int(bool(k) or short(x['ja']) in REG['国内']); x['_f'] = k
 KOKU = 0
 for ja, note in rows('notes.psv'):
+    ja = REN2.get(ja, ja)
     x = next((y for y in S if y['ja'] == ja), None) or SH.get(short(ja))
     if x and not x.get('note'): x['note'] = note
     elif not x: bad.append(('説明の相手がない', ja))
@@ -153,7 +161,7 @@ for k, ja, sci in wide:  # 属・科の全種指定
 if need:
     print('科の和名が必要', len(need)); json.dump(need, open('/tmp/need.json', 'w'), ensure_ascii=False)
     if '--need' in sys.argv: print(' '.join(f"{k}:{v[0]}" for k, v in sorted(need.items())))
-SRC = {'H': '日本産爬虫両生類標準和名リスト（2026年7月2日版）', 'B': '日本鳥類目録 改訂第8版（準拠リストで照合）', 'F': '日本産魚類全種目録（本村浩之、2020年5月版）'}
+SRC = {'H': '日本産爬虫両生類標準和名リスト（2026年7月2日版）', 'B': '日本鳥類目録 改訂第8版（準拠リストで照合）', 'F': '日本産魚類全種目録（本村浩之、2020年5月版）', 'K': '河川水辺の国勢調査のための生物リスト（国土交通省、令和8年度版）'}
 # レッドリストと分布
 RL, FW = [], set('Cyprinidae Cobitidae Nemacheilidae Bagridae Siluridae Amblycipitidae Salmonidae Osmeridae Plecoglossidae Adrianichthyidae Gasterosteidae Odontobutidae Petromyzontidae Botiidae'.split()); lost = []
 for r in rows('redlist.psv'):
@@ -206,7 +214,13 @@ for x in S:
     if use != x['sci']: x['alt'] = [x['sci']] * (x['sci'].split()[-1][:5] == use.split()[-1][:5]) + [a for a in x['alt'] if a != use]; x['sci'] = use
     if short(P[x['parent']]['ja']) != fam: diff[P[x['parent']]['ja'], fam].append(x['ja'])
     if not mark: x['checked'] = SRC['F']
-print('魚の科の違い', dict(diff))
+for x in S:
+    if x['ja'] in KSN and 'checked' not in x and not FT & x['_n']:
+        use, fam, cat, mark = KSN[x['ja']]
+        if use != x['sci']: x['alt'] = [x['sci']] * (x['sci'].split()[-1][:4] == use.split()[-1][:4]) + [a for a in x['alt'] if a != use]; x['sci'] = use
+        if fam and short(P[x['parent']]['ja']) != fam: diff[P[x['parent']]['ja'], fam].append(x['ja'])
+        if not mark: x['checked'] = SRC['K']
+print('科の違い', dict(diff))
 # 界・門・綱・目・科・属（学名）。和名は docs/ranks.json に分ける
 RJ = {w.split('=')[0]: [w.split('=')[1].rstrip('*'), '以前はスズキ目とされ、図鑑により扱いが違う' if w[-1] == '*' else ''] for l in (R/'data/rank_names.txt').read_text('utf8').splitlines() if l[0] != '#' for w in l.split()}
 RJ |= {a: [b, c] for a, b, c in rows('ranks.psv')}

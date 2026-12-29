@@ -1,3 +1,31 @@
+Gonypetidae|Mantidae|
+Athaliidae|Tenthredinidae|Hymenoptera
+Endromidae|Bombycidae|
+Arnobia|Phaneropteridae|Orthoptera
+Shirakisotima|Phaneropteridae|Orthoptera
+Aopodisma|Catantopidae|Orthoptera
+Cifuna|Lymantriidae|Lepidoptera
+Euscepes|Curculionidae|
+Rhyparioides|Arctiidae|Lepidoptera
+Cambaroides|Cambaroididae|Decapoda
+# 図鑑で一般的な科（国土交通省の生物リスト）にそろえる。上に書いたものを優先
+Cicindelinae|Cicindelidae|Coleoptera
+Brachininae|Brachinidae|Coleoptera
+Arctiinae+Erebidae|Arctiidae|Lepidoptera
+Lymantriinae|Lymantriidae|Lepidoptera
+Erebidae|Noctuidae|
+Oxyinae|Catantopidae|Orthoptera
+Catantopinae|Catantopidae|Orthoptera
+Cyrtacanthacridinae|Catantopidae|Orthoptera
+Melanoplinae|Catantopidae|Orthoptera
+Phaneropterinae|Phaneropteridae|Orthoptera
+Mecopodinae|Mecopodidae|Orthoptera
+Oecanthinae|Eneopteridae|Orthoptera
+Eneopterinae|Eneopteridae|Orthoptera
+Podoscirtinae|Eneopteridae|Orthoptera
+Cachoplistinae|Eneopteridae|Orthoptera
+Dryophthorinae|Dryophthoridae|Coleoptera
+Modiolidae|Mytilidae|
 # NCBIでの分類群|図鑑で使う科|科がNCBIにない場合の親
 Xenocyprididae|Cyprinidae|
 Leuciscidae|Cyprinidae|

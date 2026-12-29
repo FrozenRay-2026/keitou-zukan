@@ -2299,13 +2299,49 @@
 "Branchiobdellida",
 "和名は未確認"
 ],
-"Lithobiomorpha": [
-"イシムカデ目",
+"Chroococcales": [
+"Chroococcales",
+"和名は未確認"
+],
+"Calanoida": [
+"カラヌス目",
 ""
+],
+"Nemertea": [
+"紐形動物門",
+""
+],
+"Pilidiophora": [
+"担帽綱",
+""
+],
+"Heteronemertea": [
+"Heteronemertea",
+"和名は未確認"
+],
+"Mysida": [
+"Mysida",
+"和名は未確認"
+],
+"Systellommatophora": [
+"Systellommatophora",
+"和名は未確認"
+],
+"Galeommatida": [
+"Galeommatida",
+"和名は未確認"
+],
+"Terebellida": [
+"Terebellida",
+"和名は未確認"
 ],
 "Amphilepidida": [
 "Amphilepidida",
 "和名は未確認"
+],
+"Lithobiomorpha": [
+"イシムカデ目",
+""
 ],
 "Crinoidea": [
 "ウミユリ綱",
@@ -2361,10 +2397,6 @@
 ],
 "Oscillatoriales": [
 "Oscillatoriales",
-"和名は未確認"
-],
-"Chroococcales": [
-"Chroococcales",
 "和名は未確認"
 ],
 "Methanococci": [
@@ -2429,10 +2461,6 @@
 ],
 "Spirostreptida": [
 "ヒキツリヤスデ目",
-""
-],
-"Calanoida": [
-"カラヌス目",
 ""
 ],
 "Remipedia": [
@@ -2505,18 +2533,6 @@
 ],
 "Oligacanthorhynchida": [
 "Oligacanthorhynchida",
-"和名は未確認"
-],
-"Nemertea": [
-"紐形動物門",
-""
-],
-"Pilidiophora": [
-"担帽綱",
-""
-],
-"Heteronemertea": [
-"Heteronemertea",
 "和名は未確認"
 ],
 "Rhynchonellata": [
