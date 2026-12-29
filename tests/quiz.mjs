@@ -1,12 +1,14 @@
 // node tests/quiz.mjs  出題エンジンの検査: 正解が1つに決まるか、名前だけで分かる問題が多すぎないか
 import fs from 'node:fs'; import assert from 'node:assert'; import '../docs/quiz.js';
 const j = f => JSON.parse(fs.readFileSync(new URL('../docs/' + f, import.meta.url)));
-const T = j('taxa.json'), RN = j('ranks.json'), TR = j('traits.json'), LAW = j('laws.json'), Z = Quiz(T, RN, TR, LAW);
+const T = j('taxa.json'), RN = j('ranks.json'), TR = j('traits.json'), LAW = j('laws.json'), ST = j('study.json'), Z = Quiz(T, RN, TR, LAW, ST);
 const M = new Map(T.map(t => [t.id, t])), LV = { 門: 1, 綱: 2, 目: 3, 科: 4, 属: 5 }, A = T.filter(t => t.cls && t.rank === '種' && t.cls[0] === 'Animalia');
 const N = +process.argv[2] || 3000, tc = {}, cnt = {}, ar = {}, sample = {}; const t0 = Date.now(); let easy = 0, trap = 0, lev = 0;
 for (let i = 0; i < N; i++) {
-  const q = Z.make({ pool: A, kind: 'mix', tiers: 1 }); assert(q); if (typeof q.a === 'number' && M.get(q.a).rank === '種') { const t = Z.tier(M.get(q.a)); tc[t] = (tc[t] || 0) + 1 } cnt[q.k] = (cnt[q.k] || 0) + 1; ar[q.ar] = (ar[q.ar] || 0) + 1;
+  const q = Z.make({ pool: A, kind: 'mix', tiers: 1, common: 1 }); assert(q); if (typeof q.a === 'number' && M.get(q.a)?.rank === '種') { const t = Z.tier(M.get(q.a)); tc[t] = (tc[t] || 0) + 1 } cnt[q.k] = (cnt[q.k] || 0) + 1; ar[q.ar] = (ar[q.ar] || 0) + 1;
   (sample[q.k] ||= []).push(q.q + ' [' + q.c.map(c => (c.i === q.a ? '◎' : '') + c.t.split('（')[0]).join('/') + ']');
+  if (q.k === '共通') { assert.equal(q.c.length, 4); const o = ST.com.find(c => c.q === q.q); assert.equal(q.c.find(c => c.i === q.a).t, o.a); continue }
+  if (q.k === '分布') { const has = c => M.get(c.i), k = ST.st.findIndex(n => q.q.includes('「' + n + '」')); if (k >= 0) assert.deepEqual(q.c.filter(c => (has(c).st || []).includes(k)).map(c => c.i), [q.a], q.q); else if (/絶滅危惧種/.test(q.q)) assert.deepEqual(q.c.filter(c => has(c).rl || has(c).rlp).map(c => c.i), [q.a], q.q); else assert.equal(M.get(q.b).rl, q.a) }
   for (const c of q.c) assert(M.get(c.r)?.rank === '種', q.q); if (q.b) assert(M.get(q.b).rank === '種');
   if (q.k === '法令') { const l = LAW.map((x, i) => [x.name, i]).filter(x => q.q.includes(x[0])).sort((a, b) => b[0].length - a[0].length)[0]?.[1], has = c => (M.get(c.i)?.law || []).some(x => x[0] === l);
     if (/ものはどれ/.test(q.q)) { const neg = /いないもの/.test(q.q); assert.deepEqual(q.c.filter(c => has(c) !== neg).map(c => c.i), [q.a], q.q) } else { const b = M.get(q.b); assert.deepEqual(q.c.filter(c => b.law.some(x => 'L' + x[0] === c.i)).map(c => c.i), [q.a], q.q) } }

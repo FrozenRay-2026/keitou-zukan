@@ -43,6 +43,8 @@ for l in (R/'data/family_names.txt').read_text('utf8').splitlines():
         b = re.sub(r'(（.*)?$', lambda m: '科' + (m[1] or ''), b, count=1)
         if t and t.tax_id not in G: G[t.tax_id] = dict(id=t.tax_id, sci=a, ja=b, rank='科', note=''); lin[t.tax_id] = [x[0] for x in path(t.tax_id)]
 GS = {x['sci']: k for k, x in G.items()}
+FN = {}
+for ja, note in rows('family_notes.psv'): FN[ja] = note
 # 国内・世界の区分
 REG = {}; key = None
 for l in (R/'data/regions.txt').read_text('utf8').splitlines():
@@ -124,6 +126,10 @@ for ja, sci, en, alt in sorted(rows('jmdict.psv'), key=lambda r: bool(LOAN.searc
     if x and x['src'] == 'jmdict': x.setdefault('jp', jp); x['en'] = en; per[fam] += not jp
     elif x is None and not jp: per[fam] += 1
 KOKU = 0
+for ja, note in rows('notes.psv'):
+    x = next((y for y in S if y['ja'] == ja), None) or SH.get(short(ja))
+    if x and not x.get('note'): x['note'] = note
+    elif not x: bad.append(('説明の相手がない', ja))
 for k, ja, sci in wide:  # 属・科の全種指定
     for x in S:
         if sci in x['_n'] | {x['sci'].split()[0]} and KOKU not in x.get('law', {}) and x['ja'] != 'アメリカザリガニ' and short(x['ja']) not in ('ニホンザリガニ', 'アカオビゴケグモ'):
@@ -132,8 +138,41 @@ if need:
     print('科の和名が必要', len(need)); json.dump(need, open('/tmp/need.json', 'w'), ensure_ascii=False)
     if '--need' in sys.argv: print(' '.join(f"{k}:{v[0]}" for k, v in sorted(need.items())))
 SRC = {'H': '日本産爬虫両生類標準和名リスト（2026年7月2日版）', 'B': '日本鳥類目録 改訂第8版（準拠リストで照合）'}
+# レッドリストと分布
+RL, FW = [], set('Cyprinidae Cobitidae Nemacheilidae Bagridae Siluridae Amblycipitidae Salmonidae Osmeridae Plecoglossidae Adrianichthyidae Gasterosteidae Odontobutidae Petromyzontidae Botiidae'.split()); lost = []
+for r in rows('redlist.psv'):
+    if r[0][0] == '@': RL.append(dict(name=r[0][1:], url=r[1])); continue
+    for w in r[1].split(','):
+        n, _, to = w.partition('>'); x = SH.get(short(to or n))
+        if not x: lost.append(w); continue
+        if to: x.setdefault('rlp', []).append([r[0], n])
+        else: x['rl'] = r[0]
+        x['rs'] = len(RL) - 1
+print('レッドリストにあり、図鑑にない種', len(lost), ' '.join(lost))
+ST = {}
+for a, names in rows('status.psv'):
+    ST[a] = len(ST)
+    for n in names.split(','):
+        x = SH.get(n)
+        if x: x.setdefault('st', []).append(ST[a])
+        else: bad.append(('status', a, n))
+SIM, seen = [], set()
+for t, how, *v in rows('similar.psv'):
+    m = []
+    for w in v:
+        n, _, d = w.partition('='); x = JA.get(n) and next((y for y in S if y['ja'] == n), None) or SH.get(n)
+        if not x: bad.append(('similar', t, n)); continue
+        m.append([x['id'], d])
+    SIM.append(dict(t=t, how=how, m=m))
+COM = [dict(g=r[0], q=r[1], a=r[2], n=r[3:6], e=r[6], **({'ref': r[7:9]} if len(r) > 8 else {})) for r in rows('common.psv')]
+for c in COM:
+    if len({c['a'], *c['n']}) != 4: bad.append(('common', c['q']))
 out = list(G.values()) + S
 for x in out: x['parent'] = next((i for i in lin[x['id']][1:] if i in G), None)
+for x in G.values():
+    if not x['note'] and x['ja'] in FN: x['note'] = FN.pop(x['ja'])
+    else: FN.pop(x['ja'], None)
+if FN: bad += [('科の説明の相手がない', k) for k in FN]
 kids = collections.Counter(x['parent'] for x in out)
 for x in list(G.values()):  # 種のない科は載せない
     if x['rank'] == '科' and not kids[x['id']]: out.remove(x); del G[x['id']]
@@ -197,4 +236,5 @@ dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 (R/'docs/ranks.json').write_text(json.dumps(used, ensure_ascii=False, indent=0) + '\n', 'utf8')
 (R/'docs/laws.json').write_text(json.dumps(LAWS, ensure_ascii=False, indent=0) + '\n', 'utf8')
 (R/'docs/traits.json').write_text('[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in TR) + '\n]\n', 'utf8')
+(R/'docs/study.json').write_text(json.dumps(dict(rl=RL, st=list(ST), sim=SIM, com=COM), ensure_ascii=False, indent=0) + '\n', 'utf8')
 print('ncbi-taxon-db', version('ncbi-taxon-db'), 'groups', len(G), 'species', len(S), 'law', sum('law' in x for x in S), 'jp', sum(x['jp'] for x in S), 'manual', sum('manual' in x for x in S), collections.Counter(x['src'] for x in S))

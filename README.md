@@ -7,6 +7,8 @@
 - 階層: ドメインから種までたどる。円形の系統樹で現在地がわかる
 - 種は3段階: 法令種（公式一覧の種）、国内、世界。クイズの範囲も同じ3段階で選べる
 - 法令種: 国内希少・国際希少野生動植物種、特定外来生物、狩猟鳥獣、天然記念物の一覧
+- 似た種の見分け方、レッドリストの区分、固有種・分布・渡り
+- 模擬試験（時間制限と分野別の点数）、間違えた問題を日をおいて出し直す復習、共通問題
 - 種ごとに、界・門・綱・目・科・属・種の表（学名つき）と、日本語の解説ページへのリンク
 - 比較: 2〜3種をすべて含む最も小さい分類群を調べる
 - 写真: 日本語版Wikipediaの記事の写真を、作者とライセンス付きで表示（画像はこのリポジトリに含みません）
@@ -35,7 +37,8 @@ GitHubの Settings → Pages で、Source を「Deploy from a branch」、ブラ
 1. `data/species.psv` に `和名|学名|特徴` を足します。学名の候補は `/` で区切ります。特徴がまだないものは `data/extra.psv`（国内）か `data/world.psv`（世界）に `和名|学名` で足します。
 2. 新しい科の和名は `data/family_names.txt`、特徴も書くなら `data/groups.psv` に足します。目などの和名は `data/rank_names.txt` です。
 3. 法令の区分は `data/laws.psv`、国内と世界の区別は `data/regions.txt` で直します。
-4. 次を実行します。
+4. 種の説明は `data/notes.psv`、科の説明は `data/family_notes.psv`、見分け方は `data/similar.psv`、共通問題は `data/common.psv`、レッドリストは `data/redlist.psv`、分布と渡りは `data/status.psv` です。
+5. 次を実行します。
 
 ```
 pip install taxoniq
@@ -79,8 +82,10 @@ WHERE a.ja = '鳥綱' AND s.rank = '種';
 - 学名と親子関係: NCBI Taxonomy（PyPIの ncbi-taxon-db 2026.10.22）
 - 鳥類（照合済みの種）の学名と科: 日本鳥類目録 改訂第8版に準拠した公開リスト（日本鳥類リスト2024）と照合
 - 爬虫類・両生類（照合済みの種）の学名と科: 日本産爬虫両生類標準和名リスト 2026年7月2日版（日本爬虫両棲類学会）と照合
-- 目録と照合済みなのは `data/checklist.psv` の149種だけ。ほかの種は日本の目録と未照合
+- 目録と照合済みなのは `data/checklist.psv` の609種（日本の鳥類、爬虫類、両生類）だけ。ほかの種は日本の目録と未照合
 - 法令種: 環境省の国内希少野生動植物種一覧と特定外来生物等一覧、種の保存法施行令 別表第二（動物のみ）、狩猟鳥獣の資料、文化庁のデータベースなど。属や科ごとの指定は代表種だけを載せている。指定は変わるので、最新の公式一覧で確認してください
+- レッドリスト: 環境省 第5次（鳥類、爬虫類・両生類。令和8年3月公表）と2020年版（哺乳類、汽水・淡水魚類、昆虫類の一部）。公開PDFから書き写したもの
+- 見分け方、共通問題、固有種・分布・渡りの区分はClaudeが作成。過去問ではなく、専門家の確認も受けていません
 - 国内・世界の区別はClaudeが一般的な知識で付けたもので、分布の目録とは未照合
 - `data/jmdict.psv` は [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) から作ったもの。著作権は Electronic Dictionary Research and Development Group にあり、[EDRDGのライセンス](https://www.edrdg.org/edrdg/licence.html)（CC BY-SA 4.0）に従う。`docs/taxa.json` と `db/keitou.sqlite` にも、この和名と英名が含まれる
 - NCBIに学名がない種は同じ属か科の位置に置き、`manual` の印を付けている

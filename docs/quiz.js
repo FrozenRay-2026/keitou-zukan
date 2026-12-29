@@ -7,7 +7,7 @@ const LV = { 門: 1, 綱: 2, 目: 3, 科: 4, 属: 5 };
 const AREA = { 哺乳類: 10, 鳥類: 11, '爬虫類・両生類': 10, 魚類: 8.5, 昆虫類: 19, '昆虫以外の節足動物': 8, ほか: 9, 植物: 0 };
 // 問題の種類の重み
 // 写真は、Wikipediaに接続できるときだけ出す（受験者の記録では100問中10問ほどが写真問題）
-const CAT = { 写真: 11, 門: 6, 綱: 6, 目: 14, 科: 28, 属: 10, 学名: 8, 近縁: 6, 生態: 20, 特徴: 10, 記述: 6, 法令: 10 };
+const CAT = { 写真: 11, 門: 6, 綱: 6, 目: 14, 科: 28, 属: 10, 学名: 8, 近縁: 6, 生態: 20, 特徴: 10, 記述: 6, 法令: 10, 識別: 14, 分布: 10, 共通: 22 };
 // 種の範囲を「おまかせ」にしたときの割合。試験には国内と世界の両方が出るので、国内を中心に世界も混ぜる
 const TIER = { 法令種: .25, 国内: .5, 世界: .25 };
 // その階級を問う意味があるか（鳥に「何綱？」と聞いても簡単すぎる）
@@ -35,7 +35,8 @@ const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j 
 const pick = (a, w) => { const s = a.map(w), t = s.reduce((x, y) => x + y, 0); if (!(t > 0)) return null; let r = Math.random() * t; for (let i = 0; i < a.length; i++) if ((r -= s[i]) < 0) return a[i]; return a[a.length - 1] };
 const take = (a, n, w) => { a = [...a]; const o = []; while (o.length < n && a.length) { const x = pick(a, w); if (!x) break; o.push(x); a.splice(a.indexOf(x), 1) } return o };
 
-g.Quiz = function (T, RN, TR, LAW) {
+g.Quiz = function (T, RN, TR, LAW, STUDY) {
+  const { rl: RLS, st: STN, sim: SIM, com: COM } = STUDY || { rl: [], st: [], sim: [], com: [] };
   const M = new Map(T.map(t => [t.id, t])), SP = T.filter(t => t.rank === '種' && !t.rare), J = new Map([...SP].reverse().map(t => [short(t), t]));
   for (const t of SP) J.set(t.ja, t);
   const line = t => { const a = []; for (; t; t = M.get(t.parent)) a.unshift(t.id); return a };
@@ -130,6 +131,28 @@ g.Quiz = function (T, RN, TR, LAW) {
     const d = mix(LI.filter(x => x.i !== l.i && !hasL(b, x.i) && !(sib[l.i] || []).includes(x.i))).slice(0, 3); if (d.length < 3) return;
     return { b: b.id, q: `${b.ja}は、次のどれに指定されている？`, a: 'L' + l.i, c: [l, ...d].map(x => ({ i: 'L' + x.i, r: x === l ? b.id : rnd(x.m).id, t: x.name, s: x.law })), f, w: 1, ref, e: `${short(b)}は${l.name}${why(b)}。${l.law}にもとづく区分です。` };
   };
+  // 似た種の見分け方。データは data/similar.psv
+  const tell = pool => {
+    const s = rnd(SIM); if (!s) return; const [id, d] = rnd(s.m), b = M.get(id); if (!pool.has(id)) return;
+    const o = s.m.filter(x => x[0] !== id).map(x => M.get(x[0])).slice(0, 3); if (o.length < 3) o.push(...rivals(b, '科', 3 - o.length, x => sw(x) * (o.some(y => y.parent === x.parent) ? 0 : 1), SP)); if (o.length < 3) return;
+    return { q: `次の特徴に当てはまるものはどれ？「${d}」`, a: id, c: [b, ...o].map(x => opt(x)), f: b.parent, w: 1.2, e: `${short(b)}。見分けのポイント: ${s.how}。`, sim: SIM.indexOf(s) };
+  };
+  // 分布・渡り・レッドリスト
+  const RLN = { CR: '絶滅危惧ⅠA類（CR）', EN: '絶滅危惧ⅠB類（EN）', VU: '絶滅危惧Ⅱ類（VU）', NT: '準絶滅危惧（NT）' };
+  const FW = new Set('Cyprinidae,Cobitidae,Nemacheilidae,Bagridae,Siluridae,Amblycipitidae,Salmonidae,Osmeridae,Plecoglossidae,Adrianichthyidae,Gasterosteidae,Odontobutidae,Petromyzontidae,Botiidae'.split(',')), region = n => /自然分布|琵琶湖|有明海/.test(n), season = n => /鳥（/.test(n);
+  const safe = SP.filter(t => t.jp && t.note && !t.rl && !t.rlp && !t.law && (['哺乳類', '鳥類', '爬虫類・両生類'].includes(area.get(t.id)) || FW.has(t.cls[4])));
+  const where = b => {
+    const ar = area.get(b.id), st = (b.st || []).filter(i => STN[i][0] !== '（');
+    if (st.length && (!b.rl || Math.random() < .5)) {
+      const k = rnd(st), n = STN[k], end = STN.findIndex(x => x[0] === '（'), ok1 = season(n) ? x => x.st.some(i => season(STN[i])) : region(n) ? x => x.st.some(i => region(STN[i])) : x => x.st.includes(end);
+      const d = take(SP.filter(x => x.st && !x.st.includes(k) && area.get(x.id) === ar && ok1(x)), 3, sw); if (d.length < 3) return;
+      return { q: `次のうち、「${n}」に当てはまるものはどれ？`, a: b.id, c: [b, ...d].map(x => opt(x)), f: b.parent, w: 1, e: `${short(b)}: ${st.map(i => STN[i]).join('、')}。` };
+    }
+    if (!b.rl || !RLN[b.rl]) return; const R0 = RLS[b.rs], ref = [R0.name, R0.url], e = `${short(b)}は${RLN[b.rl]}（${R0.name.replace(/（.*/, '')}）。`;
+    if (b.rl !== 'NT' && Math.random() < .5) { const d = take(safe.filter(x => area.get(x.id) === ar), 3, sw); if (d.length === 3) return { q: '次のうち、環境省レッドリストで絶滅危惧種（Ⅰ類・Ⅱ類）とされるものはどれ？', a: b.id, c: [b, ...d].map(x => opt(x)), f: b.parent, w: 1, ref, e } }
+    return { b: b.id, q: `${b.ja}の、環境省レッドリストのカテゴリーは？`, a: b.rl, c: Object.keys(RLN).map(k => ({ i: k, r: b.id, t: RLN[k], s: '' })), f: b.parent, w: .5, ref, e };
+  };
+  const general = () => { const l = COM.filter(c => !recent.includes(c.q)); const c = rnd(l.length ? l : COM); return c && { q: c.q, a: 0, c: mix([c.a, ...c.n].map((t, i) => ({ i, t, s: '' }))), f: null, w: 1, e: c.e, ref: c.ref, k: '共通', g: c.g, ar: '共通問題' } };
   const tier = t => t.law ? '法令種' : t.jp ? '国内' : '世界', TW = new Map();
   // 「おまかせ」の種の重み: 分類群ごとに、法令種・国内・世界の割合をTIERに近づける
   const tierW = pool => { if (!TW.has(pool)) { const n = {}; for (const t of pool) { const a = area.get(t.id) + tier(t); n[a] = (n[a] || 0) + 1 } TW.set(pool, new Map(pool.map(t => [t.id, TIER[tier(t)] * 200 / n[area.get(t.id) + tier(t)]]))) } return TW.get(pool) };
@@ -145,15 +168,16 @@ g.Quiz = function (T, RN, TR, LAW) {
     if (o.tiers) { const w = tierW(o.pool); wt = t => w.get(t.id) ?? .02 } else wt = () => 1;
     if (o.from) { const f = o.from; ok = t => f.has(t.id) } else ok = () => true;
     const pool = o.pool.filter(t => !t.rare), ids = new Set(pool.map(t => t.id)); if (!pool.length) return null;
-    const kinds = o.kind && o.kind !== 'mix' ? [o.kind] : Object.keys(CAT).filter(c => c !== '写真' || o.photo);
+    const kinds = o.kind && o.kind !== 'mix' ? [o.kind] : Object.keys(CAT).filter(c => c !== '写真' || o.photo).filter(c => c !== '共通' || o.common);
     for (let turn = 0; turn < 12; turn++) {
       const cat = pick(kinds, c => kinds.length === 1 ? 1 : CAT[c] * (o.mul && c in o.mul ? o.mul[c] : 1)); if (!cat) return null;
+      if (cat === '共通') { const x = general(); if (!x) return null; recent.push(x.q); if (recent.length > 40) recent.shift(); return x }
       const by = {}; for (const t of pool) (by[area.get(t.id)] ||= []).push(t); o.areas = new Set(Object.keys(by));
       const cand = [], lawOf = {};
       for (let i = 0; i < 60; i++) {
         const ar = pick(Object.keys(by), a => areaW(a, o, cat)); if (!ar) break;
-        const b = cat === '法令' ? pick((lawOf[ar] ||= by[ar].filter(t => t.law)), sw) : pick(by[ar], sw); if (!b) continue;
-        const x = cat === '生態' ? trait(ids) : cat === '特徴' ? feature(b, pool) : cat === '記述' ? write(b) : cat === '写真' ? photo(b) : cat === '法令' ? listed(b, pool) : cat === '学名' ? sci(b, pool) : cat === '近縁' ? near(b, pool) :
+        const b = cat === '法令' || cat === '分布' ? pick((lawOf[ar] ||= by[ar].filter(cat === '法令' ? t => t.law : t => t.rl || t.st)), sw) : pick(by[ar], sw); if (!b) continue;
+        const x = cat === '生態' ? trait(ids) : cat === '特徴' ? feature(b, pool) : cat === '記述' ? write(b) : cat === '写真' ? photo(b) : cat === '法令' ? listed(b, pool) : cat === '識別' ? tell(ids) : cat === '分布' ? where(b) : cat === '学名' ? sci(b, pool) : cat === '近縁' ? near(b, pool) :
           pick([same, odd, which], f => f === same ? 5 : f === odd ? 3 : cat === '属' ? .8 : cat === '綱' ? 1.2 : 2.5)(cat, b, pool);
         if (x && x.w > 0 && !recent.includes(x.q + (x.photo || ''))) { x.ar = area.get(x.b || x.photo || x.c.find(c => c.i === x.a).r); cand.push(x) }
       }
