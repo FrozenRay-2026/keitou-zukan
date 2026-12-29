@@ -1,13 +1,15 @@
 // node tests/quiz.mjs  出題エンジンの検査: 正解が1つに決まるか、名前だけで分かる問題が多すぎないか
 import fs from 'node:fs'; import assert from 'node:assert'; import '../docs/quiz.js';
 const j = f => JSON.parse(fs.readFileSync(new URL('../docs/' + f, import.meta.url)));
-const T = j('taxa.json'), RN = j('ranks.json'), TR = j('traits.json'), Z = Quiz(T, RN, TR);
+const T = j('taxa.json'), RN = j('ranks.json'), TR = j('traits.json'), LAW = j('laws.json'), Z = Quiz(T, RN, TR, LAW);
 const M = new Map(T.map(t => [t.id, t])), LV = { 門: 1, 綱: 2, 目: 3, 科: 4, 属: 5 }, A = T.filter(t => t.cls && t.rank === '種' && t.cls[0] === 'Animalia');
-const N = +process.argv[2] || 3000, cnt = {}, ar = {}, sample = {}; let easy = 0, trap = 0, lev = 0;
+const N = +process.argv[2] || 3000, tc = {}, cnt = {}, ar = {}, sample = {}; const t0 = Date.now(); let easy = 0, trap = 0, lev = 0;
 for (let i = 0; i < N; i++) {
-  const q = Z.make({ pool: A, kind: 'mix' }); assert(q); cnt[q.k] = (cnt[q.k] || 0) + 1; ar[Z.area.get(T.find(t => t.parent === q.f).id)] = (ar[Z.area.get(T.find(t => t.parent === q.f).id)] || 0) + 1;
+  const q = Z.make({ pool: A, kind: 'mix', tiers: 1 }); assert(q); if (typeof q.a === 'number' && M.get(q.a).rank === '種') { const t = Z.tier(M.get(q.a)); tc[t] = (tc[t] || 0) + 1 } cnt[q.k] = (cnt[q.k] || 0) + 1; ar[q.ar] = (ar[q.ar] || 0) + 1;
   (sample[q.k] ||= []).push(q.q + ' [' + q.c.map(c => (c.i === q.a ? '◎' : '') + c.t.split('（')[0]).join('/') + ']');
   for (const c of q.c) assert(M.get(c.r)?.rank === '種', q.q); if (q.b) assert(M.get(q.b).rank === '種');
+  if (q.k === '法令') { const l = LAW.map((x, i) => [x.name, i]).filter(x => q.q.includes(x[0])).sort((a, b) => b[0].length - a[0].length)[0]?.[1], has = c => (M.get(c.i)?.law || []).some(x => x[0] === l);
+    if (/ものはどれ/.test(q.q)) { const neg = /いないもの/.test(q.q); assert.deepEqual(q.c.filter(c => has(c) !== neg).map(c => c.i), [q.a], q.q) } else { const b = M.get(q.b); assert.deepEqual(q.c.filter(c => b.law.some(x => 'L' + x[0] === c.i)).map(c => c.i), [q.a], q.q) } }
   if (q.in) { assert(Z.judge(q, M.get(q.a).ja)); continue }
   assert.equal(q.c.length, 4); assert.equal(new Set(q.c.map(c => c.i)).size, 4, q.q); assert.equal(new Set(q.c.map(c => c.t)).size, 4, q.q); assert.equal(q.c.filter(c => c.i === q.a).length, 1);
   if (LV[q.k]) { lev++; const g = c => M.get(c.i)?.cls?.[LV[q.k]];
@@ -16,7 +18,7 @@ for (let i = 0; i < N; i++) {
     if (/属さない|違うもの/.test(q.q)) { const v = q.c.filter(c => c.i !== q.a).map(g); assert.equal(new Set(v).size, 1); assert.notEqual(g(q.c.find(c => c.i === q.a)), v[0]) } }
 }
 const pc = o => Object.fromEntries(Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, (v / N * 100).toFixed(1) + '%']));
-console.log(pc(cnt), pc(ar), '名前だけで分かる', (easy / lev * 100).toFixed(1) + '%', '名前が紛らわしい誤答あり', (trap / lev * 100).toFixed(1) + '%');
+console.log(pc(cnt), pc(ar), tc, (Date.now() - t0) / N + 'ms/問', '名前だけで分かる', (easy / lev * 100).toFixed(1) + '%', '名前が紛らわしい誤答あり', (trap / lev * 100).toFixed(1) + '%');
 assert(easy / lev < .05);
 for (const kind of Z.cats) for (const pool of [A.filter(t => t.cls[2] === 'Aves'), A.filter(t => t.cls[1] === 'Mollusca'), T.filter(t => t.rank === '種' && t.cls[0] === 'Plantae')]) for (let i = 0; i < 20; i++) { const q = Z.make({ pool, kind, even: 1 }); if (q && !q.in) assert.equal(q.c.length, 4) }
 if (process.argv[3]) for (const k in sample) console.log('\n' + k + '\n' + sample[k].slice(0, +process.argv[3]).join('\n'));

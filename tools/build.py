@@ -1,51 +1,143 @@
-"""data/*.psv + NCBI Taxonomy(オフライン版) → docs/taxa.json
+"""data/ の元データ + NCBI Taxonomy(オフライン版) → docs/taxa.json, ranks.json, traits.json, laws.json
 使い方: pip install taxoniq && python tools/build.py
-親子関係はNCBIの系統から自動で決める。科だけは data/family_overrides.psv で図鑑の扱いを優先できる。"""
-import json, sys
+種の優先順: species.psv（手書き）→ laws.psv（法令種）→ extra.psv・world.psv → jmdict.psv（辞書）。先に入ったものを残す。
+親子関係はNCBIの系統から自動で決める。科だけは data/family_overrides.psv で図鑑の扱いを優先できる。
+NCBIに学名がない種は、属（なければ genus_family.psv の科）の位置に置き、manual の印を付ける。"""
+import collections, json, re, sys, zlib
+from functools import lru_cache
 from importlib.metadata import version
 from pathlib import Path
 import taxoniq
 R = Path(__file__).resolve().parent.parent
 RANK = dict(domain='ドメイン', kingdom='界', phylum='門', subphylum='亜門', superclass='上綱', **{'class': '綱'},
   subclass='亜綱', infraclass='下綱', superorder='上目', order='目', suborder='亜目', infraorder='下目', superfamily='上科', family='科', species='種')
-def rows(f): return [l.split('|') for l in (R/'data'/f).read_text('utf8').splitlines() if l.strip() and l[0] != '#']
+def rows(f): return [[c.strip() for c in l.split('|')] for l in (R/'data'/f).read_text('utf8').splitlines() if l.strip() and l[0] != '#']
+@lru_cache(None)
+def one(n):
+    try: return taxoniq.Taxon(scientific_name=n)
+    except Exception: return None
+@lru_cache(None)
+def path(i): return [(x.tax_id, x.scientific_name, x.rank.name) for x in taxoniq.Taxon(i).lineage]
 def find(names):
     if '@' in names:  # 同名の別分類群があるときは「学名@taxid」で指定
         n, i = names.split('@'); return taxoniq.Taxon(int(i)), n
     for n in names.split('/'):
-        try: return taxoniq.Taxon(scientific_name=n), n
-        except Exception: pass
+        if one(n): return one(n), n
     return None, None
-import zlib
+fake = lambda s: -(zlib.crc32(s.encode()) & 0x7fffffff)
+short = lambda j: re.sub('（.*', '', j)
 OV = [(a, b, c) for a, b, c in rows('family_overrides.psv')]
 MANUAL = {b: c for _, b, c in OV if c}
+GF = {a: b for a, b in rows('genus_family.psv')}
 bad, G, S, lin = [], {}, [], {}
 for sci, ja, desc in rows('groups.psv'):
     if sci in MANUAL:  # NCBIに科として無いものは負のIDを付ける
-        i = -(zlib.crc32(sci.encode()) & 0x7fffffff); p = find(MANUAL[sci])[0]
-        G[i] = dict(id=i, sci=sci, ja=ja, rank='科', note=desc); lin[i] = [i] + [x.tax_id for x in p.lineage]; continue
+        i = fake(sci); G[i] = dict(id=i, sci=sci, ja=ja, rank='科', note=desc); lin[i] = [i] + [x[0] for x in path(find(MANUAL[sci])[0].tax_id)]; continue
     t, n = find(sci)
     if not t: bad.append(('group', sci)); continue
-    G[t.tax_id] = dict(id=t.tax_id, sci=n, ja=ja, rank=RANK.get(t.rank.name, '系統群'), note=desc); lin[t.tax_id] = [x.tax_id for x in t.lineage]
-for ja, sci, note in rows('species.psv'):
-    t, n = find(sci)
-    if not t: bad.append(('species', ja, sci)); continue
-    if t.rank.name != 'species': print('RANK', ja, n, t.rank.name)
-    S.append(dict(id=t.tax_id, sci=n, ja=ja, rank='種', note=note, alt=[a for a in sci.split('/') if a != n])); lin[t.tax_id] = [x.tax_id for x in t.lineage]
-    names = [x.scientific_name for x in t.lineage]
-    fam = [x.scientific_name for x in t.lineage if x.rank.name == 'family']
+    G[t.tax_id] = dict(id=t.tax_id, sci=n, ja=ja, rank=RANK.get(t.rank.name, '系統群'), note=desc); lin[t.tax_id] = [x[0] for x in path(t.tax_id)]
+for l in (R/'data/family_names.txt').read_text('utf8').splitlines():
+    if l[0] == '#': continue
+    for w in l.split():
+        a, b = w.split('='); t = one(a)
+        b = re.sub(r'(（.*)?$', lambda m: '科' + (m[1] or ''), b, count=1)
+        if t and t.tax_id not in G: G[t.tax_id] = dict(id=t.tax_id, sci=a, ja=b, rank='科', note=''); lin[t.tax_id] = [x[0] for x in path(t.tax_id)]
+GS = {x['sci']: k for k, x in G.items()}
+# 国内・世界の区分
+REG = {}; key = None
+for l in (R/'data/regions.txt').read_text('utf8').splitlines():
+    if l.startswith('['): key = l[1:3]; REG.setdefault(key, set())
+    elif l.strip() and l[0] != '#': REG[key] |= set(l.split())
+RENAME = dict(x.split('=') for x in REG.get('名前', ())); DROP = REG['使わ']
+LOAN = re.compile('フィッシュ|フィシュ|ダムゼル|クロミス$|エンジェル|エンゼル|サージャント|サージョン|バタフライ|パファー|トビー|ゴビー|コリス$|テトラ|シクリッド|パロット|ガー$|ブレニー|ーバス$|シャーク|スナッパー|グルーパー|スパインフット|グレゴリー|ヨーロピアン|ヨーロッパ|アメリカ|アフリカ|オーストラリア|ニュージーランド|タイセイヨウ')
+IDS, JA = {}, {x['ja']: k for k, x in G.items()}
+def add(ja, sci, src, **kw):
+    """種か亜種を1つ登録する。すでに同じ和名か学名があれば、それを返す"""
+    if ja in JA: return next((x for x in S if x['ja'] == ja), None)
+    if short(ja) in SH and src != 'hand' and not re.search('（(植物|貝|昆虫|藻)）', ja): return SH[short(ja)]
+    t, n = find(sci); man = 0
+    if not t: n = sci.split('/')[0]
+    tri = len(re.sub(r' (subsp|var|ssp)\.', '', n).split()) > 2
+    if t and t.rank.name not in ('species', 'subspecies', 'varietas', 'variety', 'strain', 'species_group', 'forma', 'no_rank'): print('RANK', ja, n, t.rank.name)
+    if t and t.tax_id in IDS:
+        if not tri: return IDS[t.tax_id]
+        t = None
+    if t: i, L = t.tax_id, path(t.tax_id)
+    else:
+        i, w = fake(n), n.split(); b = one(' '.join(w[:2])) or one(w[0])
+        if b and b.scientific_name.split()[0] != w[0] and b.rank.name == 'genus': b = one(w[0])
+        if w[0] in GF: b = one(GF[w[0]])
+        if not b: bad.append(('属も見つからない', src, ja, n)); return
+        L = [(i, n, 'species')] + path(b.tax_id); man = 1
+    L = [x for x in L if x[0] == i or x[2] not in ('species', 'subspecies')]
+    if not any(x[2] == 'family' for x in L) and n.split()[0] in GF: L = [L[0]] + path(one(GF[n.split()[0]]).tax_id)
+    fam = [x for x in L if x[2] == 'family']; names = {x[1] for x in L} | {n.split()[0]}; ids = [x[0] for x in L]
     o = next((b for a, b, _ in OV if a in names), None)
-    if o:
-        g = next((k for k, x in G.items() if x['sci'] == o), None)
-        if g is None: bad.append(('override', o)); continue
-        lin[t.tax_id] = [t.tax_id] + lin[g]; S[-1]['ncbi_family'] = fam[0] if fam else ''
-    elif not fam or taxoniq.Taxon(scientific_name=fam[0]).tax_id not in G: bad.append(('nofamily', ja, n, fam))
-out = list(G.values()) + S
-ids = [x['id'] for x in out]
-if len(ids) != len(set(ids)): bad.append(('dup', [i for i in ids if ids.count(i) > 1]))
-for x in out: x['parent'] = next((i for i in lin[x['id']][1:] if i in G), None)
+    x = dict(id=i, sci=n, ja=ja, rank='種', note='', alt=[a for a in sci.split('/') if a != n], **kw)
+    if tri: x['ssp'] = 1
+    if man: x['manual'] = 1
+    if o: ids = [i] + lin[GS[o]]; x['ncbi_family'] = fam[0][1] if fam else ''
+    elif not fam:
+        need['?' + n].append(ja); return
+    elif fam[0][0] not in G:  # 和名を確かめられない科は学名のまま載せる
+        k, f = fam[0][:2]; G[k] = dict(id=k, sci=f, ja=f + '（和名未確認）', rank='科', note='', nameless=1); lin[k] = [y[0] for y in path(k)]; GS[f] = k
+    lin[i] = ids; x['_n'] = names; x['src'] = src; IDS[i] = x; JA[ja] = i; SH.setdefault(short(ja), x); S.append(x); return x
+need = collections.defaultdict(list); SH = {}
+for ja, sci, note in rows('species.psv'):
+    x = add(ja, sci, 'hand')
+    if x: x['note'] = note; x['jp'] = int(short(ja) not in REG['世界'])
+# 法令
+LAWS, wide = [], []
+JP = {'国内希少野生動植物種', '狩猟鳥獣', '特別天然記念物', '天然記念物'}
+SCI = {}
+for r in rows('laws.psv'):
+    if r[0][0] not in '@=' and len(r) > 1 and r[1]: SCI.setdefault(r[0], r[1])
+for f in ('extra.psv', 'world.psv', 'jmdict.psv'):
+    for r in rows(f): SCI.setdefault(r[0], r[1])
+for r in rows('laws.psv'):
+    if r[0][0] == '@': LAWS.append(dict(name=r[0][1:], law=r[1], ref=r[2], url=r[3])); k = len(LAWS) - 1; continue
+    if r[0][0] == '=': wide.append((k, r[0][1:], r[1])); continue
+    x = SH.get(short(r[0])) or add(r[0], (r[1] if len(r) > 1 and r[1] else SCI.get(r[0], r[0])), 'law')
+    if not x: 
+        if r[0] not in sum(need.values(), []): bad.append(('law', r)); 
+        continue
+    x.setdefault('law', {})[k] = r[2] if len(r) > 2 else ''
+    if LAWS[k]['name'] in JP or short(x['ja']) in REG['国内']: x['jp'] = 1
+    x.setdefault('jp', 0)
+    if len(r) > 1 and r[1] and r[1].split('/')[0] != x['sci']: x.setdefault('lawsci', {})[k] = r[1].split('/')[0]
+for f in ('extra.psv', 'world.psv'):
+    for ja, sci in rows(f):
+        x = add(ja, sci, f[:-4])
+        if x: x.setdefault('jp', int((f == 'extra.psv' and short(ja) not in REG['世界']) or short(ja) in REG['国内']))
+per = collections.Counter()
+for ja, sci, en, alt in sorted(rows('jmdict.psv'), key=lambda r: bool(LOAN.search(r[0]))):
+    if ja in DROP: continue
+    x0 = one(sci) and IDS.get(one(sci).tax_id)
+    if x0: x0.setdefault('en', en); continue
+    names = {x[1] for x in path(one(sci).tax_id)}
+    tet = names & {'Mammalia', 'Aves', 'Lepidosauria', 'Testudines', 'Crocodylia', 'Amphibia'}
+    jp = int(ja in REG['国内'] if tet else not (ja in REG['世界'] or LOAN.search(ja)))
+    fam = next((x[1] for x in path(one(sci).tax_id) if x[2] == 'family'), '')
+    if not jp:  # 世界の種は、1つの科に偏らないように上限を付ける
+        if per[fam] >= (6 if 'Viridiplantae' in names else 9): continue
+    x = add(RENAME.get(ja, ja), sci, 'jmdict')
+    if x and x['src'] == 'jmdict': x.setdefault('jp', jp); x['en'] = en; per[fam] += not jp
+    elif x is None and not jp: per[fam] += 1
+KOKU = 0
+for k, ja, sci in wide:  # 属・科の全種指定
+    for x in S:
+        if sci in x['_n'] | {x['sci'].split()[0]} and KOKU not in x.get('law', {}) and x['ja'] != 'アメリカザリガニ' and short(x['ja']) not in ('ニホンザリガニ', 'アカオビゴケグモ'):
+            x.setdefault('law', {}).setdefault(k, ja.split('（')[0] + 'の全種が指定')
+if need:
+    print('科の和名が必要', len(need)); json.dump(need, open('/tmp/need.json', 'w'), ensure_ascii=False)
+    if '--need' in sys.argv: print(' '.join(f"{k}:{v[0]}" for k, v in sorted(need.items())))
 SRC = {'H': '日本産爬虫両生類標準和名リスト（2026年7月2日版）', 'B': '日本鳥類目録 改訂第8版（準拠リストで照合）'}
-J, P = {x['ja']: x for x in S}, {x['id']: x for x in out}
+out = list(G.values()) + S
+for x in out: x['parent'] = next((i for i in lin[x['id']][1:] if i in G), None)
+kids = collections.Counter(x['parent'] for x in out)
+for x in list(G.values()):  # 種のない科は載せない
+    if x['rank'] == '科' and not kids[x['id']]: out.remove(x); del G[x['id']]
+P = {x['id']: x for x in out}; J = {x['ja']: x for x in S}
 for ja, sci, fam, src in rows('checklist.psv'):  # 学名は目録を優先し、NCBIの学名は別名に回す
     x = J.get(ja)
     if not x: bad.append(('checklist', ja)); continue
@@ -53,43 +145,56 @@ for ja, sci, fam, src in rows('checklist.psv'):  # 学名は目録を優先し�
     if sci != x['sci']: x['alt'] = [x['sci']] + [a for a in x['alt'] if a != sci]; x['sci'] = sci
     x['checked'] = SRC[src]
 # 界・門・綱・目・科・属（学名）。和名は docs/ranks.json に分ける
-RJ = {a: [b, c] for a, b, c in rows('ranks.psv')}
-KING = {'Metazoa': 'Animalia', 'Viridiplantae': 'Plantae', 'Rhodophyta': 'Plantae', 'Fungi': 'Fungi', 'Stramenopiles': 'Chromista', 'Bacteria': 'Bacteria'}
-PHY = {'Tracheophyta': 'Tracheophyta', 'Marchantiophyta': 'Marchantiophyta', 'Bryophyta': 'Bryophyta', 'Phaeophyceae': 'Ochrophyta'}
-CLS = {'Testudines': 'Reptilia', 'Lepidosauria': 'Reptilia', 'Actinopterygii': 'Actinopterygii', 'Tricladida': 'Rhabditophora'}
-GJ = {x['sci']: x['ja'].split('（')[0] for x in G.values()}
-used = {}
-def classify(ids):
-    L = [taxoniq.Taxon(i) for i in ids if i > 0]; names = [t.scientific_name for t in L]; r = {t.rank.name: t.scientific_name for t in L}
+RJ = {w.split('=')[0]: [w.split('=')[1].rstrip('*'), '以前はスズキ目とされ、図鑑により扱いが違う' if w[-1] == '*' else ''] for l in (R/'data/rank_names.txt').read_text('utf8').splitlines() if l[0] != '#' for w in l.split()}
+RJ |= {a: [b, c] for a, b, c in rows('ranks.psv')}
+KING = {'Metazoa': 'Animalia', 'Viridiplantae': 'Plantae', 'Rhodophyta': 'Plantae', 'Fungi': 'Fungi', 'Stramenopiles': 'Chromista', 'Alveolata': 'Chromista', 'Bacteria': 'Bacteria', 'Archaea': 'Archaea', 'Euglenozoa': 'Protozoa', 'Amoebozoa': 'Protozoa'}
+PHY = {'Tracheophyta': 'Tracheophyta', 'Marchantiophyta': 'Marchantiophyta', 'Bryophyta': 'Bryophyta', 'Phaeophyceae': 'Ochrophyta', 'Raphidophyceae': 'Ochrophyta'}
+CLS = {'Testudines': 'Reptilia', 'Lepidosauria': 'Reptilia', 'Crocodylia': 'Reptilia', 'Actinopterygii': 'Actinopterygii', 'Tricladida': 'Rhabditophora'}
+GJ = {x['sci']: short(x['ja']) for x in G.values()}
+used, lack = {}, collections.defaultdict(list)
+def classify(ids, own):
+    L = [y for i in ids if i > 0 for y in [(i, *one_id(i))]]; names = [y[1] for y in L]; r = {y[2]: y[1] for y in L}
     pick = lambda m, k: next((m[n] for n in names if n in m), r.get(k, ''))
     return [pick(KING, 'kingdom'), pick(PHY, 'phylum'), pick(CLS, 'class'), r.get('order', '')]
+@lru_cache(None)
+def one_id(i): t = taxoniq.Taxon(i); return t.scientific_name, t.rank.name
 for x in out:
     n = {'種': 4, '科': 4, '目': 3, '綱': 2}.get(x['rank'])
     if not n: continue
-    c = classify(lin[x['id']])[:n]
+    c = classify(lin[x['id']], x)[:n]
     for s in c:
         if s and s not in used:
             if s in RJ: used[s] = RJ[s]
             elif s in GJ: used[s] = [GJ[s], '']
-            else: bad.append(('階級の和名なし', s, x['ja']))
+            else: used[s] = [s, '和名は未確認']; lack[s].append(x['ja'])
     x['cls'] = c + ([P[x['parent']]['sci'], x['sci'].split()[0]] if x['rank'] == '種' else [])
+print('和名未確認の階級', len(lack), '科', sum('nameless' in x for x in G.values()))
 ART = {a: (b, c) for a, b, c in rows('articles.psv')}
 for a in ART:
     if a not in J: bad.append(('articles', a))
 for x in S:
-    t, g = ART.get(x['ja'], (x['ja'].split('（')[0], ''))
-    x['wiki'] = t
-    if g: x['wiki_group'] = 1
+    if x['ja'] in ART:
+        t, g = ART[x['ja']]
+        if t != short(x['ja']): x['wiki'] = t
+        if g: x['wiki_group'] = 1
+    if '・' in x['ja'] and x['src'] == 'law' and not x['jp']: x['rare'] = 1  # 学名の読みをそのまま和名にした種。クイズには出さない
 TR = []
-JS = {x['ja'].split('（')[0]: x for x in S} | {x['ja']: x for x in S}
 for q, y, n, why, *ref in rows('traits.psv'):
     y, n = y.split(','), n.split(',')
     for a in y + n:
-        if a not in JS: bad.append(('traits', q, a))
+        if a not in SH and a not in JA: bad.append(('traits', q, a))
     if set(y) & set(n) or len(n) < 3: bad.append(('traits 重複か不足', q))
     TR.append(dict(q=q, yes=y, no=n, why=why, **({'ref': ref} if ref else {})))
-if bad: print(*bad, sep='\n'); sys.exit('未解決の項目があります')
-(R/'docs/taxa.json').write_text('[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in out) + '\n]\n', 'utf8')
+ids = [x['id'] for x in out]
+if len(ids) != len(set(ids)): bad.append(('dup', [i for i, c in collections.Counter(ids).items() if c > 1]))
+if bad or need: print(*bad, sep='\n'); sys.exit('未解決の項目があります')
+def slim(x):
+    x = {k: v for k, v in x.items() if k not in ('_n', 'src') and not (k in ('alt', 'note', 'jp') and not v and x['rank'] == '種')}
+    if 'law' in x: x['law'] = [[k, v] if v else [k] for k, v in sorted(x['law'].items())]
+    x.pop('lawsci', None); return x
+dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
+(R/'docs/taxa.json').write_text('[\n' + ',\n'.join(dump(slim(x)) for x in out) + '\n]\n', 'utf8')
 (R/'docs/ranks.json').write_text(json.dumps(used, ensure_ascii=False, indent=0) + '\n', 'utf8')
+(R/'docs/laws.json').write_text(json.dumps(LAWS, ensure_ascii=False, indent=0) + '\n', 'utf8')
 (R/'docs/traits.json').write_text('[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in TR) + '\n]\n', 'utf8')
-print('ncbi-taxon-db', version('ncbi-taxon-db'), 'groups', len(G), 'species', len(S))
+print('ncbi-taxon-db', version('ncbi-taxon-db'), 'groups', len(G), 'species', len(S), 'law', sum('law' in x for x in S), 'jp', sum(x['jp'] for x in S), 'manual', sum('manual' in x for x in S), collections.Counter(x['src'] for x in S))

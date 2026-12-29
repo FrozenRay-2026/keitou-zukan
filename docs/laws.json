@@ -1,0 +1,44 @@
+[
+{
+"name": "国内希少野生動植物種",
+"law": "種の保存法",
+"ref": "環境省 国内希少野生動植物種一覧",
+"url": "https://www.env.go.jp/nature/kisho/domestic/list.html"
+},
+{
+"name": "特定外来生物",
+"law": "外来生物法",
+"ref": "環境省 特定外来生物等一覧",
+"url": "https://www.env.go.jp/nature/intro/2outline/list.html"
+},
+{
+"name": "条件付特定外来生物",
+"law": "外来生物法",
+"ref": "環境省 特定外来生物等一覧",
+"url": "https://www.env.go.jp/nature/intro/2outline/list.html"
+},
+{
+"name": "狩猟鳥獣",
+"law": "鳥獣保護管理法",
+"ref": "環境省 狩猟鳥獣の見直し資料",
+"url": "https://www.env.go.jp/nature/choju/effort/effort6/effort6-R03/mat03.pdf"
+},
+{
+"name": "特別天然記念物",
+"law": "文化財保護法",
+"ref": "文化庁 国指定文化財等データベース",
+"url": "https://kunishitei.bunka.go.jp/"
+},
+{
+"name": "天然記念物",
+"law": "文化財保護法",
+"ref": "文化庁 国指定文化財等データベース",
+"url": "https://kunishitei.bunka.go.jp/"
+},
+{
+"name": "国際希少野生動植物種",
+"law": "種の保存法",
+"ref": "種の保存法施行令 別表第二",
+"url": "https://www.env.go.jp/content/000381738.pdf"
+}
+]

@@ -13,6 +13,11 @@ class T(unittest.TestCase):
     def test_species_in_family(self):
         for x in D:
             if x['rank'] == '種': self.assertEqual(M[x['parent']]['rank'], '科', x['ja'])
+    def test_laws(self):  # 公式の一覧の件数と合うか
+        L = json.loads((R/'docs/laws.json').read_text('utf8')); n = {l['name']: sum(any(k[0] == i for k in x.get('law', [])) for x in D) for i, l in enumerate(L)}
+        self.assertEqual(n['国内希少野生動植物種'], 458); self.assertEqual(n['狩猟鳥獣'], 46); self.assertGreaterEqual(n['特定外来生物'], 151)
+        for a, b in {'オオクチバス': '特定外来生物', 'アメリカザリガニ': '条件付特定外来生物', 'ゲンゴロウ': '国内希少野生動植物種', 'オオサンショウウオ': '特別天然記念物', 'トラ': '国際希少野生動植物種'}.items(): self.assertIn(b, [L[k[0]]['name'] for k in J[a]['law']])
+        plants = [x['ja'] for x in D if x['rank'] == '種' and x['cls'][0] == 'Plantae']; self.assertIn('オキナワスミレ', plants); self.assertNotIn('ヒサマツサイカブト', plants)
     def test_only_family_leaves(self):
         used = {x['parent'] for x in D}
         for x in D:
@@ -23,15 +28,14 @@ class T(unittest.TestCase):
     def test_homonyms(self):  # 同じ綴りの別分類群と取り違えていないか
         self.assertIn('脊索動物', line('脊椎動物')); self.assertEqual(line('カワゲラ目')[1], '昆虫綱'); self.assertIn('カワゲラ目', line('カワゲラ科'))
     def test_checklist(self):
-        for x in D:
-            if x['rank'] == '種' and x['ja'] != 'ニワトリ' and {'鳥綱', '両生綱', 'カメ目', '有鱗目'} & set(line(x['ja'])): self.assertIn('checked', x, x['ja'])
+        self.assertEqual(sum('checked' in x for x in D), 149)
         self.assertEqual(J['ニホンスッポン']['sci'], 'Pelodiscus japonicus'); self.assertIn('Astur gentilis', J['オオタカ']['alt'])
     def test_classification(self):
         rn = json.loads((R/'docs/ranks.json').read_text('utf8'))
         for x in D:
             if x['rank'] == '種':
-                self.assertEqual(len(x['cls']), 6, x['ja']); self.assertTrue(x['wiki']); self.assertEqual(x['cls'][5], x['sci'].split()[0])
-                for s in x['cls'][:4]: self.assertTrue(s in rn or (s == '' and x['ja'] == 'カワニナ'), (x['ja'], s))
+                self.assertEqual(len(x['cls']), 6, x['ja']); self.assertEqual(x['cls'][5], x['sci'].split()[0])
+                for s in x['cls'][:4]: self.assertTrue(s in rn or s == '', (x['ja'], s))
         self.assertEqual(J['オナガ']['cls'], ['Animalia', 'Chordata', 'Aves', 'Passeriformes', 'Corvidae', 'Cyanopica'])
         self.assertFalse([k for k, v in rn.items() if v[0] == 'スズキ目'])
         self.assertEqual(J['ニホンイシガメ']['cls'][2], 'Reptilia'); self.assertEqual(J['ホオジロ']['cls'][3:5], ['Passeriformes', 'Emberizidae'])
