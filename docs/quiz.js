@@ -51,7 +51,8 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   const settled = (t, r) => !!k(t, r) && (r === '科' ? !fam(t).nameless : r === '属' ? !(t.alt || []).some(a => a.split(' ')[0] !== k(t, r)) : !(RN[k(t, r)] || [])[1]);
   const area = new Map(SP.map(t => [t.id, t.cls[0] === 'Plantae' ? '植物' : t.cls[0] !== 'Animalia' ? 'ほか' : k(t, '綱') === 'Mammalia' ? '哺乳類' : k(t, '綱') === 'Aves' ? '鳥類' : ['Reptilia', 'Amphibia'].includes(k(t, '綱')) ? '爬虫類・両生類' :
     under(t, 'Vertebrata') ? '魚類' : k(t, '綱') === 'Insecta' ? '昆虫類' : k(t, '門') === 'Arthropoda' ? '昆虫以外の節足動物' : 'ほか']));
-  const sw = t => (RARE.has(short(t)) ? .12 : 1) * (t.note ? 1.5 : .8) * (t.ssp ? .4 : 1) * wt(t);
+  const VAG = STN.findIndex(n => /まれな鳥/.test(n));
+  const sw = t => (RARE.has(short(t)) ? .12 : 1) * (t.st && t.st.includes(VAG) ? .15 : 1) * (t.note ? 1.5 : .8) * (t.ssp ? .4 : 1) * wt(t);
   const opt = (t, r, extra) => ({ i: t.id, r: t.id, t: t.ja, s: r ? gname(t, r) + (r === '属' ? '属' : '') : extra ? extra(t) : short(fam(t)) });
   const up = r => LV[r] - 1, lower = { 門: '綱', 綱: '目', 目: '科' };
   // 同じ上位階級の中から誤答を選ぶ。足りなければ1つずつ範囲を広げる

@@ -67,7 +67,7 @@ def add(ja, sci, src, **kw):
         if old.split()[-1][:5] == use.split()[-1][:5] or FISH[short(ja)][3]: sci = '/'.join(dict.fromkeys([use, *sci.split('/')]))
         else: sci = use
     if ja in JA: return next((x for x in S if x['ja'] == ja), None)
-    if short(ja) in SH and src != 'hand' and not re.search('（(植物|貝|昆虫|藻)）', ja): return SH[short(ja)]
+    if short(ja) in SH and src != 'hand' and not re.search('（(植物|貝|昆虫|藻|鳥)）', ja): return SH[short(ja)]
     t, n = find(sci); man = 0
     if not t: n = sci.split('/')[0]
     tri = len(re.sub(r' (subsp|var|ssp)\.', '', n).split()) > 2
