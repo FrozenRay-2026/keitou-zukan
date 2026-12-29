@@ -20,7 +20,7 @@ class T(unittest.TestCase):
         plants = [x['ja'] for x in D if x['rank'] == '種' and x['cls'][0] == 'Plantae']; self.assertIn('オキナワスミレ', plants); self.assertNotIn('ヒサマツサイカブト', plants)
     def test_world_quiz(self):  # 海外の種は代表種だけをクイズに出す
         self.assertTrue(J['ニシツバメチドリ'].get('rare')); self.assertFalse(J['イシチドリ'].get('rare')); self.assertFalse(J['ヘリグロヒキガエル'].get('rare'))
-        L = json.loads((R/'docs/laws.json').read_text('utf8')); self.assertIn('天然記念物', [L[k[0]]['name'] for k in J['シラコバト']['law']]); self.assertTrue(J['ウミネコ']['law'][0][1].startswith('地域指定'))
+        L = json.loads((R/'docs/laws.json').read_text('utf8')); self.assertIn('天然記念物', [L[k[0]]['name'] for k in J['シラコバト']['law']]); self.assertIn('天然記念物', [L[k[0]]['name'] for k in J['カタマイマイ']['law']]); self.assertTrue(J['ウミネコ']['law'][0][1].startswith('地域指定'))
     def test_only_family_leaves(self):
         used = {x['parent'] for x in D}
         for x in D:
