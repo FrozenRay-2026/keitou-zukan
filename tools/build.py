@@ -324,9 +324,11 @@ def slim(x):
     x.pop('lawsci', None); return x
 dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 # 説明がほかの科にも当てはまる科
+NV = {l.strip() for l in open(R/'data/unverified.txt', encoding='utf8') if l[0] != '#'}
 VG = {w for l in open(R/'data/vague.txt', encoding='utf8') if l[0] != '#' for w in l.split()}
 for x in out:
     if x['rank'] == '科' and short(x['ja']) in VG: x['vague'] = 1
+    if x.get('note') and x['ja'] in NV: x['nv'] = 1
 (R/'docs/taxa.json').write_text('[\n' + ',\n'.join(dump(slim(x)) for x in out) + '\n]\n', 'utf8')
 (R/'docs/ranks.json').write_text(json.dumps(used, ensure_ascii=False, indent=0) + '\n', 'utf8')
 (R/'docs/laws.json').write_text(json.dumps(LAWS, ensure_ascii=False, indent=0) + '\n', 'utf8')
