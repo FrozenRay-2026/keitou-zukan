@@ -62,15 +62,8 @@ Remiz|Remizidae|Passeriformes
 Monticola|Muscicapidae|
 Luscinia|Muscicapidae|
 Plectrophenax|Calcariidae|Passeriformes
+# ブダイ類は、2020年の目録ではブダイ科だが、ベラ科の中に入るとわかったためベラ科（ブダイ亜科）にする
 # 日本産魚類全種目録の科にそろえる
-Scarus|Scaridae|Labriformes
-Chlorurus|Scaridae|Labriformes
-Calotomus|Scaridae|Labriformes
-Cetoscarus|Scaridae|Labriformes
-Bolbometopon|Scaridae|Labriformes
-Hipposcarus|Scaridae|Labriformes
-Leptoscarus|Scaridae|Labriformes
-Sparisoma|Scaridae|Labriformes
 Caesio|Caesionidae|Lutjaniformes
 Pterocaesio|Caesionidae|Lutjaniformes
 Cololabis|Scomberesocidae|Beloniformes
