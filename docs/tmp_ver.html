@@ -1,0 +1,27 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex"><title>説明の照合</title>
+<body style="margin:0;font:12px sans-serif"><canvas id="c" width="480" height="200" style="display:block;image-rendering:pixelated"></canvas><p id="m">調べています</p><pre id="r" style="white-space:pre-wrap"></pre>
+<script>
+// 保守用。説明文の語が、日本語版Wikipediaの記事の近い文の中にあるかを調べる
+const P=new URLSearchParams(location.search),A=+(P.get('a')||0),B=+(P.get('b')||1e9),MODE=P.get('m')||'ng',W=+(P.get('w')||110);
+const STOP=/^(仲間|大型|小型|中型|種|属|科|目|日本|海|川|魚|鳥|虫|体|多|見|食|持|出|入|名|所|他|物|生|一|部分|種類|動物|昆虫|貝|特徴|代表|代表的|目立|細長|大|小|中|者|有名|近縁|知|似|呼|使|前|後|上|下|時|年|間|数)$/;
+const clean=s=>{s=s.replace(/<!--[\s\S]*?-->/g,'').replace(/<ref[^>]*\/>/g,'').replace(/<ref[\s\S]*?<\/ref>/g,'');for(let k=0;k<6;k++)s=s.replace(/\{\{(?:仮リンク|ruby|読み仮名)\|([^|{}]*)[^{}]*\}\}/gi,'$1').replace(/\{\{(?:convert|Convert)\|([^|{}]*)\|([^|{}]*)[^{}]*\}\}/g,'$1$2').replace(/\{\{[^{}]*\}\}/g,'');return s.replace(/\{\|[\s\S]*?\|\}/g,'').replace(/\[\[(?:ファイル|File|画像|Image|Category|カテゴリ):[^\[\]]*(?:\[\[[^\]]*\]\][^\[\]]*)*\]\]/gi,'').replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g,'$1').replace(/\[\[|\]\]|'''?|<[^>]+>|&nbsp;/g,'').replace(/\[https?:\S+ ?([^\]]*)\]/g,'$1')};
+const hw=s=>s.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/センチメートル|センチ|㎝/g,'cm').replace(/ミリメートル|ミリ|㎜/g,'mm').replace(/キログラム|キロ/g,'kg').replace(/メートル/g,'m').replace(/翅|羽根|羽/g,'翅').replace(/脚|肢|足/g,'脚').replace(/茶色|茶褐色/g,'褐色').replace(/鰭/g,'ひれ').replace(/鱗/g,'うろこ').replace(/嘴/g,'くちばし').replace(/棘/g,'とげ').replace(/鰓/g,'えら').replace(/巣穴/g,'巣穴').replace(/橙色?|オレンジ色?/g,'橙').replace(/斑紋|斑点|模様|紋/g,'斑').replace(/棲|住|生息/g,'すむ');
+const words=c=>[...new Set((hw(c).match(/[一-龥々]+|[ァ-ヴー]{2,}|\d+(?:cm|mm|kg|m)?|ひれ|うろこ|くちばし|とげ|えら/g)||[]).flatMap(w=>/^[一-龥々]{3,}$/.test(w)?w.match(/.{1,2}/g):[w]).filter(w=>!STOP.test(w)))];
+const has=(s,w)=>s.includes(w)||(/^[一-龥々]{2}$/.test(w)&&(/色$/.test(w)?s.includes(w[0]):s.includes(w[0])&&s.includes(w[1])));
+(async()=>{const R=await(await fetch('taxa.json')).json(),T=R.filter(t=>t.note&&(P.get('g')?t.rank!=='種':t.rank==='種')).slice(A,B),sh=t=>t.ja.replace(/（.*/,'').replace(/ .*/,'');
+const m=document.getElementById('m'),Q=t=>t.wiki_group?sh(t):t.wiki||sh(t);let bad=0;const txt=new Map();
+const names=[...new Set(T.map(Q))];
+const get=async ts=>{for(let k=0;k<9;k++){try{const r=await fetch('https://ja.wikipedia.org/w/api.php?origin=*',{method:'POST',body:new URLSearchParams({action:'query',format:'json',formatversion:2,redirects:1,prop:'revisions',rvprop:'content',rvslots:'main',titles:ts.join('|')})});if(!r.ok)throw 0;const j=await r.json(),q=j.query;if(!q)throw 0;const nm=new Map((q.normalized||[]).map(x=>[x.from,x.to])),rd=new Map((q.redirects||[]).map(x=>[x.from,x.to])),pg=new Map(q.pages.map(p=>[p.title,p]));
+for(const n of ts){const a=nm.get(n)||n,p=pg.get(rd.get(a)||a),c=p?.revisions?.[0]?.slots?.main?.content;if(p&&!p.missing&&!c)throw 1;if(c&&!/\{\{(aimai|曖昧|人名の曖昧|Aimai)/.test(c))txt.set(n,[c,rd.get(a)])}return}catch(e){await new Promise(z=>setTimeout(z,2500*(k+1)))}}bad++};
+for(let i=0;i<names.length;i+=25){await get(names.slice(i,i+25));m.textContent=`${i}/${names.length}`}
+const F=[],O=[];let ok=0,none=0;
+for(const t of T){const x=txt.get(Q(t));if(!x){F.push(2);none++;if(MODE==='none')O.push(`${t.ja}|${t.note}`);continue}
+const S=clean(x[0]).split(/[。\n]/).map(s=>s.trim()).filter(s=>s.length>3),H=S.map(hw);
+const cl=t.note.split(/。/).filter(c=>c.trim()),miss=[];
+for(const c of cl){const w=words(c);if(!w.length)continue;let b=-1,bi=0;for(let i=0;i<S.length;i++){const v=H[i]+(H[i+1]||''),s=w.filter(y=>has(v,y)).length-(v.length>600?.5:0);if(s>b){b=s;bi=i}}
+const all=H.join(''),mw=w.filter(y=>!has(all,y)),far=w.filter(y=>!has(H[bi]+(H[bi+1]||''),y));
+if(mw.length||far.length>w.length*.34)miss.push([c,mw,S[bi]||'',far])}
+if(!miss.length){F.push(1);ok++;if(MODE==='ok')O.push(`${t.ja}|${t.note}`)}else{F.push(0);if(MODE==='ng')O.push(`■${t.ja}${x[1]?'→'+x[1]:''}|${miss.map(z=>z[0]+'〔'+z[1].join(',')+'〕').join('／')}\n  ${[...new Set(miss.map(z=>z[2].slice(0,W)))].join('／')}`)}}
+const c=document.getElementById('c').getContext('2d');F.forEach((v,i)=>{c.fillStyle=['#f00','#0f0','#00f'][v];c.fillRect(i%120*4,(i/120|0)*4,4,4)});
+m.textContent=`完了 ${T.length}件 語がそろう${ok} 確認が必要${T.length-ok-none} 記事なし${none} 失敗${bad} 文字${O.join('\n').length}`;document.getElementById('r').textContent=O.join('\n')})();
+</script>
