@@ -1,0 +1,10 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex"><title>記事の取り違えを探す</title>
+<body style="font:12px sans-serif"><p id="m">調べています</p><pre id="r" style="white-space:pre-wrap"></pre><script>
+// 保守用。全種について、開く記事に学名（属名か種小名）が書かれているかを調べ、別のものの記事を探す
+(async()=>{const T=(await(await fetch('taxa.json')).json()).filter(t=>t.rank==='種').map(t=>(t.wiki||=t.ja.replace(/（.*/,''),t)),m=document.getElementById('m'),by=new Map();for(const t of T){by.has(t.wiki)||by.set(t.wiki,[]);by.get(t.wiki).push(t)}
+const names=[...by.keys()],txt=new Map();let bad=0;
+const get=async ts=>{for(let k=0;k<9;k++){try{const r=await fetch('https://ja.wikipedia.org/w/api.php?origin=*',{method:'POST',body:new URLSearchParams({action:'query',format:'json',formatversion:2,redirects:1,prop:'revisions',rvprop:'content',rvslots:'main',titles:ts.join('|')})});if(!r.ok)throw 0;const q=(await r.json()).query;if(!q)throw 0;const nm=new Map((q.normalized||[]).map(x=>[x.from,x.to])),rd=new Map((q.redirects||[]).map(x=>[x.from,x.to])),pg=new Map(q.pages.map(p=>[p.title,p]));for(const n of ts){const a=nm.get(n)||n,p=pg.get(rd.get(a)||a),c=p?.revisions?.[0]?.slots?.main?.content;if(p&&!p.missing&&!c)throw 1;if(c)txt.set(n,[p.title,c])}return}catch(e){await new Promise(z=>setTimeout(z,4000*(k+1)))}}bad++};
+for(let i=0;i<names.length;i+=25){await get(names.slice(i,i+25));m.textContent=`${i}/${names.length}`;await new Promise(z=>setTimeout(z,300))}
+const O=[];for(const[n,l]of by){const x=txt.get(n);if(!x)continue;for(const t of l){const g=[t.sci,...(t.alt||[])].map(s=>s.split(' ')[0]),e=t.sci.split(' ').pop();if(g.some(s=>x[1].includes(s))||t.sci.includes(' ')&&x[1].includes(e))continue;const box=/生物分類表|taxobox/i.test(x[1]);O.push((box?'△':'×')+t.ja+'→'+x[0]+' '+t.sci+(t.wiki_group?' 仲間':''))}}
+m.textContent=`完了 ${names.length}記事 本文あり${txt.size} 失敗${bad} 疑い${O.length}`;document.getElementById('r').textContent=O.sort().join('\n')})();
+</script>
