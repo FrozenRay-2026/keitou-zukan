@@ -306,6 +306,16 @@ for q, y, n, why, *ref in rows('traits.psv'):
 ids = [x['id'] for x in out]
 if len(ids) != len(set(ids)): bad.append(('dup', [i for i, c in collections.Counter(ids).items() if c > 1]))
 if bad or need: print(*bad, sep='\n'); sys.exit('未解決の項目があります')
+# 哺乳類は、日本哺乳類学会の標準和名リストを最優先にする（前の和名はかっこ内に、前の学名は別名に残す）
+MAM = {(a, b): c for a, b, *c in rows('mammal.psv')}; done = set()
+for x in S:
+    k = (x['sci'], x['ja'])
+    if k not in MAM or k in done: continue
+    show, use, old = MAM[k]; done.add(k); x.setdefault('wiki', short(x['ja'])) if show != x['ja'] else None; x['ja'] = show
+    if use: x['alt'] = [x['sci']] + [a for a in x['alt'] if a != use]; x['sci'] = use
+    if old and old not in x['alt']: x['alt'].append(old)
+    x['checked'] = '世界哺乳類標準和名リスト 2021年度版（日本哺乳類学会）'
+if set(MAM) - done: sys.exit(f'mammal.psv の相手がない {set(MAM) - done}')
 def slim(x):
     x = {k: v for k, v in x.items() if k not in ('_n', '_f', '_lawok', 'src') and not (k in ('alt', 'note', 'jp') and not v and x['rank'] == '種')}
     if 'law' in x: x['law'] = [[k, v] if v else [k] for k, v in sorted(x['law'].items())]

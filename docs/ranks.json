@@ -855,6 +855,10 @@
 "Systellommatophora",
 "和名は未確認"
 ],
+"Peramelemorphia": [
+"バンディクート目",
+""
+],
 "Acanthuriformes": [
 "ニザダイ目",
 "以前はスズキ目とされ、図鑑により扱いが違う"
@@ -1887,10 +1891,6 @@
 "カジリムシ目",
 ""
 ],
-"Peramelemorphia": [
-"バンディクート目",
-""
-],
 "Phaethontiformes": [
 "ネッタイチョウ目",
 ""
@@ -2339,6 +2339,10 @@
 "Amphilepidida",
 "和名は未確認"
 ],
+"Microbiotheria": [
+"ミクロビオテリウム目",
+""
+],
 "Lithobiomorpha": [
 "イシムカデ目",
 ""
@@ -2438,10 +2442,6 @@
 "Chattonellales": [
 "Chattonellales",
 "和名は未確認"
-],
-"Microbiotheria": [
-"ミクロビオテリウム目",
-""
 ],
 "Solifugae": [
 "ヒヨケムシ目",

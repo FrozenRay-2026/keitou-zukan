@@ -39,6 +39,7 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   const { rl: RLS, st: STN, sim: SIM, com: COM } = STUDY || { rl: [], st: [], sim: [], com: [] };
   const M = new Map(T.map(t => [t.id, t])), SP = T.filter(t => t.rank === '種' && !t.rare), J = new Map([...SP].reverse().map(t => [short(t), t]));
   for (const t of SP) J.set(t.ja, t);
+  for (const t of SP) for (const m of t.ja.matchAll(/（(.+?)）/g)) if (!J.has(m[1])) J.set(m[1], t);
   const line = t => { const a = []; for (; t; t = M.get(t.parent)) a.unshift(t.id); return a };
   const L = new Map(SP.map(t => [t.id, line(t)])), under = (t, s) => L.get(t.id).some(i => M.get(i).sci === s);
   // 階級ごとの索引。種が多いので、全種を見て回らないようにする
