@@ -19,7 +19,7 @@ for(const n of ts){const a=nm.get(n)||n,p=pg.get(rd.get(a)||a),c=p?.revisions?.[
 for(let i=0;i<names.length;i+=25){await get(names.slice(i,i+25));m.textContent=`${i}/${names.length}`}
 const F=[],O=[];let ok=0,none=0;
 for(const t of T){const x=txt.get(Q(t));if(!x){F.push(2);none++;if(MODE==='none')O.push(`${t.ja}|${t.note}`);continue}
-const S=clean(x[0]).split(/[。\n]/).map(s=>s.trim()).filter(s=>s.length>3),H=S.map(hw);
+if(!/生物分類表|taxobox|ウイルス分類/i.test(x[0]))O.push('※記事違い? '+t.ja+'→'+Q(t));const S=clean(x[0]).split(/[。\n]/).map(s=>s.trim()).filter(s=>s.length>3),H=S.map(hw);
 const cl=t.note.split(/。/).filter(c=>c.trim()),miss=[];let near=0;
 for(const c of cl){const w=words(c);if(!w.length)continue;let b=-1,bi=0;for(let i=0;i<S.length;i++){const v=H[i]+(H[i+1]||''),s=w.filter(y=>has(v,y)).length-(v.length>600?.5:0);if(s>b){b=s;bi=i}}
 const all=H.join(''),mw=w.filter(y=>!has(all,y)),far=w.filter(y=>!has(H[bi]+(H[bi+1]||''),y));
