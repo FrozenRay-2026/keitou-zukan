@@ -48,6 +48,9 @@ class T(unittest.TestCase):
         self.assertEqual(J['ワカメ']['cls'][:3], ['Chromista', 'Ochrophyta', 'Phaeophyceae'])
     def test_stamp(self):
         import stamp; self.assertIn('?v=' + stamp.stamp(), (R/'docs/index.html').read_text('utf8'), 'python tools/stamp.py を実行してください')
+    def test_latin(self):  # 直訳の名前が、収録している学名に実在するか
+        g, e = json.loads((R/'docs/study.json').read_text('utf8'))['lat']; S = [x['sci'].split() for x in D if x['rank'] == '種']
+        self.assertFalse(set(g) - {w[0] for w in S}); self.assertFalse(set(e) - {w for x in S for w in x[1:]})
     def test_db(self):
         with tempfile.TemporaryDirectory() as t:
             p = Path(t)/'x.sqlite'; self.assertEqual(make_db.build(p), len(D)); c = sqlite3.connect(p)

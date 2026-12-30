@@ -325,5 +325,11 @@ dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 (R/'docs/ranks.json').write_text(json.dumps(used, ensure_ascii=False, indent=0) + '\n', 'utf8')
 (R/'docs/laws.json').write_text(json.dumps(LAWS, ensure_ascii=False, indent=0) + '\n', 'utf8')
 (R/'docs/traits.json').write_text('[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in TR) + '\n]\n', 'utf8')
-(R/'docs/study.json').write_text(json.dumps(dict(rl=RL, st=list(ST), sim=SIM, com=COM), ensure_ascii=False, indent=0) + '\n', 'utf8')
+# 学名の直訳（種小名と属名）
+LAT = {'種': {}, '属': {}}
+for k, m, n in rows('latin.psv'):
+    for w in n.split():
+        if w in LAT[k]: sys.exit(f'latin.psv の重複 {w}')
+        LAT[k][w] = m
+(R/'docs/study.json').write_text(json.dumps(dict(rl=RL, st=list(ST), sim=SIM, com=COM, lat=[LAT['属'], LAT['種']]), ensure_ascii=False, indent=0) + '\n', 'utf8')
 print('ncbi-taxon-db', version('ncbi-taxon-db'), 'groups', len(G), 'species', len(S), 'law', sum('law' in x for x in S), 'jp', sum(x['jp'] for x in S), 'manual', sum('manual' in x for x in S), collections.Counter(x['src'] for x in S))

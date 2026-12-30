@@ -36,7 +36,7 @@ const pick = (a, w) => { const s = a.map(w), t = s.reduce((x, y) => x + y, 0); i
 const take = (a, n, w) => { a = [...a]; const o = []; while (o.length < n && a.length) { const x = pick(a, w); if (!x) break; o.push(x); a.splice(a.indexOf(x), 1) } return o };
 
 g.Quiz = function (T, RN, TR, LAW, STUDY) {
-  const { rl: RLS, st: STN, sim: SIM, com: COM } = STUDY || { rl: [], st: [], sim: [], com: [] };
+  const { rl: RLS, st: STN, sim: SIM, com: COM, lat: LAT = [{}, {}] } = STUDY || { rl: [], st: [], sim: [], com: [] };
   const M = new Map(T.map(t => [t.id, t])), SP = T.filter(t => t.rank === '種' && !t.rare), J = new Map([...SP].reverse().map(t => [short(t), t]));
   for (const t of SP) J.set(t.ja, t);
   for (const t of SP) for (const m of t.ja.matchAll(/（(.+?)）/g)) if (!J.has(m[1])) J.set(m[1], t);
@@ -86,8 +86,10 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   const native = t => !!t.jp && !ALIEN.has(short(t)) && !IMPORT.has(short(t)) && !/外来|移入|持ち込|原産|帰化|放鳥/.test(t.note || '') && !(t.law || []).some(x => IAS.has(x[0]) && !spot(x));
   const named = t => native(t) && !!t.note && !t.np && !t.rare && !(t.st || []).includes(VAG);
   const nw = t => named(t) ? (t.com ? 4 : 1) : 0;
+  // 直訳を示せる名前を優先して出す
+  const told = (t, i) => Object.hasOwn(LAT[i], t.sci.split(' ')[i]);
   const which = (r, b, pool) => {
-    if (!settled(b, r) || (r === '属' && Math.random() > nw(b) / 4)) return;
+    if (!settled(b, r) || (r === '属' && Math.random() > nw(b) / 4 * (told(b, 0) ? 1 : .15))) return;
     const seen = new Map(), n = short(b); for (let u = up(r); u >= 0 && seen.size < 3; u--) { const c = new Map(); for (const x of some(IX[u].get(b.cls[u]) || [], 250)) if (settled(x, r) && k(x, r) !== k(b, r) && !seen.has(k(x, r)) && (r !== '属' || native(x))) c.set(k(x, r), x); for (const x of take([...c.values()], 3 - seen.size, x => r !== '属' && has(n, gname(x, r)) ? 30 : 1)) seen.set(k(x, r), x) }
     if (seen.size < 3) return;
     const all = [b, ...seen.values()], h = r !== '属' && has(n, gname(b, r)), t = r !== '属' && [...seen.values()].some(x => has(n, gname(x, r)));
@@ -102,7 +104,7 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
     return { b: b.id, q: `${b.ja}にもっとも近縁なものはどれ？`, a: a[0].id, c: [a[0], ...d.map(x => x[0])].map(x => opt(x, null, y => { const l = L.get(y.id); let i = 0; while (l[i] === lb[i]) i++; return short(M.get(lb[i - 1])) + 'まで共通' })), f: b.parent, w: score(h, t) * (giveaway(short(b), short(a[0]), d.map(x => short(x[0]))) ? .03 : 1) * (area.get(b.id) === 'ほか' ? 2 : 1) * (['Animalia', 'Metazoa', 'Bilateria'].includes(anc.sci) ? 0 : 1), e: `この中では、${short(b)}と${short(a[0])}だけが${short(anc)}に含まれます。` };
   };
   const sci = (b, pool) => {
-    if ((b.alt || []).length || Math.random() > nw(b) / 4) return;
+    if ((b.alt || []).length || Math.random() > nw(b) / 4 * (told(b, 1) ? 1 : told(b, 0) ? .4 : .05)) return;
     const d = rivals(b, '属', 3, x => (native(x) ? sw(x) * (nw(x) || .05) : 0) * ((x.alt || []).length ? 0 : 1) * (x.parent === b.parent ? 3 : 1), SP); if (d.length < 3 || new Set(d.map(x => x.sci)).size < 3 || !d.every(native)) return;
     const all = [b, ...d], rev = Math.random() < .35;
     return { q: rev ? `学名が ${b.sci} の生き物はどれ？` : `${b.ja}の学名はどれ？`, a: b.id, c: all.map(x => ({ i: x.id, r: x.id, t: rev ? x.ja : x.sci, s: rev ? x.sci : x.ja, sci: !rev })), f: b.parent, w: area.get(b.id) === 'ほか' ? .3 : 1, e: `${short(b)}の学名は ${b.sci}（${short(fam(b))}）。` };
