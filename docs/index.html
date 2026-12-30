@@ -81,7 +81,7 @@ select{width:100%;border:1px solid var(--sub);border-radius:8px;background:var(-
 </style>
 <section id="v-quiz" class="w pad" hidden><h2>分類クイズ</h2><p class="lead">分類群と問題の種類の割合を、2級動物部門の出題傾向に近づけています。名前だけで答えがわかる問題は避け、紛らわしいものを多く出します。公式の過去問ではありません。</p>
 <div class="bar"><label>範囲<select id="scope"></select></label><label>種の範囲<select id="tier"></select></label><label>形式<select id="kind"></select></label><label>写真<select id="pho"><option value="1">答える前から出す</option><option value="0">答えのあとだけ出す</option></select></label><p id="score"></p></div>
-<details id="pkbox" class="pk" hidden><summary>分類群を選ぶ<span id="pksum"></span></summary>
+<details id="pkbox" class="pk"><summary>出題する分類群を絞る<span id="pksum"></span></summary>
 <label class="pkf">名前で探す<input id="pkq" type="search" placeholder="目、科、種の名前" autocomplete="off"></label>
 <p class="ln2" style="margin:10px 0"><button class="alt" id="pkclr">選択をすべて外す</button></p><div id="pkt"></div></details>
 <div id="ex" class="ex"></div><div id="quiz"></div><div id="why" aria-live="polite"></div><div id="weak"></div></section>
@@ -271,14 +271,15 @@ $('kind').innerHTML='<option value="mix">おまかせ（出題傾向の配分）
 // 選ぶ画面。開いた行だけ中身を描く
 const open3=new Set;const prow=(x,d,ex)=>{const v=st3(x);return`<div class="pr" style="padding-left:${d*20}px"><label><input type="checkbox" data-pk="${esc(x.k)}" ${v===2?'checked':''} data-v="${v}"><span>${esc(x.ja)}${ex?` <small>${esc(ex)}</small>`:''} <small>${x.n}種</small></span></label>${x.c&&ex==null?`<button data-po="${esc(x.k)}" aria-expanded="${open3.has(x.k)}">${open3.has(x.k)?'閉じる':d?'科を見る':'目を見る'}</button>`:''}</div>${x.c&&ex==null&&open3.has(x.k)?x.c.map(y=>prow(y,d+1)).join(''):''}`};
 const KA=v=>v.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
-const pksum=()=>{const p=packed(),n=poolOf('pick',+$('tier').value).length;$('pksum').textContent=p.length?`${p.slice(0,3).map(x=>x.ja).join('、')}${p.length>3?` ほか${p.length-3}件`:''}（${n}種）`:'まだ選んでいません'};
+const pksum=()=>{const p=packed(),n=poolOf('pick',+$('tier').value).length;$('pksum').textContent=p.length?`${p.slice(0,3).map(x=>x.ja).join('、')}${p.length>3?` ほか${p.length-3}件`:''}（${n}種）${$('scope').value==='pick'?'':'　※いまは範囲が別の設定です'}`:'鳥、トンボ、クモなど、目や科まで選べます'};
 const pktree=()=>{const q=KA($('pkq').value.trim()),y=$('pkt').scrollTop;let h;if(q){const L=[...KEY.values()].filter(x=>KA(x.ja).includes(q)).slice(0,30),got=new Set(L.map(x=>x.k));if(q.length>1)for(const t of QS){if(L.length>=40)break;if(!KA(t.ja).includes(q))continue;const k=grp(t)+'/'+t.cls[3]+'/'+M.get(t.parent).sci;if(!got.has(k)){got.add(k);L.push({...KEY.get(k),ex:short(t)+'の科'})}}
 h=L.map(x=>{const a=x.k.split('/');return prow(x,0,x.ex||(a.length>1?[a[0].replace(/（.*/,''),a.length>2?KEY.get(a[0]+'/'+a[1])?.ja:''].filter(Boolean).join('・'):' '))}).join('')||'<p>見つかりません。</p>'}else h=ALL.map(x=>prow(x,0)).join('');$('pkt').innerHTML=h;$('pkt').querySelectorAll('[data-v="1"]').forEach(e=>e.indeterminate=true);$('pkt').scrollTop=y;pksum()};
-const pkshow=o=>{const on=$('scope').value==='pick';$('pkbox').hidden=!on;if(on){pktree();if(o)$('pkbox').open=true}};
+const pkshow=o=>{pktree();if(o&&$('scope').value==='pick')$('pkbox').open=true};
 let pkT;const pkchg=()=>{log.pick=packed().map(x=>x.k);save();pktree();clearTimeout(pkT);pkT=setTimeout(next,400)};
-$('pkt').onchange=e=>{const k=e.target.dataset.pk;if(!k)return;const x=KEY.get(k),on=st3(x)!==2;x.f.forEach(i=>on?SEL.add(i):SEL.delete(i));pkchg();[...$('pkt').querySelectorAll('[data-pk]')].find(e=>e.dataset.pk===k)?.focus({preventScroll:true})};
+const pksc=()=>{const v=SEL.size?'pick':$('scope').value==='pick'?'0':$('scope').value;$('scope').value=v;log.sc=v;save()};
+$('pkt').onchange=e=>{const k=e.target.dataset.pk;if(!k)return;const x=KEY.get(k),on=st3(x)!==2;x.f.forEach(i=>on?SEL.add(i):SEL.delete(i));pksc();pkchg();[...$('pkt').querySelectorAll('[data-pk]')].find(e=>e.dataset.pk===k)?.focus({preventScroll:true})};
 $('pkt').onclick=e=>{const k=e.target.dataset?.po;if(!k)return;open3.has(k)?open3.delete(k):open3.add(k);pktree();[...$('pkt').querySelectorAll('[data-po]')].find(e=>e.dataset.po===k)?.focus({preventScroll:true})};
-$('pkq').oninput=pktree;$('pkclr').onclick=()=>{SEL.clear();pkchg()};
+$('pkq').oninput=pktree;$('pkclr').onclick=()=>{SEL.clear();pksc();pkchg()};
 let Q=null,turn=0,fails=0;const HOST=location.hostname.endsWith('github.io')||location.hostname==='localhost';let online=HOST;
 // 復習: 間違えた問題を1日、3日、7日、14日あけて出し直す
 const DAY=864e5,STEP=[1,3,7,14],qkey=q=>q.q+'|'+q.a+'|'+(q.photo||'');log.miss??=[];log.miss=log.miss.filter(m=>m.q&&m.q.c&&m.q.c.every(c=>c.r==null||M.has(c.r)));
@@ -323,7 +324,7 @@ const exNames={共通問題:'共通問題',ほか:'貝などのそのほかの�
 const exNew=n=>{const c=mixup(Array.from({length:n},(_,i)=>i<Math.round(n*.2)));EX={n,plan:c,i:0,qs:[],an:Array(n).fill(null),end:Date.now()+n*72e3,done:0};exQ(0);exSave();exShow()};
 const exQ=i=>{while(EX.qs.length<=i){const c=EX.plan[EX.qs.length];let q=null;for(let t=0;t<8&&!q;t++){q=Z.make({pool:poolOf(0,0),kind:c?'共通':'mix',tiers:1,photo:false});if(q&&EX.qs.some(x=>x.q===q.q))q=null}if(!q)q=Z.make({pool:poolOf(0,0),kind:'科',tiers:1});EX.qs.push(q)}return EX.qs[i]};
 const left=()=>Math.max(0,EX.end-Date.now()),mmss=t=>`${Math.floor(t/6e4)}:${String(Math.floor(t/1e3)%60).padStart(2,'0')}`;
-const exMode=on=>{for(const e of[document.querySelector('.bar'),$('quiz'),$('why'),$('weak')])e.hidden=on;$('pkbox').hidden=on||$('scope').value!=='pick'};
+const exMode=on=>{for(const e of[document.querySelector('.bar'),$('quiz'),$('why'),$('weak')])e.hidden=on;$('pkbox').hidden=on};
 const exShow=()=>{if(!EX){exMode(false);$('ex').innerHTML=`<details class="mul"><summary>模擬試験をする</summary><p class="lead">時間を計って解き、最後にまとめて採点します。本番の試験時間は120分ですが、問題数は公開されていないので、ここの問題数は目安です。写真の問題は出ません。</p><p class="ln2">${[[25,30],[50,60],[100,120]].map(([n,m])=>`<button class="go" data-ex="${n}">${n}問・${m}分</button>`).join(' ')}</p></details>`;return}
 exMode(true);if(EX.done)return exResult();const i=EX.i,q=exQ(i),a=EX.an[i];
 $('ex').innerHTML=`<div class="exh"><b>${i+1} / ${EX.n}</b><span id="exT">残り ${mmss(left())}</span></div><p class="kd">${esc(fieldOf(q))}</p><p class="q">${esc(q.q)}</p>${q.in?`<div class="wf"><input id="exi" aria-label="科名" placeholder="例: 〇〇科" autocomplete="off" value="${esc(a||'')}"></div>`:`<div class="ch">${q.c.map((c,k)=>`<button data-xa="${k}" aria-pressed="${a===c.i}">${c.sci||(q.k==='属'&&typeof c.i==='string')?`<i>${esc(c.t)}</i>`:esc(c.t)}</button>`).join('')}</div>`}<p class="ln2"><button class="alt" data-xm="-1" ${i?'':'disabled'}>前へ</button> <button class="go" data-xm="1">${i===EX.n-1?'採点する':'次へ'}</button></p><p class="ln2"><button class="lk" data-xe="1">ここまでで採点する</button></p>`};
