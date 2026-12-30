@@ -99,7 +99,7 @@ pre{overflow-x:auto;background:var(--deep);color:#f3faec;padding:16px;border-rad
 <script>
 {
 // 版の印。ブラウザに残った古いファイルと新しいページが混ざるのを防ぐ（tools/stamp.py が書き換える）
-const V=location.hostname.endsWith('github.io')?'?v=d7877245':'';
+const V=location.hostname.endsWith('github.io')?'?v=1aa894ec':'';
 const engine=new Promise((ok,ng)=>{const e=document.createElement('script');e.src='quiz.js'+V;e.onload=()=>ok();e.onerror=ng;document.head.append(e)});
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),rnd=a=>a[Math.random()*a.length|0];
 const mixup=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
