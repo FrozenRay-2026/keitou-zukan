@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Wikipediaの記事と写真の有無を調べる</title>
-<body style="margin:0;font:12px sans-serif"><canvas id="c" width="480" height="800" style="display:block;image-rendering:pixelated"></canvas><p id="m">調べています</p><p id="r"></p>
+<body style="margin:0;font:12px sans-serif"><canvas id="c" width="480" height="860" style="display:block;image-rendering:pixelated"></canvas><p id="m">調べています</p><p id="r"></p>
 <script>
 // 保守用。docs/ に置いて開くと、種ごとに [日本語版に記事, 日本語版に写真, 英語版に写真] を白黒のマスで描く。tools/wiki_read.py が読む
 (async()=>{const T=(await(await fetch('taxa.json')).json()).filter(t=>['種','亜種'].includes(t.rank)||t.ssp),sh=t=>t.ja.replace(/（.*/,'').replace(/ .*/,''),N=T.length,F=Array.from({length:N},()=>[0,0,0]),red=[];
@@ -12,6 +12,6 @@ for(let i=0;i<N;i+=50){const g=T.slice(i,i+50);
 const J=await ask('ja',[...new Set(g.map(t=>t.wiki_group?sh(t):t.wiki||sh(t)))]),jn=[...new Set(g.map(t=>t.wiki_group?sh(t):t.wiki||sh(t)))];
 g.forEach((t,k)=>{const x=J[jn.indexOf(t.wiki_group?sh(t):t.wiki||sh(t))],ok=x.p&&!x.p.missing&&!x.p.invalid&&x.p.pageprops?.disambiguation===undefined&&!x.d?.tofragment;if(x.d&&ok)red.push(sh(t)+'→'+x.d.to);F[i+k][0]=ok?1:0;F[i+k][1]=ok?img(x.p):0});
 const en=[...new Set(g.map(t=>t.sci))],E=await ask('en',en);g.forEach((t,k)=>{const x=E[en.indexOf(t.sci)],d=x.d;F[i+k][2]=d&&(d.tofragment||d.to===t.sci.split(' ')[0]||/^List of|\(genus\)/.test(d.to))?0:img(x.p)});m.textContent=`${i}/${N}`}
-const c=document.getElementById('c').getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,480,800);c.fillStyle='#000';F.flat().forEach((v,i)=>{if(v)c.fillRect(i%120*4,(i/120|0)*4,4,4)});
+const c=document.getElementById('c').getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,480,860);c.fillStyle='#000';F.flat().forEach((v,i)=>{if(v)c.fillRect(i%120*4,(i/120|0)*4,4,4)});
 const s=k=>F.filter(f=>f[k]).length;m.textContent=`完了 種${N} 日本語記事${s(0)} 日本語写真${s(1)} 英語写真${s(2)} 失敗${bad}`;document.getElementById('r').textContent=ng.join(' ')})();
 </script>

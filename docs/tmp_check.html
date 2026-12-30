@@ -1,9 +1,0 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex"><title>記事の有無を調べる</title><body style="margin:0;font:12px sans-serif"><canvas id="c" width="1200" height="820" style="display:block;image-rendering:pixelated"></canvas><p id="m">調べています</p>
-<script>
-(async()=>{const T=await(await fetch('tmp_names.json')).json(),N=T.length,F=Array.from({length:N},()=>[0,0,0]);let bad=0,done=0;const m=document.getElementById('m');
-const ask=async ts=>{for(let k=0;k<8;k++){try{const r=await fetch('https://ja.wikipedia.org/w/api.php?origin=*',{method:'POST',body:new URLSearchParams({action:'query',format:'json',formatversion:2,redirects:1,prop:'pageimages|pageprops|info',piprop:'name',pilicense:'free',pilimit:50,ppprop:'disambiguation',titles:ts.join('|')})});if(!r.ok)throw 0;const q=(await r.json()).query;if(!q)throw 0;const nm=new Map((q.normalized||[]).map(x=>[x.from,x.to])),rd=new Map((q.redirects||[]).map(x=>[x.from,x])),pg=new Map(q.pages.map(p=>[p.title,p]));return ts.map(n=>{const a=nm.get(n)||n,d=rd.get(a);return{d,p:pg.get(d?d.to:a)}})}catch{await new Promise(z=>setTimeout(z,3000*(k+1)))}}bad++;return ts.map(()=>({}))};
-const work=async s=>{for(let i=s*50;i<N;i+=100){const g=T.slice(i,i+50),J=await ask(g);J.forEach((x,k)=>{const ok=x.p&&!x.p.missing&&!x.p.invalid&&x.p.pageprops?.disambiguation===undefined&&!x.d;F[i+k]=[ok?1:0,ok&&x.p.pageimage&&!/\.(svg|gif|pdf)$/i.test(x.p.pageimage)?1:0,ok&&x.p.length>4000?1:0]});done+=g.length;m.textContent='調べています '+done+'/'+N}};
-await Promise.all([work(0),work(1)]);
-const c=document.getElementById('c').getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,1200,820);c.fillStyle='#000';F.flat().forEach((v,i)=>{if(v)c.fillRect(i%300*4,(i/300|0)*3,4,3)});
-m.textContent='おわり '+N+' 記事'+F.filter(x=>x[0]).length+' 写真'+F.filter(x=>x[1]).length+' 長い'+F.filter(x=>x[2]).length+' 失敗'+bad})()
-</script>

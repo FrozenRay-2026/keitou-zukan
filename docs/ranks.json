@@ -2271,6 +2271,10 @@
 "ギンメダイ目",
 ""
 ],
+"Gerreiformes": [
+"クロサギ目",
+"以前はスズキ目とされ、図鑑により扱いが違う"
+],
 "Torpediniformes": [
 "シビレエイ目",
 ""
@@ -2343,8 +2347,28 @@
 "ミクロビオテリウム目",
 ""
 ],
+"Cephalaspidea": [
+"Cephalaspidea",
+"和名は未確認"
+],
+"Rhynchobdellida": [
+"吻蛭目",
+""
+],
+"Haplotaxida": [
+"Haplotaxida",
+"和名は未確認"
+],
 "Lithobiomorpha": [
 "イシムカデ目",
+""
+],
+"Lumbriculida": [
+"Lumbriculida",
+"和名は未確認"
+],
+"Symphyla": [
+"コムカデ綱",
 ""
 ],
 "Crinoidea": [

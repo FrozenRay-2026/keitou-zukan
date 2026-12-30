@@ -186,7 +186,9 @@ SRC = {'H': '日本産爬虫両生類標準和名リスト（2026年7月2日版�
   'NI': '侵入生物データベース（国立環境研究所）',
   'FU': '福岡県レッドデータブック',
   'TU': '筑波大学のカタツムリ図鑑（佐伯ほか、2020年）',
-  'GB': '博物館の標本データ（GBIF日本ノード）'}
+  'GB': '博物館の標本データ（GBIF日本ノード）',
+  'EH': '愛媛県のクモガタ類の種名一覧（愛媛県の公開資料）',
+  'CB': '千葉県の多足類の記録（萩野、千葉県立中央博物館自然誌研究報告、2016年）'}
 # レッドリストと分布
 RL, FW = [], set('Cyprinidae Cobitidae Nemacheilidae Bagridae Siluridae Amblycipitidae Salmonidae Osmeridae Plecoglossidae Adrianichthyidae Gasterosteidae Odontobutidae Petromyzontidae Botiidae'.split()); lost = []
 for r in rows('redlist.psv'):
