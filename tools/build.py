@@ -292,6 +292,8 @@ for x in S:
     if x['src'] != 'world' and not x['jp'] and not x.get('note') and short(x['ja']) not in KEEP and not any(LAWS[l]['name'] == '特定外来生物' for l in x.get('law', {})): x['rare'] = 1
     # Wikipediaに記事か写真がない種は、写真問題（写真から種名）にだけ使わない
     if x['ja'] in WIKI['記事なし'] or x['ja'] in WIKI['写真なし']: x['np'] = 1
+    # よく知られた普通種。法令の問題で「指定されていない種」に使う（手書きの基本種のうち、国内にいて、レッドリストにも法令の指定にもなく、写真のあるもの）
+    if x['src'] == 'hand' and x['jp'] and x.get('note') and not any(k in x for k in ('rl', 'rlp', 'np', 'rare')) and x['ja'] != 'ヒト' and not any(LAWS[l]['name'] in ('国内希少野生動植物種', '特定外来生物', '特別天然記念物', '天然記念物') for l in x.get('law', {})): x['com'] = 1
 miss = KEEP - {short(x['ja']) for x in S}
 if miss: bad.append(('keep.txt', sorted(miss)))
 TR = []
