@@ -118,7 +118,7 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   // 説明が似すぎている種どうしは、答えが1つに決まらないので並べない
   const bi = s => new Set([...s].slice(0, -1).map((c, i) => c + s[i + 1])), sameText = (x, y) => { if (!x.note || !y.note) return false; const a = bi(x.note), c = bi(y.note); let n = 0; for (const k of a) if (c.has(k)) n++; return n / Math.min(a.size, c.size) > .5 };
   const feature = (b, pool) => {
-    if (Math.random() < .3) { const f = fam(b), s = short(f).replace(/科$/, ''); if (!f.note || f.note.includes(s) || f.note.includes(short(b))) return; const all = [b]; for (const x of mix(rivals(b, '科', 12, () => 1, SP))) if (all.length < 4 && !fam(x).nameless && !all.some(y => y.parent === x.parent)) all.push(x); if (all.length < 4) return;
+    if (Math.random() < .3) { const f = fam(b), s = short(f).replace(/科$/, ''); if (!f.note || f.vague || f.note.includes(s) || f.note.includes(short(b))) return; const all = [b]; for (const x of mix(rivals(b, '科', 12, () => 1, SP))) if (all.length < 4 && !fam(x).nameless && !all.some(y => y.parent === x.parent)) all.push(x); if (all.length < 4) return;
       return { q: `次の特徴をもつ科はどれ？「${f.note}」`, a: f.id, c: all.map(x => ({ i: x.parent, r: x.id, t: short(fam(x)), s: '例: ' + short(x) })), f: f.id, w: 1, e: `${short(f)}（${f.sci}）。` } }
     if (!b.note || b.note.length < 15 || b.note.includes(short(b)) || /ない。$/.test(b.note) && b.note.length < 20) return;
     const d = [...take(some(IN.get(b.parent), 60).filter(x => x !== b), 2, sw)]; d.push(...rivals(b, '科', 3 - d.length, x => sw(x), SP)); if (d.length < 3) return;
