@@ -274,9 +274,9 @@
 エゾバイ|Buccinum middendorffi|エゾバイ科|||JA
 タコイカ|Gonatopsis borealis|テカギイカ科|||JA
 コウモリダコ|Vampyroteuthis infernalis|コウモリダコ科|||JA
-テナガダコ|Octopus minor|マダコ科|Callistoctopus minor||JA
-ムラサキインコ|Mytilisepta virgata|イガイ科|Septifer virgatus||JA
-ヒメジャコ|Tridacna crocea|ザルガイ科|||JA
+テナガダコ|Callistoctopus minor|マダコ科|||JA
+ムラサキインコ|Septifer virgatus|イガイ科|||JA
+ヒメシャコガイ（ヒメジャコ）|Tridacna crocea|ザルガイ科|||JA
 カサガイ|Cellana mazatlandica|ヨメガカサ科|||JA
 アズマニシキ|Azumapecten farreri|イタヤガイ科|||JA
 ヤコウガイ|Turbo marmoratus|サザエ科|||CH
@@ -294,4 +294,4 @@
 ニシキウズガイ|Trochus maculatus|ニシキウズガイ科|||GB
 マドガイ|Placuna placenta|マドガイ科|||GB
 ヒオウギ|Mimachlamys crassicostata|イタヤガイ科|Mimachlamys nobilis||GB
-シロウリガイ|Phreagena soyoae|オトヒメハマグリ科|Archivesica soyoae||JA
+シロウリガイ|Archivesica soyoae|オトヒメハマグリ科|||JA
