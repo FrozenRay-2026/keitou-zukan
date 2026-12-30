@@ -155,11 +155,13 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   const RLN = { CR: '絶滅危惧ⅠA類（CR）', EN: '絶滅危惧ⅠB類（EN）', VU: '絶滅危惧Ⅱ類（VU）', NT: '準絶滅危惧（NT）' };
   const FW = new Set('Cyprinidae,Cobitidae,Nemacheilidae,Bagridae,Siluridae,Amblycipitidae,Salmonidae,Osmeridae,Plecoglossidae,Adrianichthyidae,Gasterosteidae,Odontobutidae,Petromyzontidae,Botiidae'.split(',')), region = n => /自然分布|琵琶湖|有明海/.test(n), season = n => /鳥（/.test(n);
   const safe = SP.filter(t => t.jp && t.note && !t.rl && !t.rlp && !t.law && (['哺乳類', '鳥類', '爬虫類・両生類'].includes(area.get(t.id)) || FW.has(t.cls[4])));
+  // 地域によって旅鳥とも冬鳥・夏鳥ともされる鳥。渡りの問題で、間違いの選択肢には使わない
+  const MIXED = new Set('クロツラヘラサギ,タシギ,ズグロカモメ,コクマルガラス,ムナグロ,トウネン,ツルシギ,メダイチドリ,オオソリハシシギ,オグロシギ,ホウロクシギ,キョウジョシギ,エリマキシギ,オバシギ,ヘラシギ,チュウシャクシギ,トモエガモ,ナベヅル,マナヅル,ノゴマ,ノビタキ,コルリ,マミジロ,エゾムシクイ,メボソムシクイ,コサメビタキ,ハリオアマツバメ,アマツバメ,オオジシギ,アカモズ'.split(','));
   const where = b => {
     const ar = area.get(b.id), st = (b.st || []).filter(i => STN[i][0] !== '（');
     if (st.length && (!b.rl || Math.random() < .5)) {
       const k = rnd(st), n = STN[k], end = STN.findIndex(x => x[0] === '（'), ok1 = season(n) ? x => x.st.some(i => season(STN[i])) : region(n) ? x => x.st.some(i => region(STN[i])) : x => x.st.includes(end);
-      const d = take(SP.filter(x => x.st && !x.st.includes(k) && area.get(x.id) === ar && ok1(x)), 3, sw); if (d.length < 3) return;
+      const d = take(SP.filter(x => x.st && !x.st.includes(k) && area.get(x.id) === ar && ok1(x) && !(season(n) && MIXED.has(short(x)))), 3, sw); if (d.length < 3) return;
       return { q: `次のうち、「${n}」に当てはまるものはどれ？`, a: b.id, c: [b, ...d].map(x => opt(x)), f: b.parent, w: 1, e: `${short(b)}: ${st.map(i => STN[i]).join('、')}。` };
     }
     const N1 = b.rl === 'CR+EN' ? '絶滅危惧Ⅰ類（CR+EN）' : RLN[b.rl]; if (!N1) return; const R0 = RLS[b.rs], ref = [R0.name, R0.url], e = `${short(b)}は${N1}（${R0.name.replace(/（.*/, '')}）。`;
