@@ -218,6 +218,16 @@ for t, how, *v in rows('similar.psv'):
 COM = [dict(g=r[0], q=r[1], a=r[2], n=r[3:6], e=r[6], **({'ref': r[7:9]} if len(r) > 8 else {})) for r in rows('common.psv')]
 for c in COM:
     if len({c['a'], *c['n']}) != 4: bad.append(('common', c['q']))
+# 種の系統にある門・綱・目のうち、樹に入っていないものを足す（綱や門の下に科が直接並ばないようにする）
+RJ = {w.split('=')[0]: [w.split('=')[1].rstrip('*'), '以前はスズキ目とされ、図鑑により扱いが違う' if w[-1] == '*' else ''] for l in (R/'data/rank_names.txt').read_text('utf8').splitlines() if l[0] != '#' for w in l.split()}
+RJ |= {a: [b, c] for a, b, c in rows('ranks.psv')}
+JR, SKIP = {'phylum': '門', 'class': '綱', 'order': '目'}, {'Actinopteri', 'Cladistia', 'Lepidosauria'}
+for x in S:
+    for i in lin[x['id']]:
+        if i < 0 or i in G: continue
+        t = taxoniq.Taxon(i); r, n = JR.get(t.rank.name), t.scientific_name
+        if not r or n in SKIP or n in GS: continue
+        G[i] = dict(id=i, sci=n, ja=RJ[n][0] if n in RJ else n + '（和名未確認）', rank=r, note='', **({} if n in RJ else {'nameless': 1})); lin[i] = [y[0] for y in path(i)]; GS[n] = i
 out = list(G.values()) + S
 for x in out: x['parent'] = next((i for i in lin[x['id']][1:] if i in G), None)
 for x in G.values():
@@ -253,12 +263,10 @@ for x in S:  # 目録にない種でも、法令の公式一覧にある学名�
     if k is not None and 'checked' not in x: x['checked'] = LAWS[k]['ref'] + '（学名だけ照合）'
 print('科の違い', dict(diff))
 # 界・門・綱・目・科・属（学名）。和名は docs/ranks.json に分ける
-RJ = {w.split('=')[0]: [w.split('=')[1].rstrip('*'), '以前はスズキ目とされ、図鑑により扱いが違う' if w[-1] == '*' else ''] for l in (R/'data/rank_names.txt').read_text('utf8').splitlines() if l[0] != '#' for w in l.split()}
-RJ |= {a: [b, c] for a, b, c in rows('ranks.psv')}
 KING = {'Metazoa': 'Animalia', 'Viridiplantae': 'Plantae', 'Rhodophyta': 'Plantae', 'Fungi': 'Fungi', 'Stramenopiles': 'Chromista', 'Alveolata': 'Chromista', 'Bacteria': 'Bacteria', 'Archaea': 'Archaea', 'Euglenozoa': 'Protozoa', 'Amoebozoa': 'Protozoa'}
 PHY = {'Tracheophyta': 'Tracheophyta', 'Marchantiophyta': 'Marchantiophyta', 'Bryophyta': 'Bryophyta', 'Phaeophyceae': 'Ochrophyta', 'Raphidophyceae': 'Ochrophyta'}
 CLS = {'Testudines': 'Reptilia', 'Lepidosauria': 'Reptilia', 'Crocodylia': 'Reptilia', 'Actinopterygii': 'Actinopterygii', 'Tricladida': 'Rhabditophora'}
-GJ = {x['sci']: short(x['ja']) for x in G.values()}
+GJ = {x['sci']: short(x['ja']) for x in G.values() if x['rank'] == '科' or 'nameless' not in x}
 used, lack = {}, collections.defaultdict(list)
 def classify(ids, own):
     L = [y for i in ids if i > 0 for y in [(i, *one_id(i))]]; names = [y[1] for y in L]; r = {y[2]: y[1] for y in L}
@@ -339,5 +347,5 @@ for k, m, n in rows('latin.psv'):
     for w in n.split():
         if w in LAT[k]: sys.exit(f'latin.psv の重複 {w}')
         LAT[k][w] = m
-(R/'docs/study.json').write_text(json.dumps(dict(rl=RL, st=list(ST), sim=SIM, com=COM, lat=[LAT['属'], LAT['種']]), ensure_ascii=False, indent=0) + '\n', 'utf8')
+(R/'docs/study.json').write_text(json.dumps(dict(rl=RL, st=list(ST), sim=SIM, com=COM, lat=[LAT['属'], LAT['種']], gen={a: b for a, b, _ in rows('genus.psv')}), ensure_ascii=False, indent=0) + '\n', 'utf8')
 print('ncbi-taxon-db', version('ncbi-taxon-db'), 'groups', len(G), 'species', len(S), 'law', sum('law' in x for x in S), 'jp', sum(x['jp'] for x in S), 'manual', sum('manual' in x for x in S), collections.Counter(x['src'] for x in S))

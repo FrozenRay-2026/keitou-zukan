@@ -9,6 +9,15 @@ def line(n):
     while x: a.append(x['ja']); x = M.get(x['parent'])
     return a
 class T(unittest.TestCase):
+    def test_order_nodes(self):
+        """種の分類に書かれた目は、必ず樹の節にもある"""
+        M = {x['id']: x for x in D}
+        for x in D:
+            if x['rank'] != '種' or not x['cls'][3]: continue
+            up, y = [], M.get(x['parent'])
+            while y: up.append(y['sci']); y = M.get(y['parent'])
+            self.assertIn(x['cls'][3], up, x['ja'])
+
     def test_unique(self): self.assertEqual(len(D), len(M)); self.assertEqual(len(D), len(J))
     def test_species_in_family(self):
         for x in D:
