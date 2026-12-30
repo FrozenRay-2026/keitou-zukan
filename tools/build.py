@@ -285,6 +285,13 @@ for x in out:
             else: used[s] = [s, '和名は未確認']; lack[s].append(x['ja'])
     x['cls'] = c + ([P[x['parent']]['sci'], x['sci'].split()[0]] if x['rank'] == '種' else [])
 print('和名未確認の階級', len(lack), '科', sum('nameless' in x for x in G.values()))
+NOW = {short(x['ja']): x for x in S} | {x['ja']: x for x in S}
+for r in rows('mammal.psv'):  # 表示のときに変わる哺乳類の和名でも引けるようにする
+    x = NOW.get(short(r[1])) or NOW.get(short(r[2]))
+    if x: NOW[short(r[1])] = NOW[short(r[2])] = x
+for n, a in rows('area.psv'):  # 国内の自然分布（北海道・本州・四国・九州）
+    if n in NOW: NOW[n]['ar'] = a
+    else: bad.append(('area', n))
 ART = {a: (b, c) for a, b, c in rows('articles.psv')}
 for a in ART:
     if a not in J: bad.append(('articles', a))

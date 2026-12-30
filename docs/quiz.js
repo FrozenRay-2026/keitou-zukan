@@ -7,7 +7,7 @@ const LV = { 門: 1, 綱: 2, 目: 3, 科: 4, 属: 5 };
 const AREA = { 哺乳類: 10, 鳥類: 11, '爬虫類・両生類': 10, 魚類: 8.5, 昆虫類: 19, '昆虫以外の節足動物': 8, ほか: 9, 植物: 0 };
 // 問題の種類の重み
 // 写真は、Wikipediaに接続できるときだけ出す（受験者の記録では100問中10問ほどが写真問題）
-const CAT = { 写真: 11, 門: 6, 綱: 6, 目: 14, 科: 28, 属: 10, 学名: 5, 近縁: 6, 生態: 20, 特徴: 10, 記述: 6, 法令: 6, 識別: 14, 分布: 10, 共通: 34 };
+const CAT = { 写真: 11, 門: 6, 綱: 6, 目: 14, 科: 28, 属: 10, 学名: 5, 近縁: 6, 生態: 20, 特徴: 10, 記述: 6, 法令: 6, 識別: 14, 生息: 16, 分布: 6, 共通: 34 };
 // 種の範囲を「おまかせ」にしたときの割合。試験には国内と世界の両方が出るので、国内を中心に世界も混ぜる
 const TIER = { 法令種: .25, 国内: .5, 世界: .25 };
 // その階級を問う意味があるか（鳥に「何綱？」と聞いても簡単すぎる）
@@ -177,6 +177,20 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
     if (b.rl === 'CR+EN') return;
     return { b: b.id, q: `${b.ja}の、環境省レッドリストのカテゴリーは？`, a: b.rl, c: Object.keys(RLN).map(k => ({ i: k, r: b.id, t: RLN[k], s: '' })), f: b.parent, w: .5, ref, e };
   };
+  // 国内の自然分布（北海道・本州・四国・九州）。南西諸島などの島は問わない
+  const RG = { 北: '北海道', 本: '本州', 四: '四国', 九: '九州' }, rs = a => [...a].map(c => RG[c]).join('、') + (a.length === 1 ? 'だけ' : ''), PAT = new Map(), GN = { 魚類: '淡水魚', 昆虫類: '昆虫' };
+  for (const t of SP) if (t.ar && t.jp) PAT.set(t.ar, (PAT.get(t.ar) || 0) + 1);
+  const region4 = b => {
+    const ar = area.get(b.id), all = SP.filter(x => x.ar && area.get(x.id) === ar && x.id !== b.id && !x.rare), ex = l => l.map(x => `${short(x)}は${rs(x.ar)}`).join('。') + '。南西諸島などの島は数えていません。';
+    const near = x => sw(x) * (x.parent === b.parent ? 4 : k(x, '目') === k(b, '目') ? 1.5 : .6);
+    if (Math.random() < .45) {
+      const gap = a => [...'北本四九'].filter(c => a.includes(c) !== b.ar.includes(c)).length, d = take([...PAT.keys()].filter(a => a !== b.ar).map(a => ({ id: a, a })), 3, x => Math.sqrt(PAT.get(x.a)) / gap(x.a)); if (d.length < 3) return;
+      return { b: b.id, q: `${b.ja}が自然分布するのは、北海道・本州・四国・九州のうちどこ？`, a: b.ar, c: [b.ar, ...d.map(x => x.a)].map(a => ({ i: a, r: b.id, t: rs(a), s: '' })), f: b.parent, w: b.ar === '北本四九' ? .7 : 1.2, e: ex([b]) };
+    }
+    const no = Math.random() < .6, c = rnd([...'北本四九'].filter(x => b.ar.includes(x) !== no)); if (!c || c === '北' && /エゾ|キタ/.test(short(b))) return;
+    const d = take(all.filter(x => x.ar.includes(c) === no), 3, near); if (d.length < 3) return;
+    return { b: b.id, q: `次の${GN[ar] || ar}のうち、${RG[c]}に自然分布${no ? 'しない' : 'する'}ものはどれ？`, a: b.id, c: [b, ...d].map(x => opt(x)), f: b.parent, w: 1.2, e: ex([b, ...d]) };
+  };
   // 共通問題は、先に分野を選ぶ。2級動物でも植物、藻類、菌類が出るので、合わせて3分の1ほどにする（割合は受験者の記録からの目安）
   const CG = { 植物: 20, 藻類と原生生物: 8, 菌類: 5, 地質年代とバイオーム: 6, 形態: 13, 生態と進化: 13, 分類の基本: 11, 学名: 10, 標本とタイプ: 10, 法律と保全: 8, 大分類: 10 };
   const general = () => { const l = COM.filter(c => !recent.includes(c.q)), gs = [...new Set((l.length ? l : COM).map(c => c.g))], g = pick(gs, x => CG[x] || 5), c = rnd((l.length ? l : COM).filter(c => c.g === g)); return c && { q: c.q, a: 0, c: mix([c.a, ...c.n].map((t, i) => ({ i, t, s: '' }))), f: null, w: 1, e: c.e, ref: c.ref, k: '共通', g: c.g, ar: '共通問題' } };
@@ -184,7 +198,7 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   // 「おまかせ」の種の重み: 分類群ごとに、法令種・国内・世界の割合をTIERに近づける
   const tierW = pool => { if (!TW.has(pool)) { const n = {}; for (const t of pool) { const a = area.get(t.id) + tier(t); n[a] = (n[a] || 0) + 1 } TW.set(pool, new Map(pool.map(t => [t.id, TIER[tier(t)] * 200 / n[area.get(t.id) + tier(t)]]))) } return TW.get(pool) };
   // 問いの文が同じでも、法令と分布は答えの種が違えば別の問題とみなす
-  const key = (x, cat) => x.q + (x.photo || '') + (cat === '法令' || cat === '分布' ? '/' + x.a : '');
+  const key = (x, cat) => x.q + (x.photo || '') + (cat === '法令' || cat === '分布' || cat === '生息' ? '/' + x.a : '');
   let recent = [], past = [];   // past: 最近出した問題の分類群
   // 分類群の重み。最近出しすぎたものを下げ、少ないものを上げて、偏りや連続をならす
   const areaW = (a, o, cat) => {
@@ -209,8 +223,8 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
       const cand = [], lawOf = {}, lawW = {};
       for (let i = 0; i < 60; i++) {
         const ar = pick(Object.keys(by), a => areaW(a, o, cat)); if (!ar) break;
-        const b = cat === '法令' || cat === '分布' ? pick((lawOf[ar] ||= by[ar].filter(cat === '法令' ? lawQ : t => t.rl || t.st)), cat === '法令' ? lawWt(lawW[ar] ||= {}, lawOf[ar]) : sw) : pick(by[ar], sw); if (!b) continue;
-        const x = cat === '生態' ? trait(ids) : cat === '特徴' ? feature(b, pool) : cat === '記述' ? write(b) : cat === '写真' ? photo(b) : cat === '法令' ? listed(b, pool) : cat === '識別' ? tell(ids) : cat === '分布' ? where(b) : cat === '学名' ? sci(b, pool) : cat === '近縁' ? near(b, pool) :
+        const b = cat === '法令' || cat === '分布' || cat === '生息' ? pick((lawOf[ar] ||= by[ar].filter(cat === '法令' ? lawQ : cat === '生息' ? t => t.ar : t => t.rl || t.st)), cat === '法令' ? lawWt(lawW[ar] ||= {}, lawOf[ar]) : sw) : pick(by[ar], sw); if (!b) continue;
+        const x = cat === '生態' ? trait(ids) : cat === '特徴' ? feature(b, pool) : cat === '記述' ? write(b) : cat === '写真' ? photo(b) : cat === '法令' ? listed(b, pool) : cat === '識別' ? tell(ids) : cat === '生息' ? region4(b) : cat === '分布' ? where(b) : cat === '学名' ? sci(b, pool) : cat === '近縁' ? near(b, pool) :
           pick([same, odd, which], f => f === same ? 5 : f === odd ? 3 : cat === '属' ? .8 : cat === '綱' ? 1.2 : 2.5)(cat, b, pool);
         if (x && x.w > 0 && !recent.includes(key(x, cat))) { x.ar = area.get(x.b || x.photo || x.c.find(c => c.i === x.a).r); cand.push(x) }
       }

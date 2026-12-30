@@ -9,6 +9,15 @@ def line(n):
     while x: a.append(x['ja']); x = M.get(x['parent'])
     return a
 class T(unittest.TestCase):
+    def test_area(self):
+        """国内の自然分布は、調べた分類群の種にだけ付いている（同じ名前の別の種に付かない）"""
+        L = [x for x in D if 'ar' in x]
+        self.assertEqual(len(L), 329)
+        for x in L:
+            self.assertRegex(x['ar'], '^北?本?四?九?$')
+            self.assertIn(x['cls'][2], {'Insecta', 'Mammalia', 'Amphibia', 'Reptilia', 'Actinopterygii', 'Hyperoartia'}, x['ja'])
+            self.assertTrue(x.get('jp'), x['ja'])
+
     def test_order_nodes(self):
         """種の分類に書かれた目は、必ず樹の節にもある"""
         M = {x['id']: x for x in D}
