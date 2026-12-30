@@ -188,18 +188,22 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   let recent = [], past = [];   // past: 最近出した問題の分類群
   // 分類群の重み。最近出しすぎたものを下げ、少ないものを上げて、偏りや連続をならす
   const areaW = (a, o, cat) => {
-    const base = x => (o.even ? 1 : AREA[x] || .001) * (o.area && x in o.area ? o.area[x] : 1), all = [...o.areas].reduce((s, x) => s + base(x), 0) || 1;
+    const base = x => o.even ? 1 : AREA[x] || .001, all = [...o.areas].reduce((s, x) => s + base(x), 0) || 1;
     const want = base(a) / all * past.length, got = past.filter(x => x === a).length;
     return base(a) * (MEAN[cat] ? MEAN[cat][a] : 1) * ((want + 1) / (got + 1)) ** 2 * (past[past.length - 1] === a && o.areas.size > 2 ? .35 : 1);
   };
-  /* o.area: 分類群ごとの倍率, o.pool: 出題範囲の種, o.kind: 'mix'か種類名, o.mul: 種類ごとの倍率, o.even: 分類群の重みを使わない */
-  const make = o => {
+  /* o.pool: 出題範囲の種, o.kind: 'mix'か種類名, o.even: 分類群の重みを使わない */
+  // 狭い範囲では問題がすぐ尽きるので、作れないときは「最近出した問題」を忘れ、それでもだめなら種類の制限をゆるめる
+  const make = o => { for (const n of [40, 10, 2, 0]) { if (n < 40) { if (recent.length <= n && n) continue; recent = n ? recent.slice(-n) : [] } const q = make1(o); if (q) return q } return make1({ ...o, all: 1 }) };
+  const make1 = o => {
     if (o.tiers) { const w = tierW(o.pool); wt = t => w.get(t.id) ?? .02 } else wt = () => 1;
     if (o.from) { const f = o.from; ok = t => f.has(t.id) } else ok = () => true;
     const pool = o.pool.filter(t => !t.rare), ids = new Set(pool.map(t => t.id)); if (!pool.length) return null;
-    const kinds = o.kind && o.kind !== 'mix' ? [o.kind] : Object.keys(CAT).filter(c => c !== '写真' || o.photo).filter(c => c !== '共通' || o.common);
+    // 範囲に科が1つしかないときの「何科？」のように、答えがいつも同じになる種類は出さない
+    const one = l => pool.every(t => k(t, l) === k(pool[0], l)), dull = o.even && !o.all ? ['門', '綱', '目', '科'].filter(one) : []; if (dull.includes('科')) dull.push('記述', '特徴');
+    const kinds = o.kind && o.kind !== 'mix' ? [o.kind] : Object.keys(CAT).filter(c => (c !== '写真' || o.photo) && (c !== '共通' || o.common) && !dull.includes(c));
     for (let turn = 0; turn < 12; turn++) {
-      const cat = pick(kinds, c => kinds.length === 1 ? 1 : CAT[c] * (o.mul && c in o.mul ? o.mul[c] : 1)); if (!cat) return null;
+      const cat = pick(kinds, c => kinds.length === 1 ? 1 : CAT[c]); if (!cat) return null;
       if (cat === '共通') { const x = general(); if (!x) return null; recent.push(x.q); if (recent.length > 40) recent.shift(); return x }
       const by = {}; for (const t of pool) if (cat !== '写真' || !t.np) (by[area.get(t.id)] ||= []).push(t); o.areas = new Set(Object.keys(by));
       const cand = [], lawOf = {}, lawW = {};

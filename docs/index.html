@@ -74,13 +74,15 @@ select{width:100%;border:1px solid var(--sub);border-radius:8px;background:var(-
 .res{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:4px 0 8px;font-size:19px;font-weight:700}.res span{font-size:24px;line-height:1;font-weight:500}.res.y span{width:18px;height:18px;border:2px solid var(--ok1);border-radius:50%}.res small{font-size:16px;font-weight:700;color:var(--ink)}.res.y{color:var(--ok1)}.res.n{color:var(--ng1)}
 .wf .ok,.wf .ng{opacity:1}.wf .ok{border-color:var(--ok1)!important}.wf .ng{border-color:var(--ng1)!important}
 .wf{display:flex;gap:10px;margin:18px 0;max-width:520px}.wf input{flex:1;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 14px;font-size:18px}.wf button{flex:none}
-.mul{margin:-8px 0 22px}.mul summary{cursor:pointer;padding:10px 0;font-weight:700}.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}.mg label{font-size:14px}.kd{font-size:14px;color:var(--sub);font-weight:700}
+.mul{margin:-8px 0 22px}.mul summary{cursor:pointer;padding:10px 0;font-weight:700}.pk{margin:-8px 0 22px;border:1px solid var(--line);border-radius:10px;padding:0 14px}.pk>summary{cursor:pointer;padding:12px 0;font-weight:700}.pk>summary span{display:block;font-weight:400;font-size:14px;color:var(--sub)}.pkf{display:block;font-size:14px;font-weight:700}.pkf input{display:block;width:100%;min-height:44px;font-size:16px;padding:0 10px;margin-top:4px;border:1px solid var(--sub);border-radius:8px;background:transparent;color:inherit}#pkt{max-height:55vh;overflow-y:auto;border-top:1px solid var(--line);margin-bottom:12px}.pr{display:flex;align-items:center;border-bottom:1px solid var(--line)}.pr label{flex:1 1 auto;display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;min-width:0;overflow-wrap:anywhere}.pr input{width:20px;height:20px;flex:none;accent-color:var(--act)}.pr small{color:var(--sub);font-size:13px;white-space:nowrap}.pr button{flex:none;min-width:76px;min-height:44px;background:none;border:0;color:inherit;font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.pi{padding-left:20px}.kd{font-size:14px;color:var(--sub);font-weight:700}
 .rate{display:grid;grid-template-columns:11em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px;margin-top:8px}.rate i{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.rate b{display:block;height:100%;background:var(--act)}.rate span:last-child{text-align:right}
 .ex{margin-bottom:20px}.ex .mul{margin:0}.ln2{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.exh{display:flex;justify-content:space-between;font-size:18px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}.ex .ch button[aria-pressed=true]{border-color:var(--act);background:var(--soft)}#why{min-height:120px}#next{display:block;width:100%;max-width:420px;min-height:56px;margin:14px 0;font-size:18px;touch-action:manipulation}#why #next{background:#ffb300;color:#231a00;border-color:#ffb300;font-size:19px}#why #next:hover{background:#ffc233}#why #next:disabled{background:#ffe2a0;color:#5c4a1a;opacity:1}#next:disabled{opacity:.6}.ch3{margin:22px 0 6px}.card{border-top:1px solid var(--line)}.card:last-child{border-bottom:1px solid var(--line)}.card summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;min-height:52px;padding:8px 0}.card summary::after{content:"開く";margin-left:auto;font-size:14px;text-decoration:underline;text-underline-offset:4px}.card[open] summary::after{content:"閉じる"}.card summary span{font-size:13px;font-weight:700;border:1px solid var(--sub);border-radius:99px;padding:0 10px}.card summary .good{color:var(--ok1);border-color:var(--ok1)}.card summary .miss{color:var(--ng1);border-color:var(--ng1)}.card summary b{font-size:18px}.card small{font-weight:400;font-size:14px}.card>div{padding:0 0 18px}#why .card p{margin-bottom:6px}#why .ln{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.ln a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}#why .rh{font-weight:700;font-size:14px;margin:12px 0 2px}.refs{margin:0;padding-left:1.2em;font-size:15px}#why p{margin-bottom:12px}#weak{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}#weak button{margin:8px 8px 0 0}
 </style>
 <section id="v-quiz" class="w pad" hidden><h2>分類クイズ</h2><p class="lead">分類群と問題の種類の割合を、2級動物部門の出題傾向に近づけています。名前だけで答えがわかる問題は避け、紛らわしいものを多く出します。公式の過去問ではありません。</p>
 <div class="bar"><label>範囲<select id="scope"></select></label><label>種の範囲<select id="tier"></select></label><label>形式<select id="kind"></select></label><label>写真<select id="pho"><option value="1">答える前から出す</option><option value="0">答えのあとだけ出す</option></select></label><p id="score"></p></div>
-<details class="mul"><summary>出やすさを変える</summary><h3>分類群</h3><p class="lead">範囲が「2級動物」のときに効きます。</p><div class="mg" id="amul"></div><h3 style="margin-top:16px">問題の種類</h3><div class="mg" id="mul"></div></details>
+<details id="pkbox" class="pk" hidden><summary>分類群を選ぶ<span id="pksum"></span></summary>
+<label class="pkf">名前で探す<input id="pkq" type="search" placeholder="目、科、種の名前" autocomplete="off"></label>
+<p class="ln2" style="margin:10px 0"><button class="alt" id="pkclr">選択をすべて外す</button></p><div id="pkt"></div></details>
 <div id="ex" class="ex"></div><div id="quiz"></div><div id="why" aria-live="polite"></div><div id="weak"></div></section>
 <style>
 #v-data h3{margin:28px 0 8px}.db{list-style:none;padding:0;margin:0}.db li{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:0 20px}.db a{font-weight:700}
@@ -97,7 +99,7 @@ pre{overflow-x:auto;background:var(--deep);color:#f3faec;padding:16px;border-rad
 <script>
 {
 // 版の印。ブラウザに残った古いファイルと新しいページが混ざるのを防ぐ（tools/stamp.py が書き換える）
-const V=location.hostname.endsWith('github.io')?'?v=e83000c8':'';
+const V=location.hostname.endsWith('github.io')?'?v=fa1b6fcd':'';
 const engine=new Promise((ok,ng)=>{const e=document.createElement('script');e.src='quiz.js'+V;e.onload=()=>ok();e.onerror=ng;document.head.append(e)});
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),rnd=a=>a[Math.random()*a.length|0];
 const mixup=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -216,20 +218,37 @@ return `<h3 class="ch3">写真と資料</h3>`+L.map(([id,k,g,open])=>{const t=M.
 const fill=d=>{const f=d.querySelector('figure');if(d.open&&!f.dataset.on){f.dataset.on=1;const t=M.get(+d.dataset.t);showPic(f,t,true,short(t)+'の写真').then(ok=>{if(!ok&&f.isConnected){f.hidden=false;f.innerHTML='<figcaption>自由に使える写真が見つからないか、通信できませんでした。解説のページで確認してください。</figcaption>'}})}};
 document.addEventListener('toggle',e=>{if(e.target.matches?.('.card'))fill(e.target)},true);
 // クイズ（問題の作り方と重みは quiz.js）
-const Z=Quiz(T,RN,TR,LAW,STUDY),LVN=['出さない','少なめ','標準','多め'],LVM=[0,.4,1,2.5];
+const Z=Quiz(T,RN,TR,LAW,STUDY);
 let log={n:0,ok:0,bad:{}};try{const o=JSON.parse(localStorage.getItem('bunrui-1'));if(o&&o.bad)log=o}catch{}
-log.by??={};log.mul??={};log.amul??={};
+log.by??={};delete log.mul;delete log.amul;if(!Array.isArray(log.pick))log.pick=[];
 const save=()=>{try{localStorage.setItem('bunrui-1',JSON.stringify(log))}catch{}};
 const QS=SP.filter(t=>!t.rare),ar=t=>Z.area.get(t.id);
-const SC=[['2級動物（出題傾向の配分）',t=>t.cls[0]==='Animalia'],...['鳥類','哺乳類','爬虫類・両生類','魚類','昆虫類','昆虫以外の節足動物'].map(a=>[a,t=>ar(t)===a]),['軟体動物',t=>t.cls[1]==='Mollusca'],['植物',t=>ar(t)==='植物'],['全生物',()=>true]].map(([n,f])=>[n,QS.filter(f)]);
+const SC=[['2級動物（出題傾向の配分）',t=>t.cls[0]==='Animalia'],['全生物',()=>true]].map(([n,f])=>[n,QS.filter(f)]);
+// 分類群を選ぶ。大きなグループ → 目 → 科 の3段。選んだものは科の番号で持ち、保存は「グループ/目/科の学名」にまとめる
+const CR=['Malacostraca','Branchiopoda','Thecostraca','Copepoda','Ostracoda','Ichthyostraca','Remipedia','Cephalocarida'],PH={Mollusca:'軟体動物（貝、イカ、タコ）',Echinodermata:'棘皮動物（ウニ、ヒトデ、ナマコ）',Cnidaria:'刺胞動物（クラゲ、サンゴ）',Annelida:'環形動物（ミミズ、ゴカイ、ヒル）'};
+const grp=t=>{const a=ar(t),c=t.cls;return a==='植物'?(c[1]==='Tracheophyta'?'種子植物とシダ植物':['Bryophyta','Marchantiophyta','Anthocerotophyta'].includes(c[1])?'コケ植物':'藻類'):c[0]==='Chromista'&&c[1]==='Ochrophyta'?'藻類':c[0]==='Fungi'?'菌類':c[0]!=='Animalia'?'原生生物と細菌':a==='爬虫類・両生類'?(c[2]==='Amphibia'?'両生類':'爬虫類'):a==='昆虫以外の節足動物'?(['Arachnida','Merostomata'].includes(c[2])?'クモ、ダニ、サソリの仲間':CR.includes(c[2])?'甲殻類（エビ、カニなど）':'ムカデ、ヤスデなどの節足動物'):a!=='ほか'?a:PH[c[1]]||'そのほかの動物'};
+const GO=['哺乳類','鳥類','爬虫類','両生類','魚類','昆虫類','クモ、ダニ、サソリの仲間','甲殻類（エビ、カニなど）','ムカデ、ヤスデなどの節足動物',...Object.values(PH),'そのほかの動物','種子植物とシダ植物','コケ植物','藻類','菌類','原生生物と細菌'];
+const TR3=new Map,byN=(a,b)=>b.n-a.n;for(const t of QS){const g=grp(t),o=t.cls[3],k=g+'/'+o;let G=TR3.get(g);if(!G)TR3.set(g,G={k:g,ja:g,n:0,f:[],c:new Map});let O=G.c.get(k);if(!O)G.c.set(k,O={k,ja:o?(RN[o]||[o])[0]:'目が決まっていない科',n:0,f:[],c:new Map});let F=O.c.get(t.parent);if(!F){const m=M.get(t.parent);O.c.set(t.parent,F={k:k+'/'+m.sci,ja:short(m),n:0,f:[t.parent]});G.f.push(t.parent);O.f.push(t.parent)}G.n++;O.n++;F.n++}
+const ALL=[],KEY=new Map;for(const g of GO){const G=TR3.get(g);if(!G)continue;G.c=[...G.c.values()].sort(byN);for(const O of G.c){O.c=[...O.c.values()].sort(byN);if(/^[A-Z]/.test(O.ja)){const f=O.c.find(x=>!/^[A-Z]/.test(x.ja));if(f)O.ja+=`（${f.ja}${O.c.length>1?'など':''}）`}}ALL.push(G);for(const x of[G,...G.c,...G.c.flatMap(o=>o.c)])KEY.set(x.k,x)}
+const SEL=new Set(log.pick.flatMap(k=>KEY.get(k)?.f||[])),st3=x=>{const n=x.f.filter(i=>SEL.has(i)).length;return n?n===x.f.length?2:1:0};
+const packed=()=>{const o=[];const go=x=>{const v=st3(x);if(v===2)o.push(x);else if(v)x.c.forEach(go)};ALL.forEach(go);return o};
 const TI=[['おまかせ（国内を中心に世界も）',null],['法令種だけ',t=>Z.tier(t)==='法令種'],['国内の種',t=>t.jp],['世界の種',t=>!t.jp]],TF=TI.map(([,f])=>f&&new Set(QS.filter(f).map(t=>t.id)));
 $('tier').innerHTML=TI.map((x,i)=>`<option value="${i}">${x[0]}${TF[i]?`（${TF[i].size}）`:''}</option>`).join('');
-const poolOf=(a,ti)=>{const c=poolOf.c??=new Map,k=a+'/'+ti;if(a==='weak'){const p=QS.filter(t=>log.bad[t.parent]&&(!TF[ti]||TF[ti].has(t.id)));return p}if(!c.has(k))c.set(k,TF[ti]?SC[a][1].filter(t=>TF[ti].has(t.id)):SC[a][1]);return c.get(k)};
-$('scope').innerHTML=SC.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('')+'<option value="weak">苦手な科</option><option value="review"></option>';
+const poolOf=(a,ti)=>{const c=poolOf.c??=new Map,k=a+'/'+ti;if(a==='weak'){return QS.filter(t=>log.bad[t.parent]&&(!TF[ti]||TF[ti].has(t.id)))}if(a==='pick')return QS.filter(t=>SEL.has(t.parent)&&(!TF[ti]||TF[ti].has(t.id)));if(!c.has(k))c.set(k,TF[ti]?SC[a][1].filter(t=>TF[ti].has(t.id)):SC[a][1]);return c.get(k)};
+$('scope').innerHTML=SC.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('')+'<option value="pick">分類群を選ぶ</option><option value="weak">苦手な科</option><option value="review"></option>';
 const KN={門:'門を問う',綱:'綱を問う',目:'目を問う',科:'科を問う',属:'属を問う',学名:'学名',近縁:'もっとも近縁なもの',生態:'生態・分布・外来種',特徴:'特徴から当てる',記述:'科名を書く（記述）',写真:'写真から種名',法令:'法令（特定外来・希少種など）',識別:'似た種の見分け方',分布:'分布・渡り・レッドリスト',共通:'共通問題（分類の基礎・学名・標本・法律）'};
 $('kind').innerHTML='<option value="mix">おまかせ（出題傾向の配分）</option>'+['門','綱','目','科','属','学名','近縁','生態','特徴','識別','分布','法令','共通','記述','写真'].map(k=>`<option value="${k}">${KN[k]}</option>`).join('');
-$('mul').innerHTML=Object.keys(KN).map(k=>`<label>${KN[k]}<select id="mul-${Z.cats.indexOf(k)}" data-k="${k}">${LVN.map((n,i)=>`<option value="${i}" ${i===(log.mul[k]??2)?'selected':''}>${n}</option>`).join('')}</select></label>`).join('');
-$('amul').innerHTML=Z.areas.map((k,n)=>`<label>${k==='ほか'?'そのほかの動物':k}<select id="amul-${n}" data-k="${k}">${LVN.map((x,i)=>`<option value="${i}" ${i===(log.amul[k]??2)?'selected':''}>${x}</option>`).join('')}</select></label>`).join('');
+// 選ぶ画面。開いた行だけ中身を描く
+const open3=new Set;const prow=(x,d,ex)=>{const v=st3(x);return`<div class="pr" style="padding-left:${d*20}px"><label><input type="checkbox" data-pk="${esc(x.k)}" ${v===2?'checked':''} data-v="${v}"><span>${esc(x.ja)}${ex?` <small>${esc(ex)}</small>`:''} <small>${x.n}種</small></span></label>${x.c&&ex==null?`<button data-po="${esc(x.k)}" aria-expanded="${open3.has(x.k)}">${open3.has(x.k)?'閉じる':d?'科を見る':'目を見る'}</button>`:''}</div>${x.c&&ex==null&&open3.has(x.k)?x.c.map(y=>prow(y,d+1)).join(''):''}`};
+const KA=v=>v.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
+const pksum=()=>{const p=packed(),n=poolOf('pick',+$('tier').value).length;$('pksum').textContent=p.length?`${p.slice(0,3).map(x=>x.ja).join('、')}${p.length>3?` ほか${p.length-3}件`:''}（${n}種）`:'まだ選んでいません'};
+const pktree=()=>{const q=KA($('pkq').value.trim()),y=$('pkt').scrollTop;let h;if(q){const L=[...KEY.values()].filter(x=>KA(x.ja).includes(q)).slice(0,30),got=new Set(L.map(x=>x.k));if(q.length>1)for(const t of QS){if(L.length>=40)break;if(!KA(t.ja).includes(q))continue;const k=grp(t)+'/'+t.cls[3]+'/'+M.get(t.parent).sci;if(!got.has(k)){got.add(k);L.push({...KEY.get(k),ex:short(t)+'の科'})}}
+h=L.map(x=>{const a=x.k.split('/');return prow(x,0,x.ex||(a.length>1?[a[0].replace(/（.*/,''),a.length>2?KEY.get(a[0]+'/'+a[1])?.ja:''].filter(Boolean).join('・'):' '))}).join('')||'<p>見つかりません。</p>'}else h=ALL.map(x=>prow(x,0)).join('');$('pkt').innerHTML=h;$('pkt').querySelectorAll('[data-v="1"]').forEach(e=>e.indeterminate=true);$('pkt').scrollTop=y;pksum()};
+const pkshow=o=>{const on=$('scope').value==='pick';$('pkbox').hidden=!on;if(on){pktree();if(o)$('pkbox').open=true}};
+let pkT;const pkchg=()=>{log.pick=packed().map(x=>x.k);save();pktree();clearTimeout(pkT);pkT=setTimeout(next,400)};
+$('pkt').onchange=e=>{const k=e.target.dataset.pk;if(!k)return;const x=KEY.get(k),on=st3(x)!==2;x.f.forEach(i=>on?SEL.add(i):SEL.delete(i));pkchg();[...$('pkt').querySelectorAll('[data-pk]')].find(e=>e.dataset.pk===k)?.focus({preventScroll:true})};
+$('pkt').onclick=e=>{const k=e.target.dataset?.po;if(!k)return;open3.has(k)?open3.delete(k):open3.add(k);pktree();[...$('pkt').querySelectorAll('[data-po]')].find(e=>e.dataset.po===k)?.focus({preventScroll:true})};
+$('pkq').oninput=pktree;$('pkclr').onclick=()=>{SEL.clear();pkchg()};
 let Q=null,turn=0,fails=0;const HOST=location.hostname.endsWith('github.io')||location.hostname==='localhost';let online=HOST;
 // 復習: 間違えた問題を1日、3日、7日、14日あけて出し直す
 const DAY=864e5,STEP=[1,3,7,14],qkey=q=>q.q+'|'+q.a+'|'+(q.photo||'');log.miss??=[];log.miss=log.miss.filter(m=>m.q&&m.q.c&&m.q.c.every(c=>c.r==null||M.has(c.r)));
@@ -239,7 +258,7 @@ const dueList=()=>log.miss.filter(m=>{const t=M.get(m.q?.b??m.q?.a);return m.due
 const revOpt=()=>{const o=$('scope').querySelector('[value=review]');o.textContent=`間違えた問題の復習（今日${dueList().length}問・全部で${log.miss.length}問）`};
 const stat=()=>{revOpt();$('score').textContent=log.n?`これまで ${log.n}問中 ${log.ok}問正解（${Math.round(log.ok/log.n*100)}%）`:'';const by=Object.entries(log.by).filter(([k])=>KN[k]);const b=Object.entries(log.bad).filter(([i])=>M.has(+i)).sort((x,y)=>y[1]-x[1]).slice(0,8);
 $('weak').innerHTML=(b.length?'<h3>復習したい科</h3>'+b.map(([i])=>`<button class="alt" data-go="${i}">${esc(short(M.get(+i)))}</button>`).join(''):'')+(by.length?`<h3 style="margin-top:20px">種類ごとの正解率</h3>${by.map(([k,[n,o]])=>`<div class="rate"><span>${KN[k]}</span><i><b style="width:${o/n*100}%"></b></i><span>${o}/${n}</span></div>`).join('')}`:'')};
-const paint=()=>{if(!Q){$('quiz').innerHTML=`<p>${$('scope').value==='review'?(log.miss.length?`今日の復習は終わりです。残りの${log.miss.length}問は、日をおいて出し直します。`:'復習する問題はありません。間違えた問題がここにたまります。'):$('scope').value==='weak'?'苦手な科はまだありません。間違えた科がここにたまります。':$('kind').value==='写真'?'写真を読み込めませんでした。写真の問題は、GitHubの公開ページで通信できるときに使えます。':'この組み合わせでは、意味のある問題を作れません。範囲か種類を変えてください。'}</p>`;$('why').innerHTML='';return}
+const paint=()=>{if(!Q){$('quiz').innerHTML=`<p>${$('scope').value==='review'?(log.miss.length?`今日の復習は終わりです。残りの${log.miss.length}問は、日をおいて出し直します。`:'復習する問題はありません。間違えた問題がここにたまります。'):$('scope').value==='pick'&&!SEL.size?'「分類群を選ぶ」の一覧から、出題する分類群を選んでください。':$('scope').value==='weak'?'苦手な科はまだありません。間違えた科がここにたまります。':$('kind').value==='写真'?'写真を読み込めませんでした。写真の問題は、GitHubの公開ページで通信できるときに使えます。':'この組み合わせでは、意味のある問題を作れません。範囲か種類を変えてください。'}</p>`;$('why').innerHTML='';return}
 const d=Q.p!==undefined,th=Q.th&&(d||log.pho!=='0'&&!Q.photo);$('quiz').innerHTML=`<p class="kd">${KN[Q.k]}</p><p class="q">${esc(Q.q)}</p>${Q.photo?'<figure class="pic" id="qp"></figure>':''}${Q.bp&&(d||log.pho!=='0')?'<figure class="qb" id="qb"><div class="im"></div><figcaption></figcaption></figure>':''}`+(Q.in?`<form id="wf" class="wf"><input id="wi" aria-label="科名" placeholder="例: 〇〇科" autocomplete="off" autocapitalize="off" class="${d?(Q.p===Q.a?'ok':'ng'):''}" ${d?'disabled':''} value="${esc(Q.t||'')}"><button class="go" ${d?'hidden':''}>答え合わせ</button></form>`:`<div class="ch">${Q.c.map((c,i)=>`<button data-a="${i}" ${d?'disabled':''} class="${th?'t ':''}${d?(c.i===Q.a?'ok':c.i===Q.p?'ng':''):''}">${c.sci||(Q.k==='属'&&typeof c.i==='string')?`<i>${esc(c.t)}</i>`:esc(c.t)}${d?`<small>${esc(c.s)}${c.i===Q.a?'（正解）':c.i===Q.p?'（選んだ答え）':''}</small>`:''}</button>`).join('')}</div>`);
 if(Q.photo)showPic($('qp'),M.get(Q.photo),d,'問題の写真');
 if($('qb')){const t=M.get(Q.b);photo(t).then(x=>{const f=$('qb');if(!x||!f)return;const i=new Image;i.alt=(t.wiki_group?t.wiki+'の仲間':short(t))+'の写真';i.src=x.src;f.firstChild.replaceChildren(i);f.lastChild.innerHTML=credit(x,t)}).catch(()=>{})}
@@ -251,10 +270,11 @@ const prep=async q=>{if(!q)return q;q.bp=q.th=0;if(!online)return q;
 if(!q.in&&q.c.every(c=>c.r!=null&&!/^L\d/.test(c.i))){for(const c of q.c)if(c.r===q.b){const o=M.get(c.r),l=LVI[q.k],s=(l||q.k==='科')&&SP.filter(t=>t.id!==o.id&&t.note&&!t.rare&&(l?t.cls[l]===o.cls[l]:t.parent===o.parent));if(!s||!s.length)break;const j=s.filter(t=>t.jp),n=rnd(j.length?j:s);c.r=n.id;if(/^例: /.test(c.s))c.s='例: '+short(n)}
 const w=q.c.map(c=>M.get(c.r).wiki);if(!q.c.some(c=>c.r===q.b)&&new Set(w).size===w.length)q.th=1}
 if(q.b&&!q.photo){const x=await Promise.race([photo(M.get(q.b)).catch(()=>null),new Promise(k=>setTimeout(k,2500,null))]);if(x)q.bp=1}return q};
-const setKey=()=>JSON.stringify([$('scope').value,$('tier').value,$('kind').value,log.amul,log.mul]);
+if(log.sc==='pick'&&SEL.size)$('scope').value='pick';
+const setKey=()=>JSON.stringify([$('scope').value,$('tier').value,$('kind').value,$('scope').value==='pick'?log.pick:0]);
 // 次の問題を作る。写真の読み込みもここで待つ
 const build=async()=>{const v=$('scope').value,kind=$('kind').value;if(v==='review'){const d=dueList();const R=await prep(d.length?structuredClone(d[Math.random()*d.length|0].q):null);if(R)R.c=mixup(R.c);return R}
-const ti=+$('tier').value,pool=poolOf(v,ti);const o={pool,tiers:!ti,common:v==='0'&&ti!==1,from:TF[ti]&&ti!==1?TF[ti]:null,kind,even:v!=='0',area:v==='0'?Object.fromEntries(Z.areas.map(k=>[k,LVM[log.amul[k]??2]])):null,mul:Object.fromEntries(Object.keys(KN).map(k=>[k,LVM[log.mul[k]??2]]))};
+const ti=+$('tier').value,pool=poolOf(v,ti);const o={pool,tiers:!ti,common:v==='0'&&ti!==1,from:TF[ti]&&ti!==1?TF[ti]:null,kind,even:v!=='0'};
 let q=null;for(let i=0;i<4;i++){q=Z.make({...o,photo:online||kind==='写真'});if(!q?.photo)break;const x=await photo(M.get(q.photo)).then(x=>{fails=0;return x}).catch(()=>{if(++fails>=4){online=false;setTimeout(()=>{online=HOST;fails=0},3e4)}return null});if(x)break;q=null}
 if(!q&&kind!=='写真')q=Z.make({...o,photo:false});return prep(q)};
 // 答えたら次の問題を先に作っておく。設定が変わったら捨てる
@@ -265,17 +285,15 @@ Q=q;paint();shown=performance.now();const y=$('quiz').getBoundingClientRect().to
 const done=p=>{Q.p=p;const ok=p===Q.a,y=log.by[Q.k]??=[0,0];log.n++;y[0]++;if(ok){log.ok++;y[1]++;if(log.bad[Q.f]&&--log.bad[Q.f]<=0)delete log.bad[Q.f]}else if(Q.f!=null)log.bad[Q.f]=(log.bad[Q.f]||0)+1;remember(Q,ok);save();paint();stat();$('next').focus({preventScroll:true});setTimeout(prefetch,60)};
 $('quiz').onsubmit=e=>{e.preventDefault();const v=$('wi').value;if(!v.trim()||Q.p!==undefined)return;Q.t=v;done(Z.judge(Q,v)?Q.a:0)};
 $('quiz').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||!Q||Q.p!==undefined||performance.now()-shown<600)return;done(Q.c[+b.dataset.a].i)};
-$('why').onclick=e=>{if(e.target.id==='next')next()};$('scope').onchange=$('kind').onchange=$('tier').onchange=next;$('pho').value=log.pho??='1';$('pho').onchange=e=>{log.pho=e.target.value;save();paint()};
-$('amul').onchange=e=>{log.amul[e.target.dataset.k]=+e.target.value;save()};
-$('mul').onchange=e=>{log.mul[e.target.dataset.k]=+e.target.value;save()};
+$('why').onclick=e=>{if(e.target.id==='next')next()};$('kind').onchange=next;$('tier').onchange=()=>{pksum();next()};$('scope').onchange=()=>{log.sc=$('scope').value;save();pkshow(1);next()};$('pho').value=log.pho??='1';$('pho').onchange=e=>{log.pho=e.target.value;save();paint()};
 // 模擬試験。途中で閉じても続きからできる
 let EX=null;try{EX=JSON.parse(localStorage.getItem('bunrui-exam'))}catch{}
 const exSave=()=>{try{EX?localStorage.setItem('bunrui-exam',JSON.stringify(EX)):localStorage.removeItem('bunrui-exam')}catch{}};
 const exNames={共通問題:'共通問題',ほか:'貝などのそのほかの動物'},fieldOf=q=>q.k==='共通'?'共通問題':q.ar,right=(q,p)=>q.in?Z.judge(q,p||''):p===q.a;
 const exNew=n=>{const c=mixup(Array.from({length:n},(_,i)=>i<Math.round(n*.2)));EX={n,plan:c,i:0,qs:[],an:Array(n).fill(null),end:Date.now()+n*72e3,done:0};exQ(0);exSave();exShow()};
-const exQ=i=>{while(EX.qs.length<=i){const c=EX.plan[EX.qs.length];let q=null;for(let t=0;t<8&&!q;t++){q=Z.make({pool:poolOf(0,0),kind:c?'共通':'mix',tiers:1,photo:false,area:null,mul:{}});if(q&&EX.qs.some(x=>x.q===q.q))q=null}if(!q)q=Z.make({pool:poolOf(0,0),kind:'科',tiers:1});EX.qs.push(q)}return EX.qs[i]};
+const exQ=i=>{while(EX.qs.length<=i){const c=EX.plan[EX.qs.length];let q=null;for(let t=0;t<8&&!q;t++){q=Z.make({pool:poolOf(0,0),kind:c?'共通':'mix',tiers:1,photo:false});if(q&&EX.qs.some(x=>x.q===q.q))q=null}if(!q)q=Z.make({pool:poolOf(0,0),kind:'科',tiers:1});EX.qs.push(q)}return EX.qs[i]};
 const left=()=>Math.max(0,EX.end-Date.now()),mmss=t=>`${Math.floor(t/6e4)}:${String(Math.floor(t/1e3)%60).padStart(2,'0')}`;
-const exMode=on=>{for(const e of[document.querySelector('.bar'),document.querySelector('.mul'),$('quiz'),$('why'),$('weak')])e.hidden=on};
+const exMode=on=>{for(const e of[document.querySelector('.bar'),$('quiz'),$('why'),$('weak')])e.hidden=on;$('pkbox').hidden=on||$('scope').value!=='pick'};
 const exShow=()=>{if(!EX){exMode(false);$('ex').innerHTML=`<details class="mul"><summary>模擬試験をする</summary><p class="lead">時間を計って解き、最後にまとめて採点します。本番の試験時間は120分ですが、問題数は公開されていないので、ここの問題数は目安です。写真の問題は出ません。</p><p class="ln2">${[[25,30],[50,60],[100,120]].map(([n,m])=>`<button class="go" data-ex="${n}">${n}問・${m}分</button>`).join(' ')}</p></details>`;return}
 exMode(true);if(EX.done)return exResult();const i=EX.i,q=exQ(i),a=EX.an[i];
 $('ex').innerHTML=`<div class="exh"><b>${i+1} / ${EX.n}</b><span id="exT">残り ${mmss(left())}</span></div><p class="kd">${esc(fieldOf(q))}</p><p class="q">${esc(q.q)}</p>${q.in?`<div class="wf"><input id="exi" aria-label="科名" placeholder="例: 〇〇科" autocomplete="off" value="${esc(a||'')}"></div>`:`<div class="ch">${q.c.map((c,k)=>`<button data-xa="${k}" aria-pressed="${a===c.i}">${c.sci||(q.k==='属'&&typeof c.i==='string')?`<i>${esc(c.t)}</i>`:esc(c.t)}</button>`).join('')}</div>`}<p class="ln2"><button class="alt" data-xm="-1" ${i?'':'disabled'}>前へ</button> <button class="go" data-xm="1">${i===EX.n-1?'採点する':'次へ'}</button></p><p class="ln2"><button class="lk" data-xe="1">ここまでで採点する</button></p>`};
@@ -286,11 +304,11 @@ $('ex').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(
 if(d.xa!=null)EX.an[EX.i]=EX.qs[EX.i].c[+d.xa].i;else if(d.xe)return exFinish();else if(d.xm){const j=EX.i+ +d.xm;if(j>=EX.n)return exFinish();EX.i=Math.max(0,j)}exSave();exShow();if(d.xm)$('ex').scrollIntoView()};
 setInterval(()=>{if(!EX||EX.done)return;const t=$('exT');if(t)t.textContent='残り '+mmss(left());if(!left())exFinish()},1000);
 if(EX&&!(EX.qs&&EX.qs.every(q=>q&&q.c.every(c=>c.r==null||M.has(c.r)))))EX=null;exShow();
-next();stat();
+pkshow();next();stat();
 const route=()=>{const h=location.hash.slice(1),v=['law','compare','quiz','data'].includes(h)?h:'tree';for(const x of['tree','law','compare','quiz','data']){$('v-'+x).hidden=x!==v;document.querySelector(`nav a[href="#${x}"]`).toggleAttribute('aria-current',x===v)}if(v==='tree')show(M.get(+h.slice(2))||null)};
 addEventListener('hashchange',route);route();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({c:[...CS],s:$('scope').value,r:$('tier').value,k:$('kind').value,Q}));
-const d=hot?.data;if(d&&d.c){d.c.forEach((v,i)=>setC(i,M.has(+v)?+v:0));cmp();$('scope').value=d.s;$('tier').value=d.r||'0';$('kind').value=d.k;if(d.Q&&d.Q.e&&(d.Q.f==null||M.has(d.Q.f))){turn++;Q=d.Q;paint()}}
+const d=hot?.data;if(d&&d.c){d.c.forEach((v,i)=>setC(i,M.has(+v)?+v:0));cmp();$('scope').value=[...$('scope').options].some(o=>o.value===d.s)?d.s:'0';pkshow();$('tier').value=d.r||'0';$('kind').value=d.k;if(d.Q&&d.Q.e&&(d.Q.f==null||M.has(d.Q.f))){turn++;Q=d.Q;paint()}}
 };
 Promise.all([...['taxa.json','ranks.json','traits.json','laws.json','study.json'].map(u=>fetch(u+V).then(r=>{if(!r.ok)throw 0;return r.json()})),engine]).then(start).catch(e=>{console.error(e);$('now').innerHTML='<p>データを読み込めませんでした。ページを開き直してください。</p>'});
 }
