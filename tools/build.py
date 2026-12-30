@@ -312,7 +312,7 @@ for x in S:
     k = (x['sci'], x['ja'])
     if k not in MAM or k in done: continue
     show, use, old = MAM[k]; done.add(k); x.setdefault('wiki', short(x['ja'])) if show != x['ja'] else None; x['ja'] = show
-    if use: x['alt'] = [x['sci']] + [a for a in x['alt'] if a != use]; x['sci'] = use
+    if use: x['alt'] = [x['sci']] + [a for a in x['alt'] if a != use]; x['sci'] = use; x['cls'][5] = use.split()[0]
     if old and old not in x['alt']: x['alt'].append(old)
     x['checked'] = '世界哺乳類標準和名リスト 2021年度版（日本哺乳類学会）'
 if set(MAM) - done: sys.exit(f'mammal.psv の相手がない {set(MAM) - done}')
