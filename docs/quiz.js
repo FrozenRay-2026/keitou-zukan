@@ -7,7 +7,7 @@ const LV = { 門: 1, 綱: 2, 目: 3, 科: 4, 属: 5 };
 const AREA = { 哺乳類: 10, 鳥類: 11, '爬虫類・両生類': 10, 魚類: 8.5, 昆虫類: 19, '昆虫以外の節足動物': 8, ほか: 9, 植物: 0 };
 // 問題の種類の重み
 // 写真は、Wikipediaに接続できるときだけ出す（受験者の記録では100問中10問ほどが写真問題）
-const CAT = { 写真: 11, 門: 6, 綱: 6, 目: 14, 科: 28, 属: 10, 学名: 5, 近縁: 6, 生態: 20, 特徴: 10, 記述: 6, 法令: 6, 識別: 14, 分布: 10, 共通: 22 };
+const CAT = { 写真: 11, 門: 6, 綱: 6, 目: 14, 科: 28, 属: 10, 学名: 5, 近縁: 6, 生態: 20, 特徴: 10, 記述: 6, 法令: 6, 識別: 14, 分布: 10, 共通: 34 };
 // 種の範囲を「おまかせ」にしたときの割合。試験には国内と世界の両方が出るので、国内を中心に世界も混ぜる
 const TIER = { 法令種: .25, 国内: .5, 世界: .25 };
 // その階級を問う意味があるか（鳥に「何綱？」と聞いても簡単すぎる）
@@ -177,7 +177,9 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
     if (b.rl === 'CR+EN') return;
     return { b: b.id, q: `${b.ja}の、環境省レッドリストのカテゴリーは？`, a: b.rl, c: Object.keys(RLN).map(k => ({ i: k, r: b.id, t: RLN[k], s: '' })), f: b.parent, w: .5, ref, e };
   };
-  const general = () => { const l = COM.filter(c => !recent.includes(c.q)); const c = rnd(l.length ? l : COM); return c && { q: c.q, a: 0, c: mix([c.a, ...c.n].map((t, i) => ({ i, t, s: '' }))), f: null, w: 1, e: c.e, ref: c.ref, k: '共通', g: c.g, ar: '共通問題' } };
+  // 共通問題は、先に分野を選ぶ。2級動物でも植物、藻類、菌類が出るので、合わせて3分の1ほどにする（割合は受験者の記録からの目安）
+  const CG = { 植物: 20, 藻類と原生生物: 8, 菌類: 5, 地質年代とバイオーム: 6, 形態: 13, 生態と進化: 13, 分類の基本: 11, 学名: 10, 標本とタイプ: 10, 法律と保全: 8, 大分類: 10 };
+  const general = () => { const l = COM.filter(c => !recent.includes(c.q)), gs = [...new Set((l.length ? l : COM).map(c => c.g))], g = pick(gs, x => CG[x] || 5), c = rnd((l.length ? l : COM).filter(c => c.g === g)); return c && { q: c.q, a: 0, c: mix([c.a, ...c.n].map((t, i) => ({ i, t, s: '' }))), f: null, w: 1, e: c.e, ref: c.ref, k: '共通', g: c.g, ar: '共通問題' } };
   const tier = t => lawQ(t) ? '法令種' : t.jp ? '国内' : '世界', TW = new Map();
   // 「おまかせ」の種の重み: 分類群ごとに、法令種・国内・世界の割合をTIERに近づける
   const tierW = pool => { if (!TW.has(pool)) { const n = {}; for (const t of pool) { const a = area.get(t.id) + tier(t); n[a] = (n[a] || 0) + 1 } TW.set(pool, new Map(pool.map(t => [t.id, TIER[tier(t)] * 200 / n[area.get(t.id) + tier(t)]]))) } return TW.get(pool) };
