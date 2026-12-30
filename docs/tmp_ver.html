@@ -3,11 +3,14 @@
 <script>
 // 保守用。説明文の語が、日本語版Wikipediaの記事の近い文の中にあるかを調べる
 const P=new URLSearchParams(location.search),A=+(P.get('a')||0),B=+(P.get('b')||1e9),MODE=P.get('m')||'ng',W=+(P.get('w')||110);
-const STOP=/^(仲間|大型|小型|中型|種|属|科|目|日本|海|川|魚|鳥|虫|体|多|見|食|持|出|入|名|所|他|物|生|一|部分|種類|動物|昆虫|貝|特徴|代表|代表的|目立|細長|大|小|中|者|有名|近縁|知|似|呼|使|前|後|上|下|時|年|間|数)$/;
+const STOP=/^(仲間|大型|小型|中型|種|属|科|目|日本|海|川|魚|鳥|虫|体|多|見|食|持|出|入|名|所|他|物|生|一|部分|種類|動物|昆虫|貝|特徴|代表|代表的|目立|細長|大|小|中|者|有名|近縁|知|似|呼|使|前|後|上|下|時|年|間|数|類|力|根|級|止|強|弱|美|丸|暮|以南|以北|時期|甲色|全身|人|先|姿|運|歩|育|群|色|形|様|地|元|付|呼ばれ|暗|明|太|細|長|短|高|低|深|浅|広|狭|集|隠|泳|飛|走|鳴|住|中心|各地|地方|周辺|場所|環境|存在|固有|亜種|別種|最大|最小|代表的|身近|普通|目印|見分|相手|名前|由来|区別|以外|両方|同|違|新|古|濃|淡|並|張|分|開|閉|立|落|水|海岸|海水|川底|全体|部|本|つ)$/;
 const clean=s=>{s=s.replace(/<!--[\s\S]*?-->/g,'').replace(/<ref[^>]*\/>/g,'').replace(/<ref[\s\S]*?<\/ref>/g,'');for(let k=0;k<6;k++)s=s.replace(/\{\{(?:仮リンク|ruby|読み仮名)\|([^|{}]*)[^{}]*\}\}/gi,'$1').replace(/\{\{(?:convert|Convert)\|([^|{}]*)\|([^|{}]*)[^{}]*\}\}/g,'$1$2').replace(/\{\{[^{}]*\}\}/g,'');return s.replace(/\{\|[\s\S]*?\|\}/g,'').replace(/\[\[(?:ファイル|File|画像|Image|Category|カテゴリ):[^\[\]]*(?:\[\[[^\]]*\]\][^\[\]]*)*\]\]/gi,'').replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g,'$1').replace(/\[\[|\]\]|'''?|<[^>]+>|&nbsp;/g,'').replace(/\[https?:\S+ ?([^\]]*)\]/g,'$1')};
 const hw=s=>s.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/センチメートル|センチ|㎝/g,'cm').replace(/ミリメートル|ミリ|㎜/g,'mm').replace(/キログラム|キロ/g,'kg').replace(/メートル/g,'m').replace(/翅|羽根|羽/g,'翅').replace(/脚|肢|足/g,'脚').replace(/茶色|茶褐色/g,'褐色').replace(/鰭/g,'ひれ').replace(/鱗/g,'うろこ').replace(/嘴/g,'くちばし').replace(/棘/g,'とげ').replace(/鰓/g,'えら').replace(/巣穴/g,'巣穴').replace(/橙色?|オレンジ色?/g,'橙').replace(/斑紋|斑点|模様|紋/g,'斑').replace(/棲|住|生息/g,'すむ');
 const words=c=>[...new Set((hw(c).match(/[一-龥々]+|[ァ-ヴー]{2,}|\d+(?:cm|mm|kg|m)?|ひれ|うろこ|くちばし|とげ|えら/g)||[]).flatMap(w=>/^[一-龥々]{3,}$/.test(w)?w.match(/.{1,2}/g):[w]).filter(w=>!STOP.test(w)))];
 const has=(s,w)=>s.includes(w)||(/^[一-龥々]{2}$/.test(w)&&(/色$/.test(w)?s.includes(w[0]):s.includes(w[0])&&s.includes(w[1])));
+// 語をいちばん多く含む2文の、語のまわりだけを切り出す。1文目の「〜の一種」は使わない
+const ctx=(S,H,w)=>{const df=w.map(y=>H.filter(h=>has(h,y)).length||1),L=S.map((s,i)=>[w.reduce((a,y,k)=>a+(has(H[i],y)?1/df[k]+.3:0),0)-(/^=|分類され|の[一1]種$|に属する/.test(s)?1:0)-H[i].length/900+(/体長|全長|体色|背面|前翅|特徴|色/.test(s)?.25:0),i]).sort((a,b)=>b[0]-a[0]).slice(0,2).sort((a,b)=>a[1]-b[1]);
+return L.map(([,i])=>{const h=H[i],p=Math.min(...w.map(y=>h.indexOf(y)).filter(x=>x>=0),1e9),a=p>1e8?0:Math.max(0,p-20);return h.slice(a,a+W/2)}).join('…')};
 (async()=>{const R=await(await fetch('taxa.json')).json(),T=R.filter(t=>t.note&&(P.get('g')?t.rank!=='種':t.rank==='種')).slice(A,B),sh=t=>t.ja.replace(/（.*/,'').replace(/ .*/,'');
 const m=document.getElementById('m'),Q=t=>t.wiki_group?sh(t):t.wiki||sh(t);let bad=0;const txt=new Map();
 const names=[...new Set(T.map(Q))];
@@ -17,11 +20,11 @@ for(let i=0;i<names.length;i+=25){await get(names.slice(i,i+25));m.textContent=`
 const F=[],O=[];let ok=0,none=0;
 for(const t of T){const x=txt.get(Q(t));if(!x){F.push(2);none++;if(MODE==='none')O.push(`${t.ja}|${t.note}`);continue}
 const S=clean(x[0]).split(/[。\n]/).map(s=>s.trim()).filter(s=>s.length>3),H=S.map(hw);
-const cl=t.note.split(/。/).filter(c=>c.trim()),miss=[];
+const cl=t.note.split(/。/).filter(c=>c.trim()),miss=[];let near=0;
 for(const c of cl){const w=words(c);if(!w.length)continue;let b=-1,bi=0;for(let i=0;i<S.length;i++){const v=H[i]+(H[i+1]||''),s=w.filter(y=>has(v,y)).length-(v.length>600?.5:0);if(s>b){b=s;bi=i}}
 const all=H.join(''),mw=w.filter(y=>!has(all,y)),far=w.filter(y=>!has(H[bi]+(H[bi+1]||''),y));
-if(mw.length||far.length>w.length*.34)miss.push([c,mw,S[bi]||'',far])}
-if(!miss.length){F.push(1);ok++;if(MODE==='ok')O.push(`${t.ja}|${t.note}`)}else{F.push(0);if(MODE==='ng')O.push(`■${t.ja}${x[1]?'→'+x[1]:''}|${miss.map(z=>z[0]+'〔'+z[1].join(',')+'〕').join('／')}\n  ${[...new Set(miss.map(z=>z[2].slice(0,W)))].join('／')}`)}}
-const c=document.getElementById('c').getContext('2d');F.forEach((v,i)=>{c.fillStyle=['#f00','#0f0','#00f'][v];c.fillRect(i%120*4,(i/120|0)*4,4,4)});
+if(mw.length)miss.push([c,mw,ctx(S,H,w),far]);else if(far.length>w.length*.34)near=1}
+if(!miss.length){F.push(near?3:1);ok++;if(MODE==='ok')O.push(`${t.ja}|${t.note}`)}else{F.push(0);if(MODE==='ng')O.push(`■${t.ja}${x[1]?'→'+x[1]:''}|${miss.map(z=>z[0]+'〔'+z[1].join(',')+'〕').join('／')}\n  ${[...new Set(miss.map(z=>z[2]))].join('／').slice(0,W)}`)}}
+const c=document.getElementById('c').getContext('2d');F.forEach((v,i)=>{c.fillStyle=['#f00','#0f0','#00f','#ff0'][v];c.fillRect(i%120*4,(i/120|0)*4,4,4)});
 m.textContent=`完了 ${T.length}件 語がそろう${ok} 確認が必要${T.length-ok-none} 記事なし${none} 失敗${bad} 文字${O.join('\n').length}`;document.getElementById('r').textContent=O.join('\n')})();
 </script>
