@@ -229,14 +229,15 @@ for x in S:
         if not r or n in SKIP or n in GS: continue
         G[i] = dict(id=i, sci=n, ja=RJ[n][0] if n in RJ else n + '（和名未確認）', rank=r, note='', **({} if n in RJ else {'nameless': 1})); lin[i] = [y[0] for y in path(i)]; GS[n] = i
 # NCBIに目がない科に、公的なリストの目を当てる。種の分類(cls)は変えず、表示と樹にだけ使う
-OD = {}
+OD, GONE, OLD = {}, set(), dict(rows('fish_old_orders.psv'))
 for f, n, j, c in rows('orders.psv'):
     if f not in GS: bad.append(('orders', f)); continue
     fi = GS[f]
-    if c == 'R':  # NCBIの目を公的なリストの目で置き換える（種の分類も変える）
+    if c in 'RF':  # NCBIの目を別の資料の目で置き換える（種の分類も変える）
+        if c == 'F': G[fi]['oh'] = next((G[i]['ja'] for i in lin[fi] if i in G and G[i]['rank'] == '目'), '未定')
         for x in S + [G[fi]]:
             if fi in lin[x['id']]: x['ord'] = n
-        RP = {i for i in lin[fi] if i in G and G[i]['rank'] == '目'}
+        RP = {i for i in lin[fi] if i in G and G[i]['rank'] == '目'}; GONE |= RP
         for x in list(G.values()) + S:
             if fi in lin.get(x['id'], []): lin[x['id']] = [i for i in lin[x['id']] if i not in RP]
     else: G[fi]['od'] = [j, n, c]
@@ -248,6 +249,15 @@ for f, n, j, c in rows('orders.psv'):
         L = lin.get(x['id'], [])
         if fi in L and o not in L: k = L.index(fi) + 1; lin[x['id']] = L[:k] + [o] + L[k:]
     lin.setdefault(o, [o] + lin[fi][lin[fi].index(o) + 1:])
+for i in GONE:  # 科がなくなった目の節を消す
+    if not any(i in lin[x['id']] for x in S): GS.pop(G[i]['sci'], None); del G[i]
+# 魚の目の移り変わり: 図鑑で使われてきた目 → NCBIの目 → いまの目
+for x in G.values():
+    if x['rank'] != '科' or not any(n in GS and GS[n] in lin[x['id']] for n in ('Vertebrata',)): continue
+    o = next((G[i]['ja'] for i in lin[x['id']][1:] if i in G and G[i]['rank'] == '目'), '')
+    h = [OLD.get(x['sci'], ''), x.pop('oh', o), o]
+    if h[0] or h[1] != h[2]: x['oh'] = [y.split('（')[0] for y in h]
+    if 'oh' in x and len(set(filter(None, x['oh']))) < 2: del x['oh']
 out = list(G.values()) + S
 for x in out: x['parent'] = next((i for i in lin[x['id']][1:] if i in G), None)
 for x in G.values():

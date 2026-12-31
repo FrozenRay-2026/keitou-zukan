@@ -19,11 +19,11 @@ class T(unittest.TestCase):
             self.assertTrue(x.get('jp'), x['ja'])
 
     def test_order_filled(self):
-        """NCBIに目がない種も、補った目を持つ。目が本当に決まっていないのは7種だけ"""
+        """NCBIに目がない種も、補った目を持つ。目が補えていないのは魚以外の6種だけ"""
         import json, pathlib
         T = json.loads((pathlib.Path(__file__).parents[1]/'docs/taxa.json').read_text('utf8')); M = {t['id']: t for t in T}
         left = [t['ja'] for t in T if t['rank'] == '種' and not t['cls'][3] and not M[t['parent']].get('od')]
-        self.assertEqual(sorted(left), sorted(['ウチワザメ', 'ナミコムカデ', 'トゲカワムシ', 'ホウキムシ', 'ギボシムシ', 'チンウズムシ', 'ニハイチュウ']))
+        self.assertEqual(sorted(left), sorted(['ナミコムカデ', 'トゲカワムシ', 'ホウキムシ', 'ギボシムシ', 'チンウズムシ', 'ニハイチュウ']))
         m = next(t for t in T if t.get('sci') == 'Radix auricularia'); f = M[m['parent']]
         self.assertEqual((f['od'][0], M[f['parent']]['ja']), ('モノアラガイ目', 'モノアラガイ目'))
 
@@ -35,6 +35,16 @@ class T(unittest.TestCase):
             if l[0] == '#': continue
             n, f, _ = l.split('|'); self.assertEqual(T[n].get('pic'), f or '-'); self.assertEqual(bool(T[n].get('np')), not f)
         self.assertEqual(T['オオタニシ']['cls'][3], 'Viviparida')
+
+    def test_fish_orders(self):
+        """魚は全種に目がある。目の移り変わりが科についている"""
+        import json, pathlib
+        T = json.loads((pathlib.Path(__file__).parents[1]/'docs/taxa.json').read_text('utf8')); M = {t['id']: t for t in T}
+        F = [t for t in T if t['rank'] == '種' and t['cls'][2] in ('Actinopterygii', 'Chondrichthyes', 'Hyperoartia', 'Myxini')]
+        self.assertGreater(len(F), 1300); self.assertEqual([t['ja'] for t in F if not t['cls'][3]], [])
+        f = {t['sci']: t for t in T if t['rank'] == '科'}
+        self.assertEqual(f['Pomacentridae']['oh'], ['スズキ目', '未定', 'ギンポ目']); self.assertEqual(f['Chaetodontidae']['oh'][1:], ['チョウチョウウオ目', 'ニザダイ目'])
+        self.assertEqual({t['cls'][3] for t in F} - {t['sci'] for t in T if t['rank'] == '目'}, set())
 
     def test_order_nodes(self):
         """種の分類に書かれた目は、必ず樹の節にもある"""

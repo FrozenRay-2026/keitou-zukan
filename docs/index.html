@@ -100,7 +100,7 @@ pre{overflow-x:auto;background:var(--deep);color:#f3faec;padding:16px;border-rad
 <script>
 {
 // 版の印。ブラウザに残った古いファイルと新しいページが混ざるのを防ぐ（tools/stamp.py が書き換える）
-const V=location.hostname.endsWith('github.io')?'?v=07f1b889':'';
+const V=location.hostname.endsWith('github.io')?'?v=bb543620':'';
 const engine=new Promise((ok,ng)=>{const e=document.createElement('script');e.src='quiz.js'+V;e.onload=()=>ok();e.onerror=ng;document.head.append(e)});
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),rnd=a=>a[Math.random()*a.length|0];
 const mixup=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -122,8 +122,10 @@ const tags=t=>isSp(t)?`${t.law?t.law.map(x=>`<span class="tg l">${esc(LAW[x[0]].
 for(const t of T)if(t.kids.length&&isSp(t.kids[0]))t.kids.sort((a,b)=>(b.jp||0)-(a.jp||0)||!!b.note-!!a.note);
 const gk=t=>t.kids.filter(k=>!isSp(k));
 const RK=['界','門','綱','目','科','属'];
+// 魚の科の、目の移り変わり
+const hist=t=>{const f=t.rank==='科'?t:M.get(t.parent),h=f?.oh;return h?'目の移り変わり: '+(h[0]?h[0]+'（図鑑で長く使われた分け方。国土交通省のリストは今もこれ）→ ':'')+(h[1]===h[2]?h[2]+'（いまの分類）':h[1]+'（NCBI）→ '+h[2]+'（Catalog of Fishes）'):''};
 const table=t=>{if(!t.cls)return'';const row=(k,ja,sci,id,n)=>`<tr><th scope="row">${k}</th><td>${id?`<button data-go="${id}">${esc(ja)}</button>`:esc(ja)}${sci?` <i>${esc(sci)}</i>`:''}${n?`<small>${esc(n)}</small>`:''}</td></tr>`;
-return `<table class="rk"><tbody>${t.cls.map((s,i)=>{if(!s){const o=i===3&&M.get(t.parent).od;const pp=M.get(M.get(t.parent).parent);return o?row('目',o[0],o[1],pp&&pp.rank==='目'?pp.id:0,o[0][0]==='旧'?'いまの分類では目が決まっていない。以前はスズキ目とされた':(o[2]==='K'?'国土交通省のリストの目。':'一般的な分類の目。')+'NCBIには目がない'):row(RK[i],'定説なし（NCBIに該当する階級がない）')}const n=NAME.get(s),rn=RN[s];return i===5?row('属',STUDY.gen[s]||'',s):i===4?row('科',short(M.get(t.parent)),s,t.parent):row(RK[i],rn?rn[0]:s,s,n&&n!==t&&n.sci!=='Bacteria'?n.id:0,rn?.[1])}).join('')}${row(t.rank,t.ja,t.sci)}</tbody></table>`};
+return `<table class="rk"><tbody>${t.cls.map((s,i)=>{if(!s){const o=i===3&&M.get(t.parent)?.od;const pp=M.get(M.get(t.parent).parent);return o?row('目',o[0],o[1],pp&&pp.rank==='目'?pp.id:0,(o[2]==='K'?'国土交通省のリストの目。':'一般的な分類の目。')+'NCBIには目がない'):row(RK[i],'定説なし（NCBIに該当する階級がない）')}const n=NAME.get(s),rn=RN[s];return i===5?row('属',STUDY.gen[s]||'',s):i===4?row('科',short(M.get(t.parent)),s,t.parent):row(RK[i],rn?rn[0]:s,s,n&&n!==t&&n.sci!=='Bacteria'?n.id:0,i===3&&hist(t)||rn?.[1])}).join('')}${row(t.rank,t.ja,t.sci)}</tbody></table>`};
 const wiki=t=>'https://ja.wikipedia.org/w/index.php?title=Special:Search&go=Go&search='+encodeURIComponent(t.wiki); // 同じ名前の記事があれば直接開く
 const find=t=>'https://www.google.com/search?hl=ja&q='+encodeURIComponent(short(t)+' '+t.sci+' 図鑑 特徴 生態');
 const read=t=>isSp(t)?`<div class="read"><a href="${wiki(t)}" target="_blank" rel="noopener">${t.wiki_group?`解説を読む（仲間の「${esc(t.wiki)}」の記事）`:'解説を読む（Wikipedia）'}</a><a href="${find(t)}" target="_blank" rel="noopener">ほかの図鑑サイトを探す</a></div>`:'';
@@ -141,10 +143,13 @@ const fromEn=async t=>{const N=[t.sci,...(t.alt||[])].filter(n=>/^[A-Z][a-z]+ [a
 for(const n of N){const d=(r.redirects||[]).find(x=>x.from===n),h=d?d.to:n,p=(r.pages||[]).find(x=>x.title===h);if(d?.tofragment||(d&&(h===n.split(' ')[0]||/^List of|\(genus\)/.test(h))))continue;if(usable(p))return{p,l:'en',en:h}}return null};
 // 記事の先頭が料理などの写真の種は、選んでおいたCommonsの写真を使う
 const fromPic=async t=>{if(t.pic==='-')return null;const i=(await wp('ja','prop=imageinfo&iiprop=url&iiurlwidth=640&titles='+encodeURIComponent('File:'+t.pic))).pages?.[0]?.imageinfo?.[0];const p=i&&{thumbnail:{source:i.thumburl},pageimage:t.pic};return usable(p)?{p,l:'ja'}:null};
-const photo=t=>{if(!PIC.has(t.id))PIC.set(t.id,(async()=>{let err=0;const run=f=>f(t).catch(()=>{err=1;return null});let g=null;for(const f of t.pic?[fromPic]:t.wiki_group?[fromEn,fromJa]:[fromJa,fromEn])if(g=await run(f))break;if(!g){if(err)throw 0;return null}
+// どちらのWikipediaにもない種は、iNaturalistの写真（CCライセンスのもの）を学名で探す
+const fromInat=async t=>{const N=[t.sci,...(t.alt||[])].filter(n=>/^[A-Z][a-z]+ [a-z-]+/.test(n)).slice(0,3);let e=0;for(const n of N){const r=await fetch('https://api.inaturalist.org/v1/taxa?rank=species,subspecies&per_page=5&q='+encodeURIComponent(n)).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>(e=1,null)),x=r?.results?.find(x=>x.name===n||x.matched_term===n),p=x?.default_photo;
+if(p&&/^(cc|pd)/.test(p.license_code||'')&&/^https:\/\/inaturalist-open-data\.s3\.amazonaws\.com\//.test(p.medium_url||''))return{src:p.medium_url,inat:1,by:p.attribution_name||'',lic:p.license_code==='cc0'?'CC0':p.license_code.toUpperCase().replace('CC-','CC '),page:'https://www.inaturalist.org/photos/'+p.id}}if(e)throw 0;return null};
+const photo=t=>{if(!PIC.has(t.id))PIC.set(t.id,(async()=>{let err=0;const run=f=>f(t).catch(()=>{err=1;return null});let g=null;for(const f of t.pic?[fromPic]:t.wiki_group?[fromEn,fromJa]:[fromJa,fromEn])if(g=await run(f))break;if(!g){const i=await run(fromInat);if(i)return i;if(err)throw 0;return null}
 const{p,l}=g,f=(await wp(l,'prop=imageinfo&iiprop=extmetadata|url&iiextmetadatafilter=Artist|LicenseShortName|LicenseUrl&titles='+encodeURIComponent('File:'+p.pageimage)).catch(()=>({}))).pages?.[0],o=f?.imageinfo?.[0]||{},m=o.extmetadata||{};
 return{src:p.thumbnail.source,group:g.group,en:g.en,by:plainText(m.Artist?.value).slice(0,80),lic:plainText(m.LicenseShortName?.value),page:/^https:\/\/(commons\.wikimedia|en\.wikipedia|ja\.wikipedia)\.org\//.test(o.descriptionurl||'')?o.descriptionurl:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(p.pageimage)}})().catch(e=>{PIC.delete(t.id);throw e}));return PIC.get(t.id)};
-const credit=(x,t)=>`${x.group?`「${esc(t.wiki)}」の記事の写真（この種とは限りません）。`:x.en?`英語版Wikipedia「${esc(x.en)}」の写真。`:''}写真: ${esc(x.by||'作者は右のページに記載')}${x.lic?' / '+esc(x.lic):''} <a href="${esc(x.page)}" target="_blank" rel="noopener">出典とライセンス</a>`;
+const credit=(x,t)=>`${x.inat?'iNaturalistの写真。':x.group?`「${esc(t.wiki)}」の記事の写真（この種とは限りません）。`:x.en?`英語版Wikipedia「${esc(x.en)}」の写真。`:''}写真: ${esc(x.by||'作者は右のページに記載')}${x.lic?' / '+esc(x.lic):''} <a href="${esc(x.page)}" target="_blank" rel="noopener">出典とライセンス</a>`;
 const showPic=(box,t,cap,alt)=>photo(t).then(x=>{if(!x||!box.isConnected)return false;return new Promise(ok=>{const i=new Image;i.alt=alt;i.onload=()=>{if(box.isConnected){box.replaceChildren(i);const c=document.createElement('figcaption');c.innerHTML=cap?credit(x,t):'';box.append(c);box.hidden=false}ok(true)};i.onerror=()=>ok(false);i.src=x.src})}).catch(()=>false);
 // 選択肢の小さな写真。小さい画像がなければ元の大きさを使う
 const thumb=(b,t)=>photo(t).then(x=>{if(!x||!b.isConnected)return;const i=new Image,s=x.src.replace(/\/\d+px-/,'/250px-');i.alt='';i.onload=()=>{if(b.isConnected&&!b.querySelector('img'))b.append(i)};i.onerror=()=>{i.onerror=null;if(s!==x.src)i.src=x.src};i.src=s}).catch(()=>{});
