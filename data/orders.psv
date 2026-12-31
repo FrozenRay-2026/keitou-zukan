@@ -1,4 +1,4 @@
-# NCBIに目がない科の目。科|目の学名|目の和名|出典（K=国土交通省 河川水辺の国勢調査のための生物リスト 令和8年度版、C=Claudeが一般的な分類で付けたもの）。旧スズキ目の科は、いまの分類では目が定まっていないため、樹には目の節を作らない
+# NCBIに目がない科の目。科|目の学名|目の和名|出典（K=国土交通省 河川水辺の国勢調査のための生物リスト 令和8年度版、R=同じリストの目でNCBIの目を置き換えるもの、C=Claudeが一般的な分類で付けたもの）。旧スズキ目の科は、いまの分類では目が定まっていないため、樹には目の節を作らない
 Arenicolidae|Capitellida|イトゴカイ目|K
 Capitellidae|Capitellida|イトゴカイ目|K
 Chaetopteridae|Spionida|スピオ目|K
@@ -11,11 +11,13 @@ Batillariidae|Cerithiida|オニノツノガイ目|K
 Thiaridae|Cerithiida|オニノツノガイ目|K
 Cerithiidae|Cerithiida|オニノツノガイ目|K
 Planorbidae|Lymnaeida|モノアラガイ目|K
+Viviparidae|Viviparida|タニシ目|R
+Ampullariidae|Ampullariida|リンゴガイ目|R
 Lymnaeidae|Lymnaeida|モノアラガイ目|K
 Physidae|Lymnaeida|モノアラガイ目|K
 Nacellidae|Nacellida|ヨメガカサ目|K
 Lottiidae|Nacellida|ヨメガカサ目|K
-Epitoniidae|Littorinida|エゾタマキビ目|K
+Epitoniidae|Littorinimorpha|タマキビ型目|K
 Amphibolidae|Amphibolida|フタマイマイ目|K
 Valvatidae|Ectobranchia|外鰓目|K
 Plakobranchidae|Sacoglossa|嚢舌目|K

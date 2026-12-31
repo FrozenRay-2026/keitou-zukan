@@ -232,7 +232,14 @@ for x in S:
 OD = {}
 for f, n, j, c in rows('orders.psv'):
     if f not in GS: bad.append(('orders', f)); continue
-    fi = GS[f]; G[fi]['od'] = [j, n, c]
+    fi = GS[f]
+    if c == 'R':  # NCBIの目を公的なリストの目で置き換える（種の分類も変える）
+        for x in S + [G[fi]]:
+            if fi in lin[x['id']]: x['ord'] = n
+        RP = {i for i in lin[fi] if i in G and G[i]['rank'] == '目'}
+        for x in list(G.values()) + S:
+            if fi in lin.get(x['id'], []): lin[x['id']] = [i for i in lin[x['id']] if i not in RP]
+    else: G[fi]['od'] = [j, n, c]
     if j[0] == '旧': continue
     if n not in GS and n not in OD:
         OD[n] = -900001 - len(OD); G[OD[n]] = dict(id=OD[n], sci=n, ja=j, rank='目', note='')
@@ -291,6 +298,7 @@ for x in out:
     n = {'種': 4, '科': 4, '目': 3, '綱': 2}.get(x['rank'])
     if not n: continue
     c = classify(lin[x['id']], x)[:n]
+    if 'ord' in x: c[3] = x.pop('ord')
     for s in c:
         if s and s not in used:
             if s in RJ: used[s] = RJ[s]
