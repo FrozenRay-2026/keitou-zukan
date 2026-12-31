@@ -33,7 +33,7 @@ class T(unittest.TestCase):
         R = pathlib.Path(__file__).parents[1]; T = {t['ja']: t for t in json.loads((R/'docs/taxa.json').read_text('utf8')) if t['rank'] == '種'}
         for l in (R/'data/photos.psv').read_text('utf8').splitlines():
             if l[0] == '#': continue
-            n, f, _ = l.split('|'); self.assertEqual(T[n].get('pic'), f or '-'); self.assertEqual(bool(T[n].get('np')), not f)
+            n, f, _ = l.split('|'); self.assertEqual(T[n].get('pic'), f or '-'); self.assertEqual(bool(T[n].get('np')), not f and 'inat' not in T[n])
         self.assertEqual(T['オオタニシ']['cls'][3], 'Viviparida')
 
     def test_fish_orders(self):

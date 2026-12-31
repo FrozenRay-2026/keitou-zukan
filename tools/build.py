@@ -328,6 +328,7 @@ for a in ART:
     if a not in J: bad.append(('articles', a))
 WIKI = collections.defaultdict(set)
 PHOTO = {a: b for a, b, _ in rows('photos.psv')}
+INAT = {a: b for a, *b in rows('inat.psv')}
 for k, n in rows('wiki.psv'): WIKI[k].add(n)
 KEEP = {n for l in (R/'data'/'keep.txt').read_text('utf8').splitlines() if l[:1] != '#' for n in l.split()}
 for x in S:
@@ -345,6 +346,7 @@ for x in S:
         x['pic'] = PHOTO.pop(x['ja']) or '-'
         if x['pic'] == '-': x['np'] = 1
         else: x.pop('np', None)
+    if x['ja'] in INAT: x['inat'] = INAT.pop(x['ja']); x.pop('np', None)
     # よく知られた普通種。法令の問題で「指定されていない種」に使う（手書きの基本種のうち、国内にいて、レッドリストにも法令の指定にもなく、写真のあるもの）
     if x['src'] == 'hand' and x['jp'] and x.get('note') and not any(k in x for k in ('rl', 'rlp', 'np', 'rare')) and x['ja'] != 'ヒト' and not any(LAWS[l]['name'] in ('国内希少野生動植物種', '特定外来生物', '特別天然記念物', '天然記念物') for l in x.get('law', {})): x['com'] = 1
 miss = KEEP - {short(x['ja']) for x in S}
