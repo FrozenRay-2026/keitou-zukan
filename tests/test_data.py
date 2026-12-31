@@ -46,6 +46,16 @@ class T(unittest.TestCase):
         self.assertEqual(f['Pomacentridae']['oh'], ['スズキ目', '未定', 'ギンポ目']); self.assertEqual(f['Chaetodontidae']['oh'][1:], ['チョウチョウウオ目', 'ニザダイ目'])
         self.assertEqual({t['cls'][3] for t in F} - {t['sci'] for t in T if t['rank'] == '目'}, set())
 
+    def test_notes_checked(self):
+        """確かめていない説明が載っていない"""
+        import json, pathlib
+        R = pathlib.Path(__file__).parents[1]; T = json.loads((R/'docs/taxa.json').read_text('utf8'))
+        nv = {l.strip() for l in (R/'data/unverified.txt').read_text('utf8').splitlines() if l[:1] != '#'}; nw = dict(l.split('|') for l in (R/'data/notes_wiki.psv').read_text('utf8').splitlines() if l[0] != '#')
+        for t in T:
+            if t['ja'] in nw: self.assertEqual(t['note'], nw[t['ja']])
+            elif t['ja'] in nv: self.assertFalse(t.get('note'), t['ja'])
+        for f in ('index.html', 'quiz.js', 'taxa.json'): self.assertNotIn('照合', (R/'docs'/f).read_text('utf8'))
+
     def test_order_nodes(self):
         """種の分類に書かれた目は、必ず樹の節にもある"""
         M = {x['id']: x for x in D}
