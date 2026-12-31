@@ -49,7 +49,7 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   const some = (a, n) => { if (a.length <= n) return a.filter(ok); const o = new Set(); for (let i = 0; i < n * 3 && o.size < n; i++) { const x = rnd(a); if (ok(x)) o.add(x) } return [...o] };
   const fam = t => M.get(t.parent), k = (t, r) => t.cls[LV[r]];
   const gname = (t, r) => r === '属' ? k(t, r) : r === '科' ? short(fam(t)) : (RN[k(t, r)] || [k(t, r)])[0].replace(/（.*/, '');
-  const settled = (t, r) => !!k(t, r) && (r === '科' ? !fam(t).nameless : r === '属' ? !(t.alt || []).some(a => a.split(' ')[0] !== k(t, r)) : !(RN[k(t, r)] || [])[1] && !(r === '目' && fam(t).oh));
+  const settled = (t, r) => !!k(t, r) && (r === '科' ? !fam(t).nameless : r === '属' ? !(t.alt || []).some(a => a.split(' ')[0] !== k(t, r)) : !(RN[k(t, r)] || [])[1] && !(r === '目' && (fam(t).oh || fam(t).on)));
   const area = new Map(SP.map(t => [t.id, t.cls[0] === 'Plantae' ? '植物' : t.cls[0] !== 'Animalia' ? 'ほか' : k(t, '綱') === 'Mammalia' ? '哺乳類' : k(t, '綱') === 'Aves' ? '鳥類' : ['Reptilia', 'Amphibia'].includes(k(t, '綱')) ? '爬虫類・両生類' :
     under(t, 'Vertebrata') ? '魚類' : k(t, '綱') === 'Insecta' ? '昆虫類' : k(t, '門') === 'Arthropoda' ? '昆虫以外の節足動物' : 'ほか']));
   const VAG = STN.findIndex(n => /まれな鳥/.test(n));

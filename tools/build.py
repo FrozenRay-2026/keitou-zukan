@@ -163,7 +163,7 @@ for k, ja, sci in wide:  # 属・科の全種指定
 if need:
     print('科の和名が必要', len(need)); json.dump(need, open('/tmp/need.json', 'w'), ensure_ascii=False)
     if '--need' in sys.argv: print(' '.join(f"{k}:{v[0]}" for k, v in sorted(need.items())))
-SRC = {'H': '日本産爬虫両生類標準和名リスト（2026年7月2日版）', 'B': '日本鳥類目録 改訂第8版（準拠リストで照合）', 'F': '日本産魚類全種目録（本村浩之、2020年5月版）', 'K': '河川水辺の国勢調査のための生物リスト（国土交通省、令和8年度版）', 'S': '日本産クモ類目録（谷川明男、ver. 2026 R4）', 'E': '愛媛県の野生動物目録（貝類）', 'Y': '京都府自然環境目録2015（陸産貝類）', 'C': '山陰沖日本海における頭足類相（和田・増田、2013年）', 'T': '館山の海産動物相リスト（2022年版、お茶の水女子大学）', 'G': '国立科学博物館の新種発表資料',
+SRC = {'H': '日本産爬虫両生類標準和名リスト（2026年7月2日版）', 'B': '日本鳥類目録 改訂第8版（準拠リストで確認）', 'F': '日本産魚類全種目録（本村浩之、2020年5月版）', 'K': '河川水辺の国勢調査のための生物リスト（国土交通省、令和8年度版）', 'S': '日本産クモ類目録（谷川明男、ver. 2026 R4）', 'E': '愛媛県の野生動物目録（貝類）', 'Y': '京都府自然環境目録2015（陸産貝類）', 'C': '山陰沖日本海における頭足類相（和田・増田、2013年）', 'T': '館山の海産動物相リスト（2022年版、お茶の水女子大学）', 'G': '国立科学博物館の新種発表資料',
   'A': '相模湾・東京湾沿岸で記録されたハクジラ亜目マイルカ科について（花上ほか、2021年）',
   'W': '相模湾・東京湾沿岸で記録されたハクジラ亜目（神奈川自然誌資料43、2022年）',
   'U': '三浦半島潮間帯産棘皮動物（池田・倉持、2005年）',
@@ -251,6 +251,9 @@ for f, n, j, c in rows('orders.psv'):
     lin.setdefault(o, [o] + lin[fi][lin[fi].index(o) + 1:])
 for i in GONE:  # 科がなくなった目の節を消す
     if not any(i in lin[x['id']] for x in S): GS.pop(G[i]['sci'], None); del G[i]
+for f, n in rows('order_notes.psv'):
+    if f in GS: G[GS[f]]['on'] = n
+    else: bad.append(('order_notes', f))
 # 魚の目の移り変わり: 図鑑で使われてきた目 → NCBIの目 → いまの目
 for x in G.values():
     if x['rank'] != '科' or not any(n in GS and GS[n] in lin[x['id']] for n in ('Vertebrata',)): continue
@@ -290,7 +293,7 @@ for x in S:
         if not mark: x['checked'] = SRC[key]
 for x in S:  # 目録にない種でも、法令の公式一覧にある学名と一致すれば照合済みとする
     k = x.get('_lawok')
-    if k is not None and 'checked' not in x: x['checked'] = LAWS[k]['ref'] + '（学名だけ照合）'
+    if k is not None and 'checked' not in x: x['checked'] = LAWS[k]['ref'] + '（学名だけ確認）'
 print('科の違い', dict(diff))
 # 界・門・綱・目・科・属（学名）。和名は docs/ranks.json に分ける
 KING = {'Metazoa': 'Animalia', 'Viridiplantae': 'Plantae', 'Rhodophyta': 'Plantae', 'Fungi': 'Fungi', 'Stramenopiles': 'Chromista', 'Alveolata': 'Chromista', 'Bacteria': 'Bacteria', 'Archaea': 'Archaea', 'Euglenozoa': 'Protozoa', 'Amoebozoa': 'Protozoa'}
@@ -381,7 +384,7 @@ NV = {l.strip() for l in open(R/'data/unverified.txt', encoding='utf8') if l[0] 
 VG = {w for l in open(R/'data/vague.txt', encoding='utf8') if l[0] != '#' for w in l.split()}
 for x in out:
     if x['rank'] == '科' and short(x['ja']) in VG: x['vague'] = 1
-    if x.get('note') and x['ja'] in NV: x['nv'] = 1
+    if x.get('note') and x['ja'] in NV: x['note'] = ''  # 確かめていない説明は載せない
 (R/'docs/taxa.json').write_text('[\n' + ',\n'.join(dump(slim(x)) for x in out) + '\n]\n', 'utf8')
 (R/'docs/ranks.json').write_text(json.dumps(used, ensure_ascii=False, indent=0) + '\n', 'utf8')
 (R/'docs/laws.json').write_text(json.dumps(LAWS, ensure_ascii=False, indent=0) + '\n', 'utf8')
