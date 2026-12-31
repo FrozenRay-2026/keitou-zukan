@@ -382,9 +382,11 @@ dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 # 説明がほかの科にも当てはまる科
 NV = {l.strip() for l in open(R/'data/unverified.txt', encoding='utf8') if l[0] != '#'}
 NW = {a: b for a, b in rows('notes_wiki.psv')}
+NSRC = dict(rows('note_src.psv'))
 VG = {w for l in open(R/'data/vague.txt', encoding='utf8') if l[0] != '#' for w in l.split()}
 for x in out:
     if x['rank'] == '科' and short(x['ja']) in VG: x['vague'] = 1
+    if x['ja'] in NSRC and x.get('note'): x['ns'] = NSRC[x['ja']]
     if x['ja'] in NW: x['note'] = NW.pop(x['ja'])
     elif x.get('note') and x['ja'] in NV: x['note'] = ''  # 確かめていない説明は載せない
 if NW: raise SystemExit('notes_wiki.psv に、サイトにない名前がある: ' + '、'.join(NW))
