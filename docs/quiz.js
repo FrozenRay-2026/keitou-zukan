@@ -121,7 +121,9 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
     if (Math.random() < .3) { const f = fam(b), s = short(f).replace(/科$/, ''); if (!f.note || f.vague || f.nv || f.note.includes(s) || f.note.includes(short(b))) return; const all = [b]; for (const x of mix(rivals(b, '科', 12, () => 1, SP))) if (all.length < 4 && !fam(x).nameless && !all.some(y => y.parent === x.parent)) all.push(x); if (all.length < 4) return;
       return { q: `次の特徴をもつ科はどれ？「${f.note}」`, a: f.id, c: all.map(x => ({ i: x.parent, r: x.id, t: short(fam(x)), s: '例: ' + short(x) })), f: f.id, w: 1, e: `${short(f)}（${f.sci}）。` } }
     if (!b.note || b.nv || b.note.length < 15 || b.note.includes(short(b)) || /ない。$/.test(b.note) && b.note.length < 20) return;
-    const d = [...take(some(IN.get(b.parent), 60).filter(x => x !== b), 2, sw)]; d.push(...rivals(b, '科', 3 - d.length, x => sw(x), SP)); if (d.length < 3) return;
+    // 説明は近い仲間にも当てはまることがあるので、同じ属の種は並べない。科の説明と似た内容なら、同じ科の種も並べない
+    const gen = x => k(x, '属'), wide = sameText(b, fam(b)), ok = x => x !== b && gen(x) !== gen(b) && !(wide && x.parent === b.parent);
+    const d = [...take(some(IN.get(b.parent), 60).filter(ok), 2, sw)]; d.push(...rivals(b, '科', 3 - d.length, x => ok(x) ? sw(x) : 0, SP).filter(ok)); if (d.length < 3) return;
     if (d.some(x => sameText(b, x) || x.parent === b.parent && (!x.note || b.note.length < 20))) return;
     return { q: `最もよく当てはまるものはどれ？「${b.note}」`, a: b.id, c: [b, ...d].map(x => opt(x)), f: b.parent, w: d.some(x => x.parent === b.parent) ? 1.5 : 1, e: `${short(b)}（${short(fam(b))}）。` };
   };

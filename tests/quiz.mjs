@@ -25,5 +25,7 @@ const pc = o => Object.fromEntries(Object.entries(o).sort((a, b) => b[1] - a[1])
 console.log(pc(cnt), pc(ar), tc, (Date.now() - t0) / N + 'ms/問', '名前だけで分かる', (easy / lev * 100).toFixed(1) + '%', '名前が紛らわしい誤答あり', (trap / lev * 100).toFixed(1) + '%');
 assert(easy / lev < .05);
 for (const kind of Z.cats) for (const pool of [A.filter(t => t.cls[2] === 'Aves'), A.filter(t => t.cls[1] === 'Mollusca'), T.filter(t => t.rank === '種' && t.cls[0] === 'Plantae')]) for (let i = 0; i < 20; i++) { const q = Z.make({ pool, kind, even: 1 }); if (q && !q.in) assert.equal(q.c.length, 4) }
+// 説明から種を選ぶ問題に、同じ属の種を並べない
+let nf = 0; for (let i = 0; i < 1500; i++) { const q = Z.make({ pool: A, kind: '特徴', tiers: 1 }); if (!q || !/^最もよく当てはまる/.test(q.q)) continue; nf++; const g = M.get(q.a).cls[5]; assert(q.c.every(c => c.i === q.a || M.get(c.i).cls[5] !== g), q.q) } assert(nf > 200, nf);
 if (process.argv[3]) for (const k in sample) console.log('\n' + k + '\n' + sample[k].slice(0, +process.argv[3]).join('\n'));
 console.log('OK');
