@@ -100,7 +100,7 @@ pre{overflow-x:auto;background:var(--deep);color:#f3faec;padding:16px;border-rad
 <script>
 {
 // 版の印。ブラウザに残った古いファイルと新しいページが混ざるのを防ぐ（tools/stamp.py が書き換える）
-const V=location.hostname.endsWith('github.io')?'?v=be9e5a4d':'';
+const V=location.hostname.endsWith('github.io')?'?v=07f1b889':'';
 const engine=new Promise((ok,ng)=>{const e=document.createElement('script');e.src='quiz.js'+V;e.onload=()=>ok();e.onerror=ng;document.head.append(e)});
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),rnd=a=>a[Math.random()*a.length|0];
 const mixup=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -140,7 +140,7 @@ const fromJa=async t=>{const p=(await wp('ja',PQ+encodeURIComponent(t.wiki))).pa
 const fromEn=async t=>{const N=[t.sci,...(t.alt||[])].filter(n=>/^[A-Z][a-z]+ [a-z-]+/.test(n)).slice(0,4);if(!N.length)return null;const r=await wp('en',PQ+encodeURIComponent(N.join('|')));
 for(const n of N){const d=(r.redirects||[]).find(x=>x.from===n),h=d?d.to:n,p=(r.pages||[]).find(x=>x.title===h);if(d?.tofragment||(d&&(h===n.split(' ')[0]||/^List of|\(genus\)/.test(h))))continue;if(usable(p))return{p,l:'en',en:h}}return null};
 // 記事の先頭が料理などの写真の種は、選んでおいたCommonsの写真を使う
-const fromPic=async t=>{const i=(await wp('ja','prop=imageinfo&iiprop=url&iiurlwidth=640&titles='+encodeURIComponent('File:'+t.pic))).pages?.[0]?.imageinfo?.[0];const p=i&&{thumbnail:{source:i.thumburl},pageimage:t.pic};return usable(p)?{p,l:'ja'}:null};
+const fromPic=async t=>{if(t.pic==='-')return null;const i=(await wp('ja','prop=imageinfo&iiprop=url&iiurlwidth=640&titles='+encodeURIComponent('File:'+t.pic))).pages?.[0]?.imageinfo?.[0];const p=i&&{thumbnail:{source:i.thumburl},pageimage:t.pic};return usable(p)?{p,l:'ja'}:null};
 const photo=t=>{if(!PIC.has(t.id))PIC.set(t.id,(async()=>{let err=0;const run=f=>f(t).catch(()=>{err=1;return null});let g=null;for(const f of t.pic?[fromPic]:t.wiki_group?[fromEn,fromJa]:[fromJa,fromEn])if(g=await run(f))break;if(!g){if(err)throw 0;return null}
 const{p,l}=g,f=(await wp(l,'prop=imageinfo&iiprop=extmetadata|url&iiextmetadatafilter=Artist|LicenseShortName|LicenseUrl&titles='+encodeURIComponent('File:'+p.pageimage)).catch(()=>({}))).pages?.[0],o=f?.imageinfo?.[0]||{},m=o.extmetadata||{};
 return{src:p.thumbnail.source,group:g.group,en:g.en,by:plainText(m.Artist?.value).slice(0,80),lic:plainText(m.LicenseShortName?.value),page:/^https:\/\/(commons\.wikimedia|en\.wikipedia|ja\.wikipedia)\.org\//.test(o.descriptionurl||'')?o.descriptionurl:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(p.pageimage)}})().catch(e=>{PIC.delete(t.id);throw e}));return PIC.get(t.id)};

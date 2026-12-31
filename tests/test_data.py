@@ -27,6 +27,15 @@ class T(unittest.TestCase):
         m = next(t for t in T if t.get('sci') == 'Radix auricularia'); f = M[m['parent']]
         self.assertEqual((f['od'][0], M[f['parent']]['ja']), ('モノアラガイ目', 'モノアラガイ目'))
 
+    def test_photos(self):
+        """写真を差し替えた種が全部入っていて、写真のない種は写真問題に出ない"""
+        import json, pathlib
+        R = pathlib.Path(__file__).parents[1]; T = {t['ja']: t for t in json.loads((R/'docs/taxa.json').read_text('utf8')) if t['rank'] == '種'}
+        for l in (R/'data/photos.psv').read_text('utf8').splitlines():
+            if l[0] == '#': continue
+            n, f, _ = l.split('|'); self.assertEqual(T[n].get('pic'), f or '-'); self.assertEqual(bool(T[n].get('np')), not f)
+        self.assertEqual(T['オオタニシ']['cls'][3], 'Viviparida')
+
     def test_order_nodes(self):
         """種の分類に書かれた目は、必ず樹の節にもある"""
         M = {x['id']: x for x in D}
