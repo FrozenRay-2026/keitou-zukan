@@ -100,7 +100,7 @@ pre{overflow-x:auto;background:var(--deep);color:#f3faec;padding:16px;border-rad
 <script>
 {
 // 版の印。ブラウザに残った古いファイルと新しいページが混ざるのを防ぐ（tools/stamp.py が書き換える）
-const V=location.hostname.endsWith('github.io')?'?v=8030da2f':'';
+const V=location.hostname.endsWith('github.io')?'?v=cbbe99b6':'';
 const engine=new Promise((ok,ng)=>{const e=document.createElement('script');e.src='quiz.js'+V;e.onload=()=>ok();e.onerror=ng;document.head.append(e)});
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),rnd=a=>a[Math.random()*a.length|0];
 const mixup=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -116,14 +116,14 @@ const short=t=>t.ja.replace(/（.*/,'');
 for(const t of SP)t.wiki||=short(t);
 const spot=x=>/^地域指定/.test(x[1]||''),tier=t=>t.law?.some(x=>!spot(x))?'法令種':t.jp?'国内':'世界',sp=t=>t.ssp?'亜種など':'種',about=t=>t.note||(isSp(t)?(t.en?'英名: '+t.en:''):t.kids.length?'例: '+(t.rank==='科'?t.kids:spp(t)).slice(0,3).map(short).join('、'):'');
 // 種の説明の書き出し「○○目○○科○○属」。属の和名が公的なリストにないものは学名で書く
-const genus=t=>{const g=t.cls[5];return STUDY.gen[g]||g+'属'},lead=t=>{if(!isSp(t))return'';const o=t.cls[3],n=o?(RN[o]?.[0]||o).replace(/（.*/,''):'',f=M.get(t.parent);return (n?/目$/.test(n)?n:n+'目':'')+(f.nameless?f.sci+'科':short(f))+genus(t)+'。'};
+const genus=t=>{const g=t.cls[5];return STUDY.gen[g]||g+'属'},lead=t=>{if(!isSp(t))return'';const nm=i=>(RN[t.cls[i]]?.[0]||t.cls[i]).replace(/（.*/,''),f=M.get(t.parent),n=t.cls[3]?nm(3):f.od?f.od[0]:'（目は未定）';return (/目）?$|未定）$/.test(n)?n:n+'目')+(f.nameless?f.sci+'科':short(f))+genus(t)+'。'};
 const tags=t=>isSp(t)?`${t.law?t.law.map(x=>`<span class="tg l">${esc(LAW[x[0]].name)}${spot(x)?'（一部の地域）':''}</span>`).join(''):''}<span class="tg">${t.jp?'国内':'世界'}</span>`:'';
 // 国内の種を先に、特徴の説明があるものを上に並べる
 for(const t of T)if(t.kids.length&&isSp(t.kids[0]))t.kids.sort((a,b)=>(b.jp||0)-(a.jp||0)||!!b.note-!!a.note);
 const gk=t=>t.kids.filter(k=>!isSp(k));
 const RK=['界','門','綱','目','科','属'];
 const table=t=>{if(!t.cls)return'';const row=(k,ja,sci,id,n)=>`<tr><th scope="row">${k}</th><td>${id?`<button data-go="${id}">${esc(ja)}</button>`:esc(ja)}${sci?` <i>${esc(sci)}</i>`:''}${n?`<small>${esc(n)}</small>`:''}</td></tr>`;
-return `<table class="rk"><tbody>${t.cls.map((s,i)=>{if(!s)return row(RK[i],'定説なし（NCBIに該当する階級がない）');const n=NAME.get(s),rn=RN[s];return i===5?row('属',STUDY.gen[s]||'',s):i===4?row('科',short(M.get(t.parent)),s,t.parent):row(RK[i],rn?rn[0]:s,s,n&&n!==t&&n.sci!=='Bacteria'?n.id:0,rn?.[1])}).join('')}${row(t.rank,t.ja,t.sci)}</tbody></table>`};
+return `<table class="rk"><tbody>${t.cls.map((s,i)=>{if(!s){const o=i===3&&M.get(t.parent).od;const pp=M.get(M.get(t.parent).parent);return o?row('目',o[0],o[1],pp&&pp.rank==='目'?pp.id:0,o[0][0]==='旧'?'いまの分類では目が決まっていない。以前はスズキ目とされた':(o[2]==='K'?'国土交通省のリストの目。':'一般的な分類の目。')+'NCBIには目がない'):row(RK[i],'定説なし（NCBIに該当する階級がない）')}const n=NAME.get(s),rn=RN[s];return i===5?row('属',STUDY.gen[s]||'',s):i===4?row('科',short(M.get(t.parent)),s,t.parent):row(RK[i],rn?rn[0]:s,s,n&&n!==t&&n.sci!=='Bacteria'?n.id:0,rn?.[1])}).join('')}${row(t.rank,t.ja,t.sci)}</tbody></table>`};
 const wiki=t=>'https://ja.wikipedia.org/w/index.php?title=Special:Search&go=Go&search='+encodeURIComponent(t.wiki); // 同じ名前の記事があれば直接開く
 const find=t=>'https://www.google.com/search?hl=ja&q='+encodeURIComponent(short(t)+' '+t.sci+' 図鑑 特徴 生態');
 const read=t=>isSp(t)?`<div class="read"><a href="${wiki(t)}" target="_blank" rel="noopener">${t.wiki_group?`解説を読む（仲間の「${esc(t.wiki)}」の記事）`:'解説を読む（Wikipedia）'}</a><a href="${find(t)}" target="_blank" rel="noopener">ほかの図鑑サイトを探す</a></div>`:'';

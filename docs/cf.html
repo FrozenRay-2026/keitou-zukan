@@ -1,0 +1,13 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex"><title>料理などの写真を探す</title>
+<body style="font:11px sans-serif;margin:4px"><p id="m">調べています</p><pre id="r" style="white-space:pre-wrap"></pre><script>
+// 保守用。各種のページで出る写真（記事の先頭の画像）のファイル名とCommonsのカテゴリに、料理・標本・切手などを示す語がないか調べる
+const FOOD=/sushi|sashimi|nigiri|cuisine|dish|food|cook|fried|tempura|grill|roast|boil|soup|market|fishmonger|supermarket|seafood|meal|dinner|lunch|restaurant|recipe|canned|\bsoba\b|donburi|kabayaki|himono|dried|smoked|steam|salad|bento|izakaya|sold|for sale|寿司|鮨|刺身|刺し身|握り|にぎり|料理|焼|煮|揚|丼|鍋|干物|市場|天ぷら|食品|弁当|缶詰|stamp|coin|statue|monument|sign\b|logo|flag|emblem|manhole|sculpture|toy|book|cover|poster|切手|銅像|看板|マンホール/i;
+(async()=>{const T=(await(await fetch('taxa.json')).json()).filter(t=>t.rank==='種'&&!t.np),m=document.getElementById('m'),W=ms=>new Promise(z=>setTimeout(z,ms));let bad=0;
+const api=async(h,o)=>{for(let k=0;k<9;k++){try{const r=await fetch(`https://${h}/w/api.php?origin=*`,{method:'POST',body:new URLSearchParams({action:'query',format:'json',formatversion:2,...o})});if(!r.ok)throw 0;const j=await r.json();if(!j.query)throw 0;return j}catch(e){await W(4000*(k+1))}}bad++;return{query:{pages:[]}}};
+const F=new Map();const run=async(h,key,l)=>{for(let i=0;i<l.length;i+=50){const c=l.slice(i,i+50),q=(await api(h,{redirects:1,prop:'pageimages',piprop:'name',pilicense:'free',pilimit:50,titles:c.map(key).join('|')})).query,nm=new Map((q.normalized||[]).map(x=>[x.from,x.to])),rd=new Map((q.redirects||[]).map(x=>[x.from,x.to])),pg=new Map(q.pages.map(p=>[p.title,p]));for(const t of c){const a=nm.get(key(t))||key(t),p=pg.get(rd.get(a)||a);if(p?.pageimage)t.f=p.pageimage}m.textContent=h+' '+i+'/'+l.length;await W(250)}};
+await run('ja.wikipedia.org',t=>t.wiki||t.ja.replace(/（.*/,''),T);await run('en.wikipedia.org',t=>t.sci,T.filter(t=>!t.f));
+const names=[...new Set(T.map(t=>t.f).filter(Boolean))],C=new Map();
+for(let i=0;i<names.length;i+=50){let c={};do{const j=await api('commons.wikimedia.org',{prop:'categories',cllimit:'max',titles:names.slice(i,i+50).map(n=>'File:'+n).join('|'),...c});for(const p of j.query.pages){const k=p.title.replace(/^File:/,'').replace(/ /g,'_');C.set(k,[...(C.get(k)||[]),...(p.categories||[]).map(x=>x.title.replace('Category:',''))])}c=j.continue}while(c);m.textContent='カテゴリ '+i+'/'+names.length;await W(250)}
+const O=[];for(const t of T){if(!t.f)continue;const h=[t.f,...(C.get(t.f.replace(/ /g,'_'))||[])].filter(s=>FOOD.test(s));if(h.length)O.push(t.ja+' | '+t.f+' | '+h.filter(s=>s!==t.f).slice(0,3).join(' ; ').slice(0,110))}
+m.textContent=`完了 ${T.length}種 写真${names.length} 失敗${bad} 疑い${O.length}`;document.getElementById('r').textContent=O.sort().join('\n')})();
+</script>

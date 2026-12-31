@@ -228,6 +228,19 @@ for x in S:
         t = taxoniq.Taxon(i); r, n = JR.get(t.rank.name), t.scientific_name
         if not r or n in SKIP or n in GS: continue
         G[i] = dict(id=i, sci=n, ja=RJ[n][0] if n in RJ else n + '（和名未確認）', rank=r, note='', **({} if n in RJ else {'nameless': 1})); lin[i] = [y[0] for y in path(i)]; GS[n] = i
+# NCBIに目がない科に、公的なリストの目を当てる。種の分類(cls)は変えず、表示と樹にだけ使う
+OD = {}
+for f, n, j, c in rows('orders.psv'):
+    if f not in GS: bad.append(('orders', f)); continue
+    fi = GS[f]; G[fi]['od'] = [j, n, c]
+    if j[0] == '旧': continue
+    if n not in GS and n not in OD:
+        OD[n] = -900001 - len(OD); G[OD[n]] = dict(id=OD[n], sci=n, ja=j, rank='目', note='')
+    o = OD.get(n) or GS[n]
+    for x in list(G.values()) + S:
+        L = lin.get(x['id'], [])
+        if fi in L and o not in L: k = L.index(fi) + 1; lin[x['id']] = L[:k] + [o] + L[k:]
+    lin.setdefault(o, [o] + lin[fi][lin[fi].index(o) + 1:])
 out = list(G.values()) + S
 for x in out: x['parent'] = next((i for i in lin[x['id']][1:] if i in G), None)
 for x in G.values():

@@ -18,6 +18,15 @@ class T(unittest.TestCase):
             self.assertIn(x['cls'][2], {'Insecta', 'Mammalia', 'Amphibia', 'Reptilia', 'Actinopterygii', 'Hyperoartia'}, x['ja'])
             self.assertTrue(x.get('jp'), x['ja'])
 
+    def test_order_filled(self):
+        """NCBIに目がない種も、補った目を持つ。目が本当に決まっていないのは7種だけ"""
+        import json, pathlib
+        T = json.loads((pathlib.Path(__file__).parents[1]/'docs/taxa.json').read_text('utf8')); M = {t['id']: t for t in T}
+        left = [t['ja'] for t in T if t['rank'] == '種' and not t['cls'][3] and not M[t['parent']].get('od')]
+        self.assertEqual(sorted(left), sorted(['ウチワザメ', 'ナミコムカデ', 'トゲカワムシ', 'ホウキムシ', 'ギボシムシ', 'チンウズムシ', 'ニハイチュウ']))
+        m = next(t for t in T if t.get('sci') == 'Radix auricularia'); f = M[m['parent']]
+        self.assertEqual((f['od'][0], M[f['parent']]['ja']), ('モノアラガイ目', 'モノアラガイ目'))
+
     def test_order_nodes(self):
         """種の分類に書かれた目は、必ず樹の節にもある"""
         M = {x['id']: x for x in D}
