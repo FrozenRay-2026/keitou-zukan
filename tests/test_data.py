@@ -79,6 +79,7 @@ class T(unittest.TestCase):
         self.assertFalse((R/'data/mammal.psv').exists()); self.assertFalse(list(R.glob('**/*.xlsx')) + list(R.glob('**/*.pdf')))
         self.assertFalse([l for l in (R/'data/genus.psv').read_text('utf8').splitlines() if l.endswith('|M')])
         self.assertFalse([x['ja'] for x in D if 'inat' in x and ('nd' in x['inat'][3].split('-') or not x['inat'][2])])
+        for p in ('docs/index.html', 'THIRD_PARTY.md', 'README.md'): self.assertNotIn('naturalism', (R/p).read_text('utf8'))
         h = (R/'docs/index.html').read_text('utf8'); f = h[h.index('<footer'):h.index('</footer>')]
         for w in ('JMdict', 'edrdg.org/edrdg/licence', 'Wikipedia', 'by-sa/4.0', 'THIRD_PARTY.md'): self.assertIn(w, f)
         for p in ('LICENSE.md', 'LICENSES/CC-BY-SA-4.0.txt', 'LICENSES/MIT.txt', 'THIRD_PARTY.md', 'SPEC.md', 'AGENTS.md'): self.assertTrue((R/p).exists(), p)
@@ -114,7 +115,7 @@ class T(unittest.TestCase):
     def test_homonyms(self):  # 同じ綴りの別分類群と取り違えていないか
         self.assertIn('脊索動物', line('脊椎動物')); self.assertEqual(line('カワゲラ目')[1], '昆虫綱'); self.assertIn('カワゲラ目', line('カワゲラ科'))
     def test_checklist(self):
-        self.assertEqual(sum('checked' in x for x in D), 6413)
+        self.assertEqual(sum('checked' in x for x in D), 6414)
         self.assertEqual(J['ニホンスッポン']['sci'], 'Pelodiscus japonicus'); self.assertIn('Astur gentilis', J['オオタカ']['alt'])
     def test_birds(self): self.assertGreaterEqual(sum(x['rank'] == '種' and x['cls'][2] == 'Aves' and x.get('jp', 0) for x in D), 680); self.assertEqual(J['ベニスズメ（鳥）']['cls'][2], 'Aves'); self.assertEqual(J['シマアジ（鳥）']['cls'][2], 'Aves')
     def test_fish(self):  # 日本産魚類全種目録との照合
