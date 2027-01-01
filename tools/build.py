@@ -100,7 +100,7 @@ def add(ja, sci, src, **kw):
     elif fam[0][0] not in G:  # 和名を確かめられない科は学名のまま載せる
         k, f = fam[0][:2]; G[k] = dict(id=k, sci=f, ja=f + '（和名未確認）', rank='科', note='', nameless=1); lin[k] = [y[0] for y in path(k)]; GS[f] = k
     lin[i] = ids; x['_n'] = names; x['src'] = src; IDS[i] = x; JA[ja] = i; SH.setdefault(short(ja), x); S.append(x)
-    if ja in REN2.values(): SH.setdefault(re.search('（(.+?)）', ja)[1], x)
+    if ja in REN2.values() and '（' in ja: SH.setdefault(re.search('（(.+?)）', ja)[1], x)
     return x
 need = collections.defaultdict(list); SH = {}
 for ja, sci, note in rows('species.psv'):
