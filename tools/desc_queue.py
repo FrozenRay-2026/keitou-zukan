@@ -6,7 +6,7 @@ R = Path(__file__).resolve().parent.parent
 T = json.loads((R/'docs/taxa.json').read_text('utf8')); D = json.loads((R/'docs/desc.json').read_text('utf8'))
 V = ['Amphibia', 'Mammalia', 'Reptilia', 'Aves', 'Actinopterygii', 'Insecta']
 # 読んだが書かなかった種（記事が属や目の全体の話、飼育の話が中心、種としての記述が少ない、など）
-SKIP = set('イヌ（オオカミ） イエネコ カイウサギ（アナウサギ） グッピー トミヨ マドボタル（クロマドボタル） ノミ（ヒトノミ） オオシオカラトンボ モンカゲロウ カミムラカワゲラ'.split())
+SKIP = set('イヌ（オオカミ） イエネコ カイウサギ（アナウサギ） グッピー トミヨ マドボタル（クロマドボタル） ノミ（ヒトノミ） オオシオカラトンボ モンカゲロウ カミムラカワゲラ クサカゲロウ（ヤマトクサカゲロウ） マボヤ ヒグマ ヒバサンショウウオ シコクトガリネズミ ダイトウオオコウモリ クチバテングコウモリ オキナワオオコウモリ'.split())
 def key(t):
     k = t['cls'][2]; ani = t['cls'][0] == 'Animalia'
     return (not t.get('jp'), not ani, not t.get('com'), 'rare' in t, not t.get('law') and not t.get('rl'), V.index(k) if k in V else 9, t['id'])
