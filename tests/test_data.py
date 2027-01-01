@@ -78,7 +78,7 @@ class T(unittest.TestCase):
         """再配布できない表や改変禁止の写真が入っておらず、出典の表示がある"""
         self.assertFalse((R/'data/mammal.psv').exists()); self.assertFalse(list(R.glob('**/*.xlsx')) + list(R.glob('**/*.pdf')))
         self.assertFalse([l for l in (R/'data/genus.psv').read_text('utf8').splitlines() if l.endswith('|M')])
-        self.assertFalse([x['ja'] for x in D if 'inat' in x and ('nd' in x['inat'][3].split('-') or not x['inat'][2])])
+        self.assertFalse([x['ja'] for x in D if 'inat' in x and (x['inat'][3] not in ('cc0', 'pd', 'cc-by', 'cc-by-sa') or not x['inat'][2])])
         for p in ('docs/index.html', 'THIRD_PARTY.md', 'README.md'): self.assertNotIn('naturalism', (R/p).read_text('utf8'))
         h = (R/'docs/index.html').read_text('utf8'); f = h[h.index('<footer'):h.index('</footer>')]
         for w in ('JMdict', 'edrdg.org/edrdg/licence', 'Wikipedia', 'by-sa/4.0', 'THIRD_PARTY.md'): self.assertIn(w, f)

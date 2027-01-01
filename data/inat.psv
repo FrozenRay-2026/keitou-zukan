@@ -1,192 +1,30 @@
-# 日本語版Wikipediaに記事はあるが、日本語版・英語版に写真がない種の写真（iNaturalist、2026-12-31に tools/check_inat.html で調査）。和名|写真の番号|拡張子|撮影者|ライセンス。改変禁止（ND）の写真は、選択肢で切り抜いて見せるので使わない
-クリシギゾウムシ|237358557|jpg|Masashi Hosotani|cc-by-nc
-アユ|415199110|jpeg|Tse Chung Yi|cc-by-nc
+# 日本語版Wikipediaに記事はあるが、日本語版・英語版に写真がない種の写真（iNaturalist、2026-12-31に tools/check_inat.html で調査）。和名|写真の番号|拡張子|撮影者|ライセンス。非営利限定（NC）と改変禁止（ND）の写真は使わない
 マツモムシ|208935518|jpeg|Kōsuke Onoda|cc0
-オキナワトゲネズミ|326890920|jpg|orthoptera-jp|cc-by-nc
-ヤマコウモリ|365886|jpg|Mammals Planet|cc-by-nc-sa
-ニホンウサギコウモリ|172466928|jpg|Rei Akiyama|cc-by-nc
-ヤエヤマコキクガシラコウモリ|455715339|jpeg|Yuzefovich Alexander|cc-by-nc
-オヒキコウモリ|40241376|jpeg|Johnny Yang (椪憩)|cc-by-nc
-ホクリクサンショウウオ|438871830|jpeg|masa_i|cc-by-nc
-ハクバサンショウウオ|636012287|jpg|syoshinsyalv35|cc-by-nc
-ツシマサンショウウオ|403345567|jpeg|Sebastian Voitel|cc-by-nc
-シベリアヤツメ|142389208|jpeg|Денис Елин|cc-by-nc
-アジメドジョウ|615790715|jpg|holyel|cc-by-nc
-シラウオ|585090518|jpg|taiwan_habu|cc-by-nc
-イシドンコ|714922043|jpg|kusa-to-uo|cc-by-nc
-クルメサヨリ|130379854|jpg|H.T.Cheng|cc-by-nc
-ミツカドコオロギ|580825532|jpg|Wang Tianshan|cc-by-nc-sa
-ハラオカメコオロギ|573133985|jpg|gg_copen|cc-by-nc
 モリチャバネゴキブリ|294286095|jpg|Yasunori Yamamoto|cc-by
 センチコガネ|1347261|jpg|harum.koh|cc-by-sa
-クサグモ|119455989|jpeg|taisha568|cc-by-nc
-ヌマエビ|767880494|jpg|Nakahara Kan|cc-by-nc
-シバエビ|168608018|jpeg|もふ|cc-by-nc
-イケチョウガイ|184604012|jpg|aznyanpas|cc-by-nc
-イトミミズ|2723958|jpg|Christine|cc-by-nc
-ヤンバルホオヒゲコウモリ|319052914|jpeg|batworker|cc-by-nc
-ミヤコカナヘビ|567608212|jpg|C.B.Robin|cc-by-nc
-キクザトサワヘビ|720942890|jpg|Hiroki Shudo|cc-by-nc
-ホムラハコネサンショウウオ|288516040|jpeg|Yasuhiko Komatsu|cc-by-nc
-ツクバハコネサンショウウオ|589716146|jpg|Edward|cc-by-nc
-ハカタスジシマドジョウ|588042931|jpg|r-fujii|cc-by-nc
-アリアケヒメシラウオ|602978080|jpg|r-fujii|cc-by-nc
 イシガキニイニイ|132976226|jpeg|Daderot|pd
-タイワンタイコウチ|328658223|jpeg|CHUNG CHANG-LIN|cc-by-nc
-カタハガイ|184601780|jpg|aznyanpas|cc-by-nc
-ミヤコサワガニ|354969255|jpeg|hakkahamushi|cc-by-nc
-クロボウモドキ|582232851|jpg|羅元甫|cc-by-nc
-オナガサイシン|137867130|jpeg|JODY HSIEH|cc-by-nc
-ヤエヤマカンアオイ|360487155|jpeg|羅元甫|cc-by-nc
-ヤエヤマヒメウツギ|542161648|jpg|oakfern22114|cc-by-nc
-トラフトンボ|445804|jpg|Kim Dae Ho|cc-by-nc
-エゾヨツメ|271519045|jpg|moto-frog|cc-by-nc
-カレハガ|27951712|jpg|hiono86|cc-by-nc
 ウラクロシジミ|918280|jpg|LC Shih|cc-by-sa
-コカブト|695924811|jpg|Hanyu Yang|cc-by-nc
-クロカナブン|702759147|jpg|Geronuru|cc-by-nc
 アオカナブン|2167278|jpg|harum.koh|cc-by-sa
-ツヤハダクワガタ|509730332|jpg|hakkahamushi|cc-by-nc
 マダラクワガタ|650659995|jpg|unipon|cc-by
-シラホシハナムグリ|534742506|jpg|Вячеслав|cc-by-nc
-ヨモギハムシ|28214685|jpg|Nikolai Vladimirov|cc-by-nc
-イネカメムシ|744083081|jpg|ts04|cc-by-nc
-ナベブタムシ|613634635|jpg|masakazu-hayashi|cc-by-nc
 オオズアリ|342848566|jpeg|Jonghyun Park|cc-by
 ミカドオオアリ|96751090|jpeg|Jonghyun Park|cc-by
-ルリゴキブリ|478581862|jpeg|hakkahamushi|cc-by-nc
-ハマダンゴムシ|63156670|jpg|Kim, Hyun-tae|cc-by-nc-sa
-アキアミ|551834532|jpg|JIN Pin-Tsen|cc-by-nc
-ニセマツカサガイ|184605300|jpg|aznyanpas|cc-by-nc
-ドブシジミ|138727659|jpg|Kim, Hyun-tae|cc-by-nc-sa
-アラムシロ|234575873|jpeg|Chloe Kim|cc-by-nc
-ヒメモノアラガイ|713710378|jpg|kusa-to-uo|cc-by-nc
-ツクシマイマイ|288435248|jpg|Kim, Hyun-tae|cc-by-nc-sa
-ケンサキイカ|89951938|jpeg|Peter|cc-by-nc
 タマシキゴカイ|983437|jpg|Ken-ichi Ueda|cc-by
 イヌガラシ|33349147|jpeg|葉子|cc0
 ナガレホトケドジョウ|314322447|jpg|りなべる|cc-by
-トウカイナガレホトケドジョウ|536410913|jpg|r-fujii|cc-by-nc
-トウカイヨシノボリ|255825593|jpg|bananyasan_0728|cc-by-nc
-ヒモハゼ|450785774|jpeg|Whispers of Aqua|cc-by-nc
-イドミミズハゼ|595670292|jpg|kusa-to-uo|cc-by-nc
-ヨロイボウズハゼ|556451266|jpg|Whispers of Aqua|cc-by-nc
-ヒメホオヒゲコウモリ|158778404|jpeg|Yuzefovich Alexander|cc-by-nc
-ミヤコヒメヘビ|567213078|jpg|C.B.Robin|cc-by-nc
-ネバタゴガエル|661549641|jpg|syoshinsyalv35|cc-by-nc
-ルリボウズハゼ|409537070|jpg|Philip Griffin|cc-by-nc
-チュウガタスジシマドジョウ|588042209|jpg|r-fujii|cc-by-nc
-オンガスジシマドジョウ|508492689|jpg|r-fujii|cc-by-nc
-サンヨウコガタスジシマドジョウ|588642018|jpg|a_t_jordani|cc-by-nc
-ビワコガタスジシマドジョウ|508306436|jpg|r-fujii|cc-by-nc
-サンインコガタスジシマドジョウ|573610000|jpg|nittan_lover りょう|cc-by-nc
-トウカイコガタスジシマドジョウ|275428138|jpg|tofuinsect|cc-by-nc
-オオヨドシマドジョウ|509214714|jpg|r-fujii|cc-by-nc
-ヨコシマドンコ|672043097|jpg|kary|cc-by-nc
-スナゴハゼ|82553083|jpg|H.T.Cheng|cc-by-nc
-マサゴハゼ|993951|JPG|H.T.Cheng|cc-by-nc
-カキイロヒメボウズハゼ|597342587|jpg|Tse Chung Yi|cc-by-nc
-マガレイ|612310273|jpg|kusa-to-uo|cc-by-nc
-ヨコスジフエダイ|27145983|jpeg|kuroshio|cc-by-nc
-ニベ|184466962|jpeg|yah_japan|cc-by-nc
-ユメザメ|56023990|jpg|Ken Graham|cc-by-nc
-トウゴロウイワシ|660584467|jpg|sharkdevotee|cc-by-nc
-ナンヨウチヌ|2404073|JPG|H.T.Cheng|cc-by-nc
-ミナミクロダイ|3540373|JPG|H.T.Cheng|cc-by-nc
-アサバガレイ|249691260|jpg|sergeymakeev|cc-by-nc
-ウラナミジャノメ|921356|jpg|Shipher (士緯) Wu (吳)|cc-by-nc-sa
-オオヒョウタンゴミムシ|535163462|jpg|Sagar Adhurya|cc-by-nc
-イリオモテボタル|254555929|jpg|Shainy|cc-by-nc
-ミクラミヤマクワガタ|283068310|jpeg|taisha568|cc-by-nc
-ミルクイ|181071947|jpg|Kim, Hyun-tae|cc-by-nc-sa
-サクラガイ|61346654|jpg|Kim, Hyun-tae|cc-by-nc-sa
-ドウクツヌマエビ|364946814|jpg|Adrien Cantat|cc-by-nc
-スギドクガ|65174895|jpeg|Соколков Юрий Павлович|cc-by-nc
-ミヤグモ|11793377|jpg|Alexander Ganse|cc-by-nc
-キュウシュウササノハガイ|184833516|jpg|aznyanpas|cc-by-nc
-アケガイ|1939482|jpg|Femorale|cc-by-nc
 ヤエヤマヒルギシジミ|90430923|jpg|Takaaki Hattori|cc-by
-オンセンミズゴマツボ|707604704|jpg|まふゆのうじ|cc-by-nc
-カラムシロ|180042111|jpeg|Chloe Kim|cc-by-nc
 ホタルミミズ|392286115|jpg|Frank Ashwood|cc-by
-ヘリジロサラグモ|260531104|jpeg|へまとん|cc-by-nc
 アシナガサラグモ|5109796|jpg|harum.koh|cc-by-sa
-ヤマトカナエグモ|296995338|jpg|Kirill Kryukov|cc-by-nc
 ヨツデゴミグモ|203786049|jpeg|Se Lena|cc-by
 イヅツグモ|283947058|jpeg|Samuele Papeschi|cc-by
 マギレミジンコ|178143465|jpg|Ken Kneidel|cc0
-モエビ|297332115|jpeg|劉佳勳|cc-by-nc
-ミナミオニヌマエビ|471685190|jpeg|Whispers of Aqua|cc-by-nc
-オニヌマエビ|773250596|jpg|Whispers of Aqua|cc-by-nc
-ツノナガヌマエビ|55764824|jpg|助手君|cc-by-nc
-リュウグウヒメエビ|406467202|jpg|fachrynurmallojr|cc-by-nc
-イシガキヌマエビ|354948346|jpeg|hakkahamushi|cc-by-nc
 ヌカエビ|214567484|jpg|Timur Kalininsky|cc-by
 コシマガリモエビ|253214560|jpg|りなべる|cc-by
-イシダタミヤドカリ|20399220|jpeg|Tony Strazzari|cc-by-nc
-オオシロピンノ|364449422|jpeg|管牧山|cc-by-nc
-カギヅメピンノ|614651371|jpg|zgy|cc-by-nc
-リュウキュウトンボ|335850786|jpg|Tね|cc-by-nc
-カマドウマ|58278296|jpg|orthoptera-jp|cc-by-nc
-カヤコオロギ|312170234|jpg|orthoptera-jp|cc-by-nc
-キュウシュウエゾゼミ|354679230|jpg|Tibicina-World|cc-by-nc
-キイロサシガメ|22591857|jpg|Young Chan|cc-by-nc
-カンシャコバネナガカメムシ|61613954|jpg|Patrick Randall|cc-by-nc
-アシブトメミズムシ|620564094|jpg|jimenn_kim|cc-by-nc
-エサキタイコウチ|74466421|jpg|H.T.Cheng|cc-by-nc
-コマツモムシ|121740198|jpeg|Yasuhiko Komatsu|cc-by-nc
-ブドウスカシバ|132540016|jpeg|も|cc-by-nc
-クロシタアオイラガ|78738124|jpg|Soma Chiyoda|cc-by-nc
-リンゴハマキクロバ|20459345|jpeg|Seokin Yang|cc-by-nc
-ウメスカシクロバ|19839646|jpg|Kim, Hyun-tae|cc-by-nc
-ヤマダカレハ|696254992|jpg|ぬかるみのもの|cc-by-nc
 ツマキホソバ|49582074|jpeg|Takaaki Hattori|cc-by
-シロシタヨトウ|481770121|jpeg|灯原|cc-by-nc
-シオユスリカ|363260408|jpg|Gabriel Axelsson|cc-by-nc
-ジャアナヒラタゴミムシ|764816781|jpg|saturnia_spini|cc-by-nc
-オオナガケシゲンゴロウ|237045585|jpg|paris_yuna|cc-by-nc
-エゾヒメゲンゴロウ|428937374|jpeg|jimenn_kim|cc-by-nc
-マメガムシ|631650672|jpg|imusan|cc-by-nc
 アマミコクワガタ|48528037|jpeg|Takaaki Hattori|cc-by
-チョウセンヒラタクワガタ|507719574|jpg|adrianuskomnenus|cc-by-nc
-オガサワラチビクワガタ|679535049|jpg|Hiroki Shudo|cc-by-nc
-マグソクワガタ|762728520|jpg|k1tsuneudon|cc-by-nc
 ルイスツノヒョウタンクワガタ|59264108|jpeg|Takaaki Hattori|cc-by
-アマミノコギリクワガタ|388850608|jpg|kaeliswift|cc-by-nc
-ハチジョウノコギリクワガタ|340783612|jpeg|hakkahamushi|cc-by-nc
-ヤエヤマノコギリクワガタ|416131566|jpeg|Nakatada Wachi|cc-by-nc
 アマミシカクワガタ|11363159|jpeg|jmmaes|cc-by-sa
-ミツノエンマコガネ|276180043|jpeg|Edd Russell|cc-by-nc
-カシルリオトシブミ|996886|jpg|harum.koh|cc-by-nc-sa
-シバンムシアリガタバチ|52912487|jpg|marin_county_dept_agriculture|cc-by-nc
-サトセナガアナバチ|117076767|jpeg|Jacky CUDON|cc-by-nc
-ダイミョウサギ|6074823|jpeg|H.T.Cheng|cc-by-nc
-ヤエヤマノコギリハゼ|460133846|jpg|Tse Chung Yi|cc-by-nc
-ミナミヒメミミズハゼ|3526019|JPG|H.T.Cheng|cc-by-nc
-ナメラハゼ|261404373|jpg|bananyasan_0728|cc-by-nc
-タネハゼ|599919343|jpg|r-fujii|cc-by-nc
-カエルハゼ|463939643|jpeg|Whispers of Aqua|cc-by-nc
-ボルネオハゼ|288115026|jpeg|Dawn Goebbels|cc-by-nc
-アカシタビラメ|339848720|jpg|crabobservor|cc-by-nc
-ウミコオロギ|606857403|jpg|masakazu-hayashi|cc-by-nc
-タイワンサソリモドキ|23780238|jpg|張智偉(Chang, Jack, Chih-Wei)|cc-by-nc
 カシラエビ|64202926|jpeg|Eric A. Lazo-Wasem|pd
-ナメラハギ|1683922|gif|Randall, J.E.|cc-by-nc
-ギンヨウエニシダ|734840294|jpg|Ghernat Hicham|cc-by-nc
-ニッケイ|36164499|jpeg|hakone|cc-by-nc
 ホシクサ|89647820|jpg|國立臺灣博物館|cc-by
-ガストロ|109189394|jpg|Ben Knight|cc-by-nc
-キングクリップ|365300712|png|jgrimshaw|cc-by-nc
-ニギス|755395147|jpg|idi222|cc-by-nc
-シロカグラ|172241137|jpg|Ken Graham|cc-by-nc
-ヨロイイタチウオ|170854173|jpg|Ken Graham|cc-by-nc
-コマッコウ|198282116|jpg|Sergio Martínez|cc-by-nc
-イシマテガイ|245949331|jpg|chistkarran|cc-by-nc
-カラフトシシャモ|143865080|jpg|Tom Clenche|cc-by-nc
 チチカカオレスティア|653664|gif|anonymous|pd
-メガネイルカ|4786512|jpg|Clinton Duffy|cc-by-nc
 コハリイルカ|769416240|jpg|Federico Muñoz|cc0
-ハガツオ|480637739|jpeg|達|cc-by-nc
 ワニエソ|184730923|jpg|Izuzuki|cc-by-sa
-フウライカジキ|382794323|jpg|Brady Moore-Woedl|cc-by-nc
-レインボーテトラ|97233469|jpg|Blair Chen|cc-by-nc-sa

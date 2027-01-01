@@ -19,6 +19,10 @@
 
 別の人やAIが続きを作るときは [SPEC.md](SPEC.md)（仕様書）、ライセンスは [LICENSE.md](LICENSE.md) と [THIRD_PARTY.md](THIRD_PARTY.md) を見てください。
 
+## 間違いや不具合を見つけたら
+
+[GitHubのIssues](https://github.com/FrozenRay-2026/keitou-zukan/issues/new/choose) で知らせてください（GitHubのアカウントが必要です。書いたものは誰でも見られます）。種のページとクイズの答えの下にある「間違いを知らせる」からは、場所が書かれた状態で開きます。
+
 ## 構成
 
 | 場所 | 内容 |
@@ -110,7 +114,7 @@ WHERE a.ja = '鳥綱' AND s.rank = '種';
 - クジラ・イルカ、ウニ・ヒトデ、カニ・エビ、ダニ、害虫、寄生虫などの一部（95種）の和名と学名: 神奈川自然誌資料、隠岐臨海実験所の動物リスト、農林水産省の告示、岡山県野生生物目録など11の資料で確認。種ごとの資料は `data/more.psv`
 - NCBIに目がない科の目は `data/orders.psv` で補う（貝・ゴカイなどは国土交通省の令和8年度版リスト、魚は Eschmeyer's Catalog of Fishes。従来の目は `data/fish_old_orders.psv`）。タニシ科・リンゴガイ科は、NCBIの原始紐舌目ではなく同リストのタニシ目・リンゴガイ目にする
 - 記事の先頭が料理などの写真の種は `data/photos.psv` で差し替える。`tools/check_food.html` と `tools/photo_sheet.html` で探す
-- Wikipediaに写真がない種は iNaturalist の写真を使う（`data/inat.psv`、`tools/check_inat.html`）。撮影者とライセンスを必ず表示する。非営利限定（CC BY-NC）のものが多いので、営利目的では使わない。改変禁止（ND）のものは使わない
+- Wikipediaに写真がない種は iNaturalist の写真を使う（`data/inat.psv`、`tools/check_inat.html`）。撮影者とライセンスを必ず表示する。非営利限定（NC）と改変禁止（ND）のものは使わない
 - 海の貝とイカ・タコは、BISMaL（海洋研究開発機構）で確かめられた種では、和名・学名ともBISMaLを最優先にする（ほかの資料の名前は別名として残す）
 - 科が変わった魚: 種に `pf`（前の科）を付け、クイズでは新旧どちらの科名とも重ならない種だけを誤答にする。目録で学名が未確定の種には `un` を付け、学名の問題に使わない
 - 哺乳類: 和名は国土交通省のリスト、法令の一覧、JMdict、日本語版Wikipediaなどから付けた。508種は、日本哺乳類学会「世界哺乳類標準和名リスト2021年度版」とも同じであることを確かめた（`data/mammal_checked.txt`）。このリストは再配布が禁じられているので、表は入れていない

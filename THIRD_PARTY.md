@@ -46,8 +46,7 @@
 ## 写真
 
 - **Wikipediaの写真**: ウィキメディア・コモンズの自由なライセンスの画像だけを読み込む（`pilicense=free`）。作者、ライセンス、元のページへのリンクを出す。
-- **iNaturalistの写真**: CC0、CC BY、CC BY-SA、CC BY-NC、CC BY-NC-SA だけを使う。改変禁止（ND）は、選択肢で切り抜いて見せるので使わない。
-- **非営利限定（NC）の写真が162種にある。** 2027年1月1日に `tools/check_free.html` で調べ、62種はiNaturalistに CC0、CC BY、CC BY-SA の写真があった。100種は見つからなかった。ほかに、表示のときにiNaturalistから自動で探す写真にも NC が含まれることがある。 広告、販売、有料の講座などに使うときは、`data/inat.psv` の `cc-by-nc` で始まる行と、`docs/index.html` の `fromInat` で NC を外すこと。
+- **iNaturalistの写真**: CC0、CC BY、CC BY-SA、パブリックドメインだけを使う。非営利限定（NC）と改変禁止（ND）は使わない。
 - クイズでは答えが分かってしまうので、作者名は答えのあとに出す。
 
 ## 文字とプログラム
