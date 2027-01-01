@@ -349,6 +349,7 @@ for a in ART:
 WIKI = collections.defaultdict(set)
 PHOTO = {a: b for a, b, _ in rows('photos.psv')}
 INAT = {a: b for a, *b in rows('inat.psv')}
+PHID = dict(rows('photo_ids.psv'))
 for k, n in rows('wiki.psv'): WIKI[k].add(n)
 KEEP = {n for l in (R/'data'/'keep.txt').read_text('utf8').splitlines() if l[:1] != '#' for n in l.split()}
 for x in S:
@@ -367,8 +368,11 @@ for x in S:
         if x['pic'] == '-': x['np'] = 1
         else: x.pop('np', None)
     if x['ja'] in INAT: x['inat'] = INAT.pop(x['ja']); x.pop('np', None)
+    if x['ja'] in PHID: x['ph'] = PHID.pop(x['ja']); x.pop('np', None)  # 目で見て選んだ写真。Wikipediaに記事がなくても写真問題に出す
+    if x['ja'] in WIKI['記事なし']: x['na'] = 1
     # よく知られた普通種。法令の問題で「指定されていない種」に使う（手書きの基本種のうち、国内にいて、レッドリストにも法令の指定にもなく、写真のあるもの）
-    if x['src'] == 'hand' and x['jp'] and x.get('note') and not any(k in x for k in ('rl', 'rlp', 'np', 'rare')) and x['ja'] != 'ヒト' and not any(LAWS[l]['name'] in ('国内希少野生動植物種', '特定外来生物', '特別天然記念物', '天然記念物') for l in x.get('law', {})): x['com'] = 1
+    if x['src'] == 'hand' and x['jp'] and x.get('note') and not any(k in x for k in ('rl', 'rlp', 'np', 'na', 'rare')) and x['ja'] != 'ヒト' and not any(LAWS[l]['name'] in ('国内希少野生動植物種', '特定外来生物', '特別天然記念物', '天然記念物') for l in x.get('law', {})): x['com'] = 1
+if PHID: bad.append(('photo_ids.psv の相手がない', list(PHID)))
 miss = KEEP - {short(x['ja']) for x in S}
 if miss: bad.append(('keep.txt', sorted(miss)))
 TR = []

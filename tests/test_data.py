@@ -33,7 +33,9 @@ class T(unittest.TestCase):
         R = pathlib.Path(__file__).parents[1]; T = {t['ja']: t for t in json.loads((R/'docs/taxa.json').read_text('utf8')) if t['rank'] == '種'}
         for l in (R/'data/photos.psv').read_text('utf8').splitlines():
             if l[0] == '#': continue
-            n, f, _ = l.split('|'); n = {'スナヤツメ（北方種）': 'キタスナヤツメ（スナヤツメ北方種）'}.get(n, n); self.assertEqual(T[n].get('pic'), f or '-'); self.assertEqual(bool(T[n].get('np')), not f and 'inat' not in T[n])
+            n, f, _ = l.split('|'); n = {'スナヤツメ（北方種）': 'キタスナヤツメ（スナヤツメ北方種）'}.get(n, n); self.assertEqual(T[n].get('pic'), f or '-'); self.assertEqual(bool(T[n].get('np')), not f and 'inat' not in T[n] and 'ph' not in T[n])
+        P = [t for t in T.values() if 'ph' in t]; self.assertGreater(len(P), 600); self.assertEqual(len({t['ph'] for t in P}), len(P))
+        for t in P: self.assertRegex(t['ph'], r'^[ic]\d+$'); self.assertNotIn('np', t)
         self.assertEqual(T['オオタニシ']['cls'][3], 'Viviparida')
 
     def test_fish_orders(self):
@@ -114,7 +116,7 @@ class T(unittest.TestCase):
         for a, b in {'オオクチバス': '特定外来生物', 'アメリカザリガニ': '条件付特定外来生物', 'ゲンゴロウ': '国内希少野生動植物種', 'オオサンショウウオ': '特別天然記念物', 'トラ': '国際希少野生動植物種'}.items(): self.assertIn(b, [L[k[0]]['name'] for k in J[a]['law']])
         plants = [x['ja'] for x in D if x['rank'] == '種' and x['cls'][0] == 'Plantae']; self.assertIn('オキナワスミレ', plants); self.assertNotIn('ヒサマツサイカブト', plants)
     def test_world_quiz(self):  # 海外の種は代表種だけをクイズに出す
-        self.assertTrue(J['ニシツバメチドリ'].get('rare')); self.assertTrue(J['ヘキチョウ'].get('np')); self.assertFalse(J['ヘキチョウ'].get('rare')); self.assertFalse(J['イシチドリ'].get('rare')); self.assertFalse(J['スズメ'].get('np')); self.assertFalse(J['ヘリグロヒキガエル'].get('rare'))
+        self.assertTrue(J['ニシツバメチドリ'].get('rare')); self.assertTrue(J['ヘキチョウ'].get('na') and J['ヘキチョウ'].get('ph')); self.assertFalse(J['ヘキチョウ'].get('rare')); self.assertFalse(J['イシチドリ'].get('rare')); self.assertFalse(J['スズメ'].get('np')); self.assertFalse(J['ヘリグロヒキガエル'].get('rare'))
         L = json.loads((R/'docs/laws.json').read_text('utf8')); self.assertIn('天然記念物', [L[k[0]]['name'] for k in J['シラコバト']['law']]); self.assertIn('天然記念物', [L[k[0]]['name'] for k in J['カタマイマイ']['law']]); self.assertTrue(J['ウミネコ']['law'][0][1].startswith('地域指定'))
     def test_only_family_leaves(self):
         used = {x['parent'] for x in D}

@@ -135,8 +135,8 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   const write = b => fam(b).nameless ? null : ({ b: b.id, q: `${b.ja}は何科？ 科名を書いてください。`, a: b.parent, c: [], in: 1, f: b.parent, w: has(short(b), short(fam(b))) ? .01 : has(short(b), 'ネズミ科') || [...new Set((IX[3].get(b.cls[3]) || []).map(x => x.parent))].some(i => i !== b.parent && has(short(b), short(M.get(i)))) ? 3 : 1, e: `${short(b)}は${both(b)}（${fam(b).sci}）。${b.pf ? '以前の科名でも正解にします。' : ''}` });
 
   const photo = b => {
-    // np: Wikipediaに記事か写真がない種。答えにも選択肢にも使わない
-    if (b.np || b.wiki_group || /酵母|カビ/.test(b.ja)) return;
+    // np: 使える写真がない種。答えにも選択肢にも使わない。仲間の記事の写真しかない種（wiki_group）は、選んだ写真（ph）があるときだけ答えにする
+    if (b.np || b.wiki_group && !b.ph || /酵母|カビ/.test(b.ja)) return;
     const d = [...take(some(IN.get(b.parent), 60).filter(x => x !== b && !x.np), 3, sw)]; if (d.length < 3) d.push(...rivals(b, '科', 3 - d.length, x => x.np ? 0 : sw(x), SP)); if (d.length < 3 || d.some(x => x.np)) return;
     return { q: '写真の生き物はどれ？', a: b.id, c: [b, ...d].map(x => opt(x)), f: b.parent, w: 1, photo: b.id, e: `${short(b)}（${short(fam(b))}）。${b.note || ''}` };
   };
@@ -188,7 +188,7 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   const RG = { 北: '北海道', 本: '本州', 四: '四国', 九: '九州' }, rs = a => [...a].map(c => RG[c]).join('、') + (a.length === 1 ? 'だけ' : ''), PAT = new Map(), GN = { 魚類: '淡水魚', 昆虫類: '昆虫' };
   for (const t of SP) if (t.ar && t.jp) PAT.set(t.ar, (PAT.get(t.ar) || 0) + 1);
   const region4 = b => {
-    const ar = area.get(b.id), all = SP.filter(x => x.ar && area.get(x.id) === ar && x.id !== b.id && !x.rare), ex = l => l.map(x => `${short(x)}は${rs(x.ar)}`).join('。') + '。南西諸島などの島は数えていません。';
+    const ar = area.get(b.id), all = SP.filter(x => x.ar && area.get(x.id) === ar && x.id !== b.id && !x.rare), ex = l => l.map(x => `${short(x)}は${rs(x.ar)}`).join('。') + '。北海道・本州・四国・九州だけについての答えです。ほかの島にもいることがあります。';
     const near = x => sw(x) * (x.parent === b.parent ? 4 : k(x, '目') === k(b, '目') ? 1.5 : .6);
     if (Math.random() < .45) {
       const gap = a => [...'北本四九'].filter(c => a.includes(c) !== b.ar.includes(c)).length, d = take([...PAT.keys()].filter(a => a !== b.ar).map(a => ({ id: a, a })), 3, x => Math.sqrt(PAT.get(x.a)) / gap(x.a)); if (d.length < 3) return;
