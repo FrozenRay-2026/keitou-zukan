@@ -59,6 +59,11 @@ class T(unittest.TestCase):
         self.assertEqual(N['マゴチ']['un'], 'Platycephalus sp. 2'); self.assertEqual(N['サンマ']['pf'], 'サンマ科'); self.assertNotIn('pf', N['マハタ']); self.assertEqual(N['ヒラメ']['cls'][3], 'Carangiformes')
         self.assertNotIn('アカネキンチャクダイ', N)
 
+    def test_shell_priority(self):  # 貝の名前は BISMaL → 法令 → 国勢調査
+        for n, s in {'ヒザラガイ': 'Liolophura japonica', 'カガミガイ': 'Dosinia japonica', 'アコヤガイ': 'Pinctada fucata martensii', 'クボガイ': 'Chlorostoma lischkei', 'ツメタガイ': 'Glossaulax didyma'}.items():
+            self.assertEqual(J[n]['sci'], s); self.assertIn('BISMaL', J[n]['checked'])
+        self.assertNotIn('アラムシロガイ', J); self.assertEqual(J['ドブシジミ']['sci'], 'Musculium japonicum')
+
     def test_notes_checked(self):
         """確かめていない説明が載っていない"""
         import json, pathlib
@@ -100,7 +105,7 @@ class T(unittest.TestCase):
     def test_homonyms(self):  # 同じ綴りの別分類群と取り違えていないか
         self.assertIn('脊索動物', line('脊椎動物')); self.assertEqual(line('カワゲラ目')[1], '昆虫綱'); self.assertIn('カワゲラ目', line('カワゲラ科'))
     def test_checklist(self):
-        self.assertEqual(sum('checked' in x for x in D), 6402)
+        self.assertEqual(sum('checked' in x for x in D), 6401)
         self.assertEqual(J['ニホンスッポン']['sci'], 'Pelodiscus japonicus'); self.assertIn('Astur gentilis', J['オオタカ']['alt'])
     def test_birds(self): self.assertGreaterEqual(sum(x['rank'] == '種' and x['cls'][2] == 'Aves' and x.get('jp', 0) for x in D), 680); self.assertEqual(J['ベニスズメ（鳥）']['cls'][2], 'Aves'); self.assertEqual(J['シマアジ（鳥）']['cls'][2], 'Aves')
     def test_fish(self):  # 日本産魚類全種目録との照合

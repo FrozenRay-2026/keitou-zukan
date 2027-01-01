@@ -4,9 +4,6 @@
 マダカアワビ|Haliotis madaka|ミミガイ科|||E
 メガイアワビ|Haliotis gigantea|ミミガイ科|||E
 バイ|Babylonia japonica||||E
-ホラガイ|Charonia tritonis|フジツガイ科|||E
-ボウシュウボラ|Charonia lampas|フジツガイ科|||E
-アラムシロガイ|Reticunassa festiva|ムシロガイ科|||E
 マガキガイ|Conomurex luhuanus||||E
 タツナミガイ|Dolabella auricularia|アメフラシ科|||E
 アオウミウシ|Hypselodoris festiva|イロウミウシ科|||E
@@ -24,8 +21,6 @@
 ナミガイ|Panopea japonica||||E
 ベニガイ|Pharaonella sieboldii|ニッコウガイ科|||E
 マベガイ|Pteria penguin|ウグイスガイ科|||E
-クロチョウガイ|Pinctada margaritifera|ウグイスガイ科|||E
-ザルガイ|Vasticardium burchardi|ザルガイ科|||E
 マツカサガイ|Pronodularia japanensis|イシガイ科|||E
 ナメクジ|Meghimatium bilineatum|ナメクジ科|||E
 ヤマナメクジ|Meghimatium fruhstorferi|ナメクジ科|||E
@@ -44,7 +39,6 @@
 ヤマタニシ|Cyclophorus herklotsi|ヤマタニシ科|||Y
 キセルガイモドキ|Mirus reinianus|キセルガイモドキ科|||Y
 コウイカ|Acanthosepion esculentum|コウイカ科|||C
-ハナイカ|Metasepia tullbergi|コウイカ科|||C
 シリヤケイカ|Sepiella japonica|コウイカ科|||C
 ミミイカ|Euprymna morsei|ダンゴイカ科|||C
 アオリイカ|Sepioteuthis lessoniana|ヤリイカ科|||C
@@ -55,7 +49,6 @@
 スルメイカ|Todarodes pacificus|アカイカ科|||C
 アカイカ|Ommastrephes bartramii|アカイカ科|||C
 ソデイカ|Thysanoteuthis rhombus|ソデイカ科|||C
-ミズダコ|Enteroctopus dofleini||||C
 ヒョウモンダコ|Hapalochlaena fasciata|マダコ科|||C
 アオイガイ|Argonauta argo|カイダコ科|||C
 カンテンダコ|Haliphron atlanticus|カンテンダコ科|||C
@@ -328,3 +321,29 @@
 ナミコムカデ|Hanseniella caldaria|ナミコムカデ科|||CB
 アカヤスデ|Nedyopus tambanus|ヤケヤスデ科|||CB
 ヤンバルトサカヤスデ|Chamberlinius hualienensis|ヤケヤスデ科|||NI
+ヒザラガイ|Liolophura japonica|クサズリガイ科|Acanthopleura japonica||JA
+アコヤガイ|Pinctada fucata martensii|ウグイスガイ科|Pinctada martensii||JA
+カガミガイ|Dosinia japonica|マルスダレガイ科|Phacosoma japonicum||JA
+コタマガイ|Macridiscus melanaegis|マルスダレガイ科|Gomphina melanaegis||JA
+オキアサリ|Macridiscus semicancellata|マルスダレガイ科|Macridiscus multifarius||JA
+スダレハマグリ|Marcia japonica|マルスダレガイ科|Katelysia japonica||JA
+ウバガイ|Spisula sachalinensis|バカガイ科|Pseudocardium sachalinense||JA
+クボガイ|Chlorostoma lischkei|サザエ科|Tegula lischkei||JA
+オオヘビガイ|Thylacodes adamsii|ムカデガイ科|Serpulorbis imbricatus||JA
+ホウシュノタマ|Notocochlis gualteriana|タマガイ科|Natica gualteriana||JA
+ザルガイ|Acrosterigma burchardi|ザルガイ科|Vasticardium burchardi||JA
+フジノハナガイ|Donax semigranosus|フジノハナガイ科|Chion semigranosus||JA
+アラムシロ|Nassarius festivus|ムシロガイ科|Reticunassa festiva||JA
+ナミノコガイ|Donax cuneatus|フジノハナガイ科|||JA
+ボウシュウボラ|Charonia lampas|フジツガイ科|||JA
+ホラガイ|Charonia tritonis|フジツガイ科|||JA
+クロチョウガイ|Pinctada margaritifera|ウグイスガイ科|||JA
+レイシガイ|Reishia bronni|アッキガイ科|||JA
+ハナイカ|Metasepia tullbergi|コウイカ科|||JA
+ツメタガイ|Glossaulax didyma|タマガイ科|Neverita didyma||JA
+タマキガイ|Glycymeris vestita|タマキガイ科|||JA
+コウロエンカワヒバリガイ|Xenostrobus securis|イガイ科|||JA
+ミズダコ|Enteroctopus dofleini|マダコ科|||JA
+イボニシ|Reishia clavigera|アッキガイ科|Thais clavigera||JA
+バカガイ|Mactra chinensis|バカガイ科|||JA
+マテガイ|Solen strictus|マテガイ科|||JA

@@ -3949,7 +3949,6 @@
 "kugenumaensis": "鵠沼（神奈川）の",
 "chibensis": "千葉の",
 "rikuchina": "陸奥・陸中（東北）の",
-"sachalinense": "サハリンの",
 "sachalinensis": "サハリンの",
 "camtschaticus": "カムチャツカの",
 "ussuriensis": "ウスリーの",
@@ -7124,6 +7123,8 @@
 "Zosterops": "メジロ属",
 "Zoysia": "シバ属",
 "Zyxomma": "オオメトンボ属",
-"Pristis": "オオノコギリエイ属"
+"Pristis": "オオノコギリエイ属",
+"Liolophura": "ヒザラガイ属",
+"Notocochlis": "ホウシュノタマ属"
 }
 }
