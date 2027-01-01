@@ -175,7 +175,7 @@ WHERE a.ja = '鳥綱' AND s.rank = '種';
 | `unverified.txt` | **説明を載せない名簿。** 確かめられたら行を消す |
 | `vague.txt` `keep.txt` `regions.txt` | あいまいな科、クイズに残す海外の種、国内と世界の区別 |
 | `redlist.psv` `status.psv` `area.psv` | レッドリスト、固有種と渡り、国内の分布 |
-| `desc.psv` | くわしい説明。記事を1つずつ読んで要約する。記事にないことは書かない。機械で抜き出さない。`tools/desc_queue.py` で次に書く種を出し、`tools/read_wiki.html` で記事の要点を並べて読む |
+| `desc.psv` | くわしい説明。記事を1つずつ読んで要約する。記事にないことは書かない。機械で抜き出さない。`tools/desc_queue.py` で次に書く種を出し、`tools/read_wiki.html` で記事の要点を並べて読む。書いたあと `tools/check_desc.html` で、数字と生物名が元の記事にあるかを調べる（どちらも一時的に docs/ へ置いて開き、終わったら消す） |
 | `jawiki.psv` `jawiki_genus.psv` | 日本語版Wikipediaの記事の有無（全件）。`tools/check_wiki.html`、`check_wiki_names.html`、`check_wiki_ranks.html` で調べる |
 | `photo_ids.psv` | 目で見て選んだ写真の番号。候補は `tools/collect_photos.html` で集める |
 | `articles.psv` `wiki.psv` `photos.psv` `inat.psv` | 開く記事、記事や写真がない種、写真の差し替え、iNaturalistの写真 |
