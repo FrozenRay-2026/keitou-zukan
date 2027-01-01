@@ -1,0 +1,11 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex"><title>貝の学名を調べる</title>
+<body style="font:11px sans-serif"><p id="m">調べています</p><pre id="r" style="white-space:pre-wrap"></pre><script>
+// 保守用。軟体動物の学名・科・目を MolluscaBase（WoRMSの窓口）と比べて、違うものだけを並べる。使うときだけ docs/ に置く
+(async()=>{const D=await(await fetch('taxa.json')).json(),L=D.filter(t=>t.rank==='種'&&t.cls[1]==='Mollusca'),m=document.getElementById('m'),o=[],no=[],od={},Z=ms=>new Promise(z=>setTimeout(z,ms));let same=0,bad=0;
+for(let i=0;i<L.length;i+=40){const g=L.slice(i,i+40);let r=null;for(let k=0;k<3&&!r;k++){try{const s=await fetch('https://www.marinespecies.org/rest/AphiaRecordsByMatchNames?'+g.map(t=>'scientificnames[]='+encodeURIComponent(t.sci)).join('&')+'&marine_only=false');r=await s.json()}catch(e){await Z(1500)}}
+if(!r){bad+=g.length;continue}
+g.forEach((t,j)=>{const a=(r[j]||[]).filter(x=>x.phylum==='Mollusca'),e=a.find(x=>x.status==='accepted')||a[0];if(!e){no.push(t.ja+'='+t.sci);return}
+const n=e.valid_name||e.scientificname,w=[];if(n!==t.sci)w.push('N '+t.sci+' > '+n+' ['+e.status+','+e.match_type+(a.length>1?','+a.length:'')+']');if(e.family!==t.cls[4])w.push('F '+t.cls[4]+' > '+e.family);if((e.order||'')!==t.cls[3]){const k=t.cls[3]+' > '+e.order;((od[k]??={})[e.family]??=0);od[k][e.family]++}
+if(w.length)o.push(t.ja+('checked'in t?'':'*')+' '+w.join(' / '));else same++});m.textContent='調べています '+i;await Z(1000)}
+document.getElementById('r').textContent='一致 '+same+' 失敗 '+bad+'\n違い '+o.length+'\n'+o.join('\n')+'\n\nない '+no.length+'\n'+no.join(', ')+'\n\n目\n'+Object.entries(od).map(([k,v])=>k+': '+Object.entries(v).map(x=>x.join('')).join(' ')).join('\n');m.textContent='終わり'})()
+</script>
