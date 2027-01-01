@@ -1,0 +1,14 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Wikipediaの記事の有無を調べる</title>
+<body style="margin:0;font:11px sans-serif"><canvas id="c" width="720" height="700" style="display:block;image-rendering:pixelated"></canvas><p id="m">調べています</p><pre id="r" style="white-space:pre-wrap"></pre>
+<script>
+// 保守用。docs/ に置いて開くと、種と科ごとに [記事あり, 転送, 学名が本文にない] を白黒のマスで描き、転送先などを文字で出す。tools/wiki_read2.py が読む
+(async()=>{const T=(await(await fetch('taxa.json')).json()).filter(t=>['種','科'].includes(t.rank)),sh=t=>t.ja.replace(/（.*/,'').replace(/ .*/,''),name=t=>t.wiki_group?sh(t):t.wiki||sh(t),N=T.length,F=Array.from({length:N},()=>[0,0,0]),R=[],O=[];let bad=0;
+const m=document.getElementById('m'),names=[...new Set(T.map(name))],D=new Map;
+const ask=async ts=>{for(let k=0;k<9;k++){try{let c={},nm=new Map,rd=new Map,pg=new Map;for(let z=0;z<40;z++){const r=await fetch('https://ja.wikipedia.org/w/api.php?origin=*',{method:'POST',body:new URLSearchParams({action:'query',format:'json',formatversion:2,redirects:1,prop:'revisions|pageprops',rvprop:'content',rvslots:'main',ppprop:'disambiguation',titles:ts.join('|'),...c})});if(!r.ok)throw 0;const j=await r.json(),q=j.query;if(!q)throw 0;(q.normalized||[]).forEach(x=>nm.set(x.from,x.to));(q.redirects||[]).forEach(x=>rd.set(x.from,x));q.pages.forEach(p=>pg.set(p.title,{...pg.get(p.title),...p}));if(!j.continue)break;c=j.continue}
+for(const n of ts){const a=nm.get(n)||n,d=rd.get(a),p=pg.get(d?d.to:a);if(!p)throw 0;D.set(n,{d,ok:!p.missing&&!p.invalid,dis:p.pageprops?.disambiguation!==undefined,tx:p.revisions?.[0]?.slots?.main?.content||''})}return}catch{await new Promise(z=>setTimeout(z,2000*(k+1)))}}bad+=ts.length};
+const G=[];for(let i=0;i<names.length;i+=50)G.push(names.slice(i,i+50));let done=0;await Promise.all([0,1].map(async()=>{for(;G.length;){await ask(G.shift());m.textContent=`${++done*50}/${names.length}`}}));
+T.forEach((t,i)=>{const x=D.get(name(t));if(!x||!x.ok)return;if(x.dis){O.push(`曖昧 ${t.id} ${name(t)}`);return}const S=[t.sci,...(t.alt||[])].map(s=>s.split(' ')),hit=S.some(s=>x.tx.includes(s[0])||s[1]&&x.tx.includes(s.at(-1).slice(0,-2)));F[i]=[1,x.d?1:0,hit?0:1];
+if(!hit)O.push(`${t.id} ${name(t)}${x.d?'>'+x.d.to:''}`);else if(x.d){const box=x.tx.slice(0,2500),own=t.rank==='科'?S.some(s=>box.includes(s[0])):S.some(s=>new RegExp("'''''?[^'\\n]*"+s.at(-1).slice(0,-2)).test(box));R.push(`${t.id}${own?'=':'~'}${x.d.to}${x.d.tofragment?'#'+x.d.tofragment:''}`)}});
+const c=document.getElementById('c').getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,720,700);c.fillStyle='#000';F.flat().forEach((v,i)=>{if(v)c.fillRect(i%180*4,(i/180|0)*4,4,4)});
+m.textContent=`完了 ${N} 記事${F.filter(f=>f[0]).length} 転送${R.length} 学名なし${O.length} 失敗${bad}`;document.getElementById('r').textContent=location.hash==='#o'?O.join(' / '):location.hash==='#s'?R.filter(x=>/^\d+=/.test(x)).join(' / '):R.filter(x=>!/^\d+=/.test(x)).join(' / ')})();
+</script>
