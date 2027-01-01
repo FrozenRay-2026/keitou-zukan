@@ -37,6 +37,9 @@ class T(unittest.TestCase):
         P = [t for t in T.values() if 'ph' in t]; self.assertGreater(len(P), 600); self.assertEqual(len({t['ph'] for t in P}), len(P))
         for t in P: self.assertRegex(t['ph'], r'^[ic]\d+$'); self.assertNotIn('np', t)
         self.assertEqual(T['オオタニシ']['cls'][3], 'Viviparida')
+        D = json.loads((R/'docs/desc.json').read_text('utf8')); I = {str(t['id']) for t in T.values() if 'na' not in t}
+        self.assertGreaterEqual(len(D), 197); self.assertFalse(set(D) - I, '記事のない種に要約がある')
+        for d in D.values(): self.assertFalse([w for v in d.values() for w in ('見分け', '照合', '　') if w in v]); self.assertTrue(all(len(v) < 160 for v in d.values()), d)
         for n in ('スズメ', 'カンタン', 'クロサギ'): self.assertNotIn('na', T[n])
         self.assertEqual(T['クロサギ']['wiki'], 'クロサギ (鳥)'); self.assertIn('na', T['ヘキチョウ']); self.assertFalse([n for n, t in T.items() if 'na' in t and 'wt' in t])
 

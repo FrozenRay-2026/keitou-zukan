@@ -136,6 +136,7 @@ git push origin HEAD:main   # 1分ほどで公開ページに反映
 | `ranks.json` | 界・門・綱・目の `学名: [和名, 注記]`。注記があるとその階級を問わない |
 | `laws.json` | 法令の区分。0 国内希少、1 特定外来、2 条件付特定外来、3 狩猟鳥獣、4 特別天然記念物、5 天然記念物、6 国際希少。**番号に意味があるので並べ替えない** |
 | `traits.json` | 生態などの問い。`q` 問い、`yes` 当てはまる種、`no` 当てはまらない種、`why` 解説、`ref` 資料 |
+| `desc.json` | くわしい説明。種のID → `分`分布 `食`食性 `形`形態 `成`発生・成長 `繁`繁殖 `識`識別点。日本語版Wikipediaの記事の要約 |
 | `study.json` | `rl` レッドリストの資料、`st` 固有種や渡りの区分、`sim` 識別点、`com` 共通問題、`lat` 学名の直訳 `[属名, 種小名]`、`gen` 属の和名 |
 
 ### 6.3 SQLite
@@ -174,6 +175,7 @@ WHERE a.ja = '鳥綱' AND s.rank = '種';
 | `unverified.txt` | **説明を載せない名簿。** 確かめられたら行を消す |
 | `vague.txt` `keep.txt` `regions.txt` | あいまいな科、クイズに残す海外の種、国内と世界の区別 |
 | `redlist.psv` `status.psv` `area.psv` | レッドリスト、固有種と渡り、国内の分布 |
+| `desc.psv` | くわしい説明。記事を1つずつ読んで要約する。記事にないことは書かない。機械で抜き出さない。`tools/read_wiki.html` で記事の要点を並べて読む |
 | `jawiki.psv` `jawiki_genus.psv` | 日本語版Wikipediaの記事の有無（全件）。`tools/check_wiki.html`、`check_wiki_names.html`、`check_wiki_ranks.html` で調べる |
 | `photo_ids.psv` | 目で見て選んだ写真の番号。候補は `tools/collect_photos.html` で集める |
 | `articles.psv` `wiki.psv` `photos.psv` `inat.psv` | 開く記事、記事や写真がない種、写真の差し替え、iNaturalistの写真 |
@@ -200,7 +202,6 @@ WHERE a.ja = '鳥綱' AND s.rank = '種';
 |---|---|
 | `tree`、`t-ID`、`g-科のID-属名` | 階層。円形の系統樹、検索、分類表、写真、解説へのリンク |
 | `law` | 法令種の一覧 |
-| `compare` | 似た種の識別、2〜3種の共通の分類群 |
 | `quiz` | クイズ、復習、模擬試験 |
 | `data` | 出どころ、注意、ライセンス |
 

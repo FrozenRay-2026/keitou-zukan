@@ -20,7 +20,7 @@ def fake(r):
 with sync_playwright() as p:
     g = p.chromium.launch(args=['--no-proxy-server']).new_context(viewport={'width': 390, 'height': 900}).new_page(); err = []
     g.on('pageerror', lambda e: err.append(str(e))); g.route('**/*', fake); wide = lambda: g.evaluate('document.documentElement.scrollWidth')
-    for v in ('', '#law', '#compare', '#data', '#t-9606'):
+    for v in ('', '#law', '#data', '#t-9606'):
         g.goto('about:blank'); g.goto(U + v); g.wait_for_selector('#kind option', state='attached'); g.wait_for_timeout(300); assert wide() <= 390, (v, wide())
         assert g.locator('footer a[href*="edrdg.org/edrdg/licence"]').is_visible(), v
     g.goto('about:blank'); g.goto(U + '#quiz'); g.wait_for_selector('.q'); cred = 0

@@ -466,6 +466,16 @@ for x in out:
     elif w: x.pop('wiki', None)
     if to: x['wt'] = to
 if JW: raise SystemExit('jawiki.psv に、サイトにない名前がある: ' + '、'.join(JW))
+# くわしい説明（日本語版Wikipediaの要約）。別ファイルにする
+DS = {}; fj = {x['ja']: x for x in out if x['rank'] == '種'}; fs = collections.defaultdict(list)
+for x in fj.values(): fs[short(x['ja'])].append(x)
+for l in (R/'data/desc.psv').read_text('utf8').splitlines():
+    if not l or l[0] == '#': continue
+    n, *v = l.split('|'); x = fj.get(n) or (fs[n][0] if len(fs[n]) == 1 else None); d = dict(w.split('=', 1) for w in v)
+    if not x: print('desc.psv に、サイトにない名前がある:', n); continue
+    if x['id'] in DS or len(d) != len(v) or set(d) - set('分食形成繁識') or not all(d.values()): raise SystemExit('desc.psv の書き方がおかしい: ' + n)
+    DS[x['id']] = d
+(R/'docs/desc.json').write_text(json.dumps(DS, ensure_ascii=False, indent=0) + '\n', 'utf8')
 (R/'docs/taxa.json').write_text('[\n' + ',\n'.join(dump(slim(x)) for x in out) + '\n]\n', 'utf8')
 (R/'docs/ranks.json').write_text(json.dumps(used, ensure_ascii=False, indent=0) + '\n', 'utf8')
 (R/'docs/laws.json').write_text(json.dumps(LAWS, ensure_ascii=False, indent=0) + '\n', 'utf8')
