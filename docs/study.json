@@ -4467,7 +4467,6 @@
 "imaizumii": "哺乳類学者の今泉吉典にちなむ",
 "tokudae": "動物学者の徳田御稔にちなむ",
 "miyabei": "植物学者の宮部金吾にちなむ",
-"yamashinai": "鳥類学者の山階芳麿にちなむ",
 "iwasakii": "岩崎卓爾（石垣島の測候所長）にちなむ",
 "ishikawae": "動物学者の石川千代松にちなむ",
 "kurodai": "貝類学者の黒田徳米にちなむ",
@@ -7401,6 +7400,16 @@
 "Zostera": "アマモ属",
 "Zosterops": "メジロ属",
 "Zoysia": "シバ属",
-"Zyxomma": "オオメトンボ属"
+"Zyxomma": "オオメトンボ属",
+"Ammophila@Sphecidae": "",
+"Arenaria@Scolopacidae": "キョウジョシギ属",
+"Chloris@Fringillidae": "カワラヒワ属",
+"Glaucidium@Strigidae": "",
+"Liparis@Liparidae": "クサウオ属",
+"Mallotus@Osmeridae": "",
+"Morus@Sulidae": "シロカツオドリ属",
+"Oenanthe@Apiaceae": "セリ属",
+"Pieris@Pieridae": "モンシロチョウ属",
+"Prunella@Prunellidae": "カヤクグリ属"
 }
 }

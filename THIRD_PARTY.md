@@ -23,10 +23,11 @@
 | [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project)（Electronic Dictionary Research and Development Group） | `data/jmdict.psv`、英名、一部の和名 | [CC BY-SA 4.0 と EDRDG の利用条件](https://www.edrdg.org/edrdg/licence.html)。出典の表示、同じ条件での配布、定期的な更新 | 全画面の下に表示。月1回を目安に `tools/update_jmdict.py` を動かす。学名がNCBIと一致した語だけを選び、形を変えている |
 | [日本語版Wikipedia](https://ja.wikipedia.org/)（各記事の執筆者） | 種と科の説明文、`data/notes_wiki.psv`、`data/area.psv`（分布）、`data/genus.psv` の W、`data/mammal_names.psv` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ja) | 文章は写さず書き直した。種のページに元の記事へのリンクがあり、執筆者は記事の履歴で分かる |
 | [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy)（PyPIの ncbi-taxon-db） | 学名、親子関係、ID | 米国政府機関のデータ。利用の制限は付けられていない | 出典を表示 |
-| [国土交通省 河川水辺の国勢調査のための生物リスト 令和8年度版](https://www.nilim.go.jp/lab/fbg/ksnkankyo/) | `data/ksn.psv`、`data/checklist.psv` の K（鳥681種）、`data/genus.psv` の K、`data/orders.psv`・`data/fish_old_orders.psv` | [公共データ利用規約 第1.0版](https://www.mlit.go.jp/link.html)。出典と、加工したことの表示 | 「河川水辺の国勢調査のための生物リスト 令和8年度版」（国土交通省）を加工して作成 |
+| [国土交通省 河川水辺の国勢調査のための生物リスト 令和8年度版](https://www.nilim.go.jp/lab/fbg/ksnkankyo/) | `data/ksn.psv`、`data/genus.psv` の K、`data/orders.psv`・`data/fish_old_orders.psv` | [公共データ利用規約 第1.0版](https://www.mlit.go.jp/link.html)。出典と、加工したことの表示 | 「河川水辺の国勢調査のための生物リスト 令和8年度版」（国土交通省）を加工して作成 |
 | 環境省の一覧とレッドリスト | `data/laws.psv`、`data/redlist.psv` | [公共データ利用規約 第1.0版](https://www.env.go.jp/mail.html)。同上 | 環境省の各資料（URLは `docs/laws.json` と `data/redlist.psv`）を加工して作成 |
 | 法令（種の保存法施行令など） | `data/laws.psv` | 法令の条文や告示は著作権の対象にならない | 出典を表示 |
 | [日本産魚類全種目録 ver. 44](https://www.museum.kagoshima-u.ac.jp/staff/motomura/jaf.html)（本村浩之、2026年） | `data/fish44.psv`（1,368種の和名・学名・科・目）、`data/fish.psv`（2020年版） | エクセル版は「利用は自由ですが，できればご一報ください」。引用の形が決まっている | 下の「引用」。収録種の名前だけを使い、分布や備考の欄は入れていない |
+| [日本鳥類目録 改訂第8版 掲載鳥類リスト](https://ornithology.jp/checklist.html)（日本鳥学会、2024年10月8日 ver.1） | `data/checklist.psv` の OSJ、`data/genus.psv` の O | ファイルの注意書きに「利用者の責任において二次的に加工して使用することができます」とある | 出典を表示。和名・学名・科だけを使う |
 | [日本産爬虫両生類標準和名リスト 2026年7月2日版](https://herpetology.jp/wamei/index_j.php)（日本爬虫両棲類学会） | `data/checklist.psv` の H | 典拠を示さず自由に使える | 出典を表示 |
 
 ## 名前の確認に使ったもの
@@ -62,5 +63,6 @@
 
 - 本村浩之．2026．日本産魚類全種目録．これまでに記録された日本産魚類全種の現在の標準和名と学名．Online ver. 44．https://www.museum.kagoshima-u.ac.jp/staff/motomura/jaf.html
 - 川田伸一郎・岩佐真宏・福井 大・新宅勇太・天野雅男・下稲葉さやか・樽 創・姉崎智子・鈴木 聡・押田龍夫・横畑泰志．2021．世界哺乳類標準和名リスト2021年度版．https://www.mammalogy.jp/list/index.html
+- 日本鳥学会．2024．日本鳥類目録 改訂第8版．https://ornithology.jp/checklist.html
 - 日本爬虫両棲類学会．2026．日本産爬虫両生類標準和名リスト（2026年7月2日版）．https://herpetology.jp/wamei/
 - JMdict is the property of the Electronic Dictionary Research and Development Group, and is used in conformance with the Group's licence.

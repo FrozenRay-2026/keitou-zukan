@@ -2857,3 +2857,14 @@ Zostera|アマモ属|K
 Zosterops|メジロ属|K
 Zoysia|シバ属|K
 Zyxomma|オオメトンボ属|K
+# 同じ綴りの属が別の仲間にもあるとき。属@科の学名|和名|出典。和名が空なら学名で示す（O=日本鳥学会の掲載鳥類リスト）
+Ammophila@Sphecidae||
+Arenaria@Scolopacidae|キョウジョシギ属|O
+Chloris@Fringillidae|カワラヒワ属|O
+Glaucidium@Strigidae||
+Liparis@Liparidae|クサウオ属|K
+Mallotus@Osmeridae||
+Morus@Sulidae|シロカツオドリ属|W
+Oenanthe@Apiaceae|セリ属|K
+Pieris@Pieridae|モンシロチョウ属|W
+Prunella@Prunellidae|カヤクグリ属|O

@@ -74,6 +74,17 @@ class T(unittest.TestCase):
             elif t['ja'] in nv: self.assertFalse(t.get('note'), t['ja'])
         for f in ('index.html', 'quiz.js', 'taxa.json'): self.assertNotIn('照合', (R/'docs'/f).read_text('utf8'))
 
+    def test_homonym_genus(self):
+        """綴りが同じ別の仲間の属と取り違えていない"""
+        g = json.loads((R/'docs/study.json').read_text('utf8'))['gen']; f = lambda n: g.get(J[n]['cls'][5] + '@' + J[n]['cls'][4], g.get(J[n]['cls'][5]))
+        for n, w in {'モンシロチョウ': 'モンシロチョウ属', 'アセビ': 'アセビ属', 'クサウオ': 'クサウオ属', 'キョウジョシギ': 'キョウジョシギ属', 'セリ': 'セリ属', 'ウツボグサ': 'ウツボグサ属', 'イワヒバリ': 'カヤクグリ属', 'カラフトシシャモ': ''}.items(): self.assertEqual(f(n), w, n)
+        self.assertEqual(J['マルテンスマツムシ']['cls'][1:5:3], ['Mollusca', 'Columbellidae'])
+
+    def test_birds_osj(self):
+        """鳥は日本鳥学会の掲載鳥類リストのとおり"""
+        V = [l.split('|') for l in (R/'data/checklist.psv').read_text('utf8').splitlines() if l.endswith('|OSJ')]; self.assertEqual(sum(len(v[1].split()) == 2 for v in V), 681)
+        for ja, sci, fam, _ in V: self.assertEqual((J[ja]['sci'], M[J[ja]['parent']]['ja'].split('（')[0], J[ja]['jp']), (sci, fam, 1)); self.assertIn('日本鳥類目録', J[ja]['checked'])
+
     def test_licence(self):
         """再配布できない表や改変禁止の写真が入っておらず、出典の表示がある"""
         self.assertFalse((R/'data/mammal.psv').exists()); self.assertFalse(list(R.glob('**/*.xlsx')) + list(R.glob('**/*.pdf')))
@@ -115,7 +126,7 @@ class T(unittest.TestCase):
     def test_homonyms(self):  # 同じ綴りの別分類群と取り違えていないか
         self.assertIn('脊索動物', line('脊椎動物')); self.assertEqual(line('カワゲラ目')[1], '昆虫綱'); self.assertIn('カワゲラ目', line('カワゲラ科'))
     def test_checklist(self):
-        self.assertEqual(sum('checked' in x for x in D), 6414)
+        self.assertEqual(sum('checked' in x for x in D), 6415)
         self.assertEqual(J['ニホンスッポン']['sci'], 'Pelodiscus japonicus'); self.assertIn('Astur gentilis', J['オオタカ']['alt'])
     def test_birds(self): self.assertGreaterEqual(sum(x['rank'] == '種' and x['cls'][2] == 'Aves' and x.get('jp', 0) for x in D), 680); self.assertEqual(J['ベニスズメ（鳥）']['cls'][2], 'Aves'); self.assertEqual(J['シマアジ（鳥）']['cls'][2], 'Aves')
     def test_fish(self):  # 日本産魚類全種目録との照合
