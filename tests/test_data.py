@@ -37,6 +37,8 @@ class T(unittest.TestCase):
         P = [t for t in T.values() if 'ph' in t]; self.assertGreater(len(P), 600); self.assertEqual(len({t['ph'] for t in P}), len(P))
         for t in P: self.assertRegex(t['ph'], r'^[ic]\d+$'); self.assertNotIn('np', t)
         self.assertEqual(T['オオタニシ']['cls'][3], 'Viviparida')
+        for n in ('スズメ', 'カンタン', 'クロサギ'): self.assertNotIn('na', T[n])
+        self.assertEqual(T['クロサギ']['wiki'], 'クロサギ (鳥)'); self.assertIn('na', T['ヘキチョウ']); self.assertFalse([n for n, t in T.items() if 'na' in t and 'wt' in t])
 
     def test_fish_orders(self):
         """魚は全種に目がある。目の移り変わりが科についている"""

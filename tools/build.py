@@ -457,6 +457,16 @@ for x in out:
     if x['ja'] in NW: x['note'] = NW.pop(x['ja'])
     elif x.get('note') and x['ja'] in NV: x['note'] = ''  # 確かめていない説明は載せない
 if NW: raise SystemExit('notes_wiki.psv に、サイトにない名前がある: ' + '、'.join(NW))
+# 記事の有無。na=日本語版Wikipediaに記事がない（「記事を探す」を出す）、wiki=記事名、wt=転送されて開く記事の名前
+JW = {n: (w, to) for n, w, to in rows('jawiki.psv')}
+for x in out:
+    if x['rank'] not in ('種', '科'): continue
+    x.pop('na', None); w, to = JW.pop(x['ja'], ('', ''))
+    if w == '-': x['na'] = 1
+    elif w and w != short(x['ja']): x['wiki'] = w
+    elif w: x.pop('wiki', None)
+    if to: x['wt'] = to
+if JW: raise SystemExit('jawiki.psv に、サイトにない名前がある: ' + '、'.join(JW))
 (R/'docs/taxa.json').write_text('[\n' + ',\n'.join(dump(slim(x)) for x in out) + '\n]\n', 'utf8')
 (R/'docs/ranks.json').write_text(json.dumps(used, ensure_ascii=False, indent=0) + '\n', 'utf8')
 (R/'docs/laws.json').write_text(json.dumps(LAWS, ensure_ascii=False, indent=0) + '\n', 'utf8')
