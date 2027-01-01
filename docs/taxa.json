@@ -6231,7 +6231,7 @@
 {"id":105407,"sci":"Ecklonia cava","ja":"カジメ","rank":"種","jp":1,"parent":35120,"cls":["Chromista","Ochrophyta","Phaeophyceae","Laminariales","Lessoniaceae","Ecklonia"]},
 {"id":-158868733,"sci":"Ecklonia kurome","ja":"クロメ","rank":"種","manual":1,"jp":1,"parent":35120,"cls":["Chromista","Ochrophyta","Phaeophyceae","Laminariales","Lessoniaceae","Ecklonia"],"np":1},
 {"id":309737,"sci":"Cladosiphon okamuranus","ja":"オキナワモズク","rank":"種","jp":1,"parent":66220,"cls":["Chromista","Ochrophyta","Phaeophyceae","Ectocarpales","Chordariaceae","Cladosiphon"]},
-{"id":31333,"sci":"Analipus japonicus","ja":"マツモ（藻）","rank":"種","jp":1,"parent":31334,"cls":["Chromista","Ochrophyta","Phaeophyceae","Ralfsiales","Ralfsiaceae","Analipus"]},
+{"id":31333,"sci":"Analipus japonicus","ja":"マツモ（藻）","rank":"種","jp":1,"parent":31334,"cls":["Chromista","Ochrophyta","Phaeophyceae","Ralfsiales","Ralfsiaceae","Analipus"],"na":1},
 {"id":3012,"sci":"Fucus distichus","ja":"ヒバマタ","rank":"種","jp":1,"parent":3010,"cls":["Chromista","Ochrophyta","Phaeophyceae","Fucales","Fucaceae","Fucus"],"wt":"ヒバマタ属"},
 {"id":200423,"sci":"Padina arborescens","ja":"ウミウチワ","rank":"種","jp":1,"parent":2874,"cls":["Chromista","Ochrophyta","Phaeophyceae","Dictyotales","Dictyotaceae","Padina"],"np":1,"na":1},
 {"id":88428,"sci":"Meristotheca papulosa","ja":"トサカノリ","rank":"種","jp":1,"parent":31441,"cls":["Plantae","Rhodophyta","Florideophyceae","Gigartinales","Solieriaceae","Meristotheca"],"np":1,"na":1},
