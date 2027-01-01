@@ -33,7 +33,7 @@ class T(unittest.TestCase):
         R = pathlib.Path(__file__).parents[1]; T = {t['ja']: t for t in json.loads((R/'docs/taxa.json').read_text('utf8')) if t['rank'] == '種'}
         for l in (R/'data/photos.psv').read_text('utf8').splitlines():
             if l[0] == '#': continue
-            n, f, _ = l.split('|'); self.assertEqual(T[n].get('pic'), f or '-'); self.assertEqual(bool(T[n].get('np')), not f and 'inat' not in T[n])
+            n, f, _ = l.split('|'); n = {'スナヤツメ（北方種）': 'キタスナヤツメ（スナヤツメ北方種）'}.get(n, n); self.assertEqual(T[n].get('pic'), f or '-'); self.assertEqual(bool(T[n].get('np')), not f and 'inat' not in T[n])
         self.assertEqual(T['オオタニシ']['cls'][3], 'Viviparida')
 
     def test_fish_orders(self):
@@ -45,6 +45,19 @@ class T(unittest.TestCase):
         f = {t['sci']: t for t in T if t['rank'] == '科'}
         self.assertEqual(f['Pomacentridae']['oh'], ['スズキ目', '未定', 'ギンポ目']); self.assertEqual(f['Chaetodontidae']['oh'][1:], ['チョウチョウウオ目', 'ニザダイ目'])
         self.assertEqual({t['cls'][3] for t in F} - {t['sci'] for t in T if t['rank'] == '目'}, set())
+
+    def test_fish44(self):
+        """目録 ver. 44 の魚は、科・目・和名が目録のとおり"""
+        import json, pathlib
+        R = pathlib.Path(__file__).parents[1]; T = json.loads((R/'docs/taxa.json').read_text('utf8')); M = {t['id']: t for t in T}
+        V = [t for t in T if 'ver. 44' in t.get('checked', '')]; rows = [l.rstrip('\n').split('|') for l in (R/'data/fish44.psv').read_text('utf8').splitlines() if l[0] != '#']
+        self.assertEqual(len(V), len(rows)); N = {t['ja']: t for t in V} | {t['ja'].split('（')[0]: t for t in V}
+        for o, nj, sci, fj, fam, od, un in rows:
+            t = N[nj or o]; f = M[t['parent']]; self.assertEqual((t['cls'][4], t['cls'][3], f['sci'], f.get('cls', [None]*4)[3]), (fam, od, fam, od), o)
+            if fj: self.assertEqual(f['ja'].split('（')[0], fj)
+            if sci: self.assertEqual(t['sci'], sci)
+        self.assertEqual(N['マゴチ']['un'], 'Platycephalus sp. 2'); self.assertEqual(N['サンマ']['pf'], 'サンマ科'); self.assertNotIn('pf', N['マハタ']); self.assertEqual(N['ヒラメ']['cls'][3], 'Carangiformes')
+        self.assertNotIn('アカネキンチャクダイ', N)
 
     def test_notes_checked(self):
         """確かめていない説明が載っていない"""
@@ -83,11 +96,11 @@ class T(unittest.TestCase):
             if x['rank'] == '科': self.assertIn(x['id'], used, x['ja'])
     def test_known_families(self):
         for s, f in {'オナガ':'カラス科','ルリビタキ':'ヒタキ科','ホオジロ':'ホオジロ科','ウグイス':'ウグイス科','ヤマサナエ':'サナエトンボ科','コオニヤンマ':'サナエトンボ科',
-                     'オイカワ':'コイ科','ヤマカガシ':'ナミヘビ科','ヤマセミ':'カワセミ科','ニホンカモシカ':'ウシ科','カワネズミ':'トガリネズミ科','ラッコ':'イタチ科'}.items(): self.assertEqual(line(s)[1], f)
+                     'オイカワ':'クセノキプリス科','ヤマカガシ':'ナミヘビ科','ヤマセミ':'カワセミ科','ニホンカモシカ':'ウシ科','カワネズミ':'トガリネズミ科','ラッコ':'イタチ科'}.items(): self.assertEqual(line(s)[1], f)
     def test_homonyms(self):  # 同じ綴りの別分類群と取り違えていないか
         self.assertIn('脊索動物', line('脊椎動物')); self.assertEqual(line('カワゲラ目')[1], '昆虫綱'); self.assertIn('カワゲラ目', line('カワゲラ科'))
     def test_checklist(self):
-        self.assertEqual(sum('checked' in x for x in D), 6384)
+        self.assertEqual(sum('checked' in x for x in D), 6402)
         self.assertEqual(J['ニホンスッポン']['sci'], 'Pelodiscus japonicus'); self.assertIn('Astur gentilis', J['オオタカ']['alt'])
     def test_birds(self): self.assertGreaterEqual(sum(x['rank'] == '種' and x['cls'][2] == 'Aves' and x.get('jp', 0) for x in D), 680); self.assertEqual(J['ベニスズメ（鳥）']['cls'][2], 'Aves'); self.assertEqual(J['シマアジ（鳥）']['cls'][2], 'Aves')
     def test_fish(self):  # 日本産魚類全種目録との照合

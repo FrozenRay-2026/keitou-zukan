@@ -1,4 +1,4 @@
-# NCBIの目がない科・目が古い科に、別の資料の目を当てる。科|目の学名|目の和名|出典（K=国土交通省 河川水辺の国勢調査のための生物リスト 令和8年度版で補う、R=同リストの目で置き換える、F=魚類。Eschmeyer's Catalog of Fishes の分類ページ（2026-12-30取得）の目で置き換える）。カレイ目は、同カタログではアジ目だが、図鑑・試験で広く使われるため残した
+# NCBIの目がない科・目が古い科に、別の資料の目を当てる。科|目の学名|目の和名|出典（K=国土交通省 河川水辺の国勢調査のための生物リスト 令和8年度版で補う、R=同リストの目で置き換える、F=魚類。Eschmeyer's Catalog of Fishes の分類ページ（2026-12-30取得）の目で置き換える）。日本産魚類全種目録 ver. 44 の目とも同じ。カレイ目の科もアジ目に入れた
 Arenicolidae|Capitellida|イトゴカイ目|K
 Capitellidae|Capitellida|イトゴカイ目|K
 Chaetopteridae|Spionida|スピオ目|K
@@ -85,3 +85,11 @@ Chydoridae|Cladocera|ミジンコ目|R
 Cyzicidae|Conchostraca|カイエビ目|R
 Amphinomidae|Amphinomida|ウミケムシ目|R
 Onchidiidae|Onchidiida|ドロアワモチ目|R
+Bothidae|Carangiformes|アジ目|F
+Citharidae|Carangiformes|アジ目|F
+Cynoglossidae|Carangiformes|アジ目|F
+Paralichthyidae|Carangiformes|アジ目|F
+Pleuronectidae|Carangiformes|アジ目|F
+Poecilopsettidae|Carangiformes|アジ目|F
+Samaridae|Carangiformes|アジ目|F
+Soleidae|Carangiformes|アジ目|F

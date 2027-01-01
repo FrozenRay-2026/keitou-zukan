@@ -49,7 +49,7 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   const some = (a, n) => { if (a.length <= n) return a.filter(ok); const o = new Set(); for (let i = 0; i < n * 3 && o.size < n; i++) { const x = rnd(a); if (ok(x)) o.add(x) } return [...o] };
   const fam = t => M.get(t.parent), k = (t, r) => t.cls[LV[r]];
   const gname = (t, r) => r === '属' ? k(t, r) : r === '科' ? short(fam(t)) : (RN[k(t, r)] || [k(t, r)])[0].replace(/（.*/, '');
-  const settled = (t, r) => !!k(t, r) && (r === '科' ? !fam(t).nameless : r === '属' ? !(t.alt || []).some(a => a.split(' ')[0] !== k(t, r)) : !(RN[k(t, r)] || [])[1] && !(r === '目' && (fam(t).oh || fam(t).on)));
+  const settled = (t, r) => !!k(t, r) && (r === '科' ? !fam(t).nameless && !t.pf : r === '属' ? !(t.alt || []).some(a => a.split(' ')[0] !== k(t, r)) : !(RN[k(t, r)] || [])[1] && !(r === '目' && (fam(t).oh || fam(t).on)));
   const area = new Map(SP.map(t => [t.id, t.cls[0] === 'Plantae' ? '植物' : t.cls[0] !== 'Animalia' ? 'ほか' : k(t, '綱') === 'Mammalia' ? '哺乳類' : k(t, '綱') === 'Aves' ? '鳥類' : ['Reptilia', 'Amphibia'].includes(k(t, '綱')) ? '爬虫類・両生類' :
     under(t, 'Vertebrata') ? '魚類' : k(t, '綱') === 'Insecta' ? '昆虫類' : k(t, '門') === 'Arthropoda' ? '昆虫以外の節足動物' : 'ほか']));
   const VAG = STN.findIndex(n => /まれな鳥/.test(n));
@@ -104,8 +104,8 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
     return { b: b.id, q: `${b.ja}にもっとも近縁なものはどれ？`, a: a[0].id, c: [a[0], ...d.map(x => x[0])].map(x => opt(x, null, y => { const l = L.get(y.id); let i = 0; while (l[i] === lb[i]) i++; return short(M.get(lb[i - 1])) + 'まで共通' })), f: b.parent, w: score(h, t) * (giveaway(short(b), short(a[0]), d.map(x => short(x[0]))) ? .03 : 1) * (area.get(b.id) === 'ほか' ? 2 : 1) * (['Animalia', 'Metazoa', 'Bilateria'].includes(anc.sci) ? 0 : 1), e: `この中では、${short(b)}と${short(a[0])}だけが${short(anc)}に含まれます。` };
   };
   const sci = (b, pool) => {
-    if ((b.alt || []).length || Math.random() > nw(b) / 4 * (told(b, 1) ? 1 : told(b, 0) ? .4 : .05)) return;
-    const d = rivals(b, '属', 3, x => (native(x) ? sw(x) * (nw(x) || .05) : 0) * ((x.alt || []).length ? 0 : 1) * (x.parent === b.parent ? 3 : 1), SP); if (d.length < 3 || new Set(d.map(x => x.sci)).size < 3 || !d.every(native)) return;
+    if (b.un || (b.alt || []).length || Math.random() > nw(b) / 4 * (told(b, 1) ? 1 : told(b, 0) ? .4 : .05)) return;
+    const d = rivals(b, '属', 3, x => (native(x) ? sw(x) * (nw(x) || .05) : 0) * (x.un || (x.alt || []).length ? 0 : 1) * (x.parent === b.parent ? 3 : 1), SP); if (d.length < 3 || new Set(d.map(x => x.sci)).size < 3 || !d.every(native)) return;
     const all = [b, ...d], rev = Math.random() < .35;
     return { q: rev ? `学名が ${b.sci} の生き物はどれ？` : `${b.ja}の学名はどれ？`, a: b.id, c: all.map(x => ({ i: x.id, r: x.id, t: rev ? x.ja : x.sci, s: rev ? x.sci : x.ja, sci: !rev })), f: b.parent, w: area.get(b.id) === 'ほか' ? .3 : 1, e: `${short(b)}の学名は ${b.sci}（${short(fam(b))}）。` };
   };
@@ -118,7 +118,7 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   // 説明が似すぎている種どうしは、答えが1つに決まらないので並べない
   const bi = s => new Set([...s].slice(0, -1).map((c, i) => c + s[i + 1])), sameText = (x, y) => { if (!x.note || !y.note) return false; const a = bi(x.note), c = bi(y.note); let n = 0; for (const k of a) if (c.has(k)) n++; return n / Math.min(a.size, c.size) > .5 };
   const feature = (b, pool) => {
-    if (Math.random() < .3) { const f = fam(b), s = short(f).replace(/科$/, ''); if (!f.note || f.vague || f.nv || f.note.includes(s) || f.note.includes(short(b))) return; const all = [b]; for (const x of mix(rivals(b, '科', 12, () => 1, SP))) if (all.length < 4 && !fam(x).nameless && !all.some(y => y.parent === x.parent)) all.push(x); if (all.length < 4) return;
+    if (Math.random() < .3) { const f = fam(b), s = short(f).replace(/科$/, ''); if (b.pf || !f.note || f.vague || f.nv || f.note.includes(s) || f.note.includes(short(b))) return; const all = [b]; for (const x of mix(rivals(b, '科', 12, () => 1, SP))) if (all.length < 4 && !fam(x).nameless && !all.some(y => y.parent === x.parent)) all.push(x); if (all.length < 4) return;
       return { q: `次の特徴をもつ科はどれ？「${f.note}」`, a: f.id, c: all.map(x => ({ i: x.parent, r: x.id, t: short(fam(x)), s: '例: ' + short(x) })), f: f.id, w: 1, e: `${short(f)}（${f.sci}）。` } }
     if (!b.note || b.nv || b.note.length < 15 || b.note.includes(short(b)) || /ない。$/.test(b.note) && b.note.length < 20) return;
     // 説明は近い仲間にも当てはまることがあるので、同じ属の種は並べない。科の説明と似た内容なら、同じ科の種も並べない
@@ -127,7 +127,7 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
     if (d.some(x => sameText(b, x) || x.parent === b.parent && (!x.note || b.note.length < 20))) return;
     return { q: `最もよく当てはまるものはどれ？「${b.note}」`, a: b.id, c: [b, ...d].map(x => opt(x)), f: b.parent, w: d.some(x => x.parent === b.parent) ? 1.5 : 1, e: `${short(b)}（${short(fam(b))}）。` };
   };
-  const write = b => fam(b).nameless ? null : ({ b: b.id, q: `${b.ja}は何科？ 科名を書いてください。`, a: b.parent, c: [], in: 1, f: b.parent, w: has(short(b), short(fam(b))) ? .01 : has(short(b), 'ネズミ科') || [...new Set((IX[3].get(b.cls[3]) || []).map(x => x.parent))].some(i => i !== b.parent && has(short(b), short(M.get(i)))) ? 3 : 1, e: `${short(b)}は${short(fam(b))}（${fam(b).sci}）。` });
+  const write = b => fam(b).nameless || b.pf ? null : ({ b: b.id, q: `${b.ja}は何科？ 科名を書いてください。`, a: b.parent, c: [], in: 1, f: b.parent, w: has(short(b), short(fam(b))) ? .01 : has(short(b), 'ネズミ科') || [...new Set((IX[3].get(b.cls[3]) || []).map(x => x.parent))].some(i => i !== b.parent && has(short(b), short(M.get(i)))) ? 3 : 1, e: `${short(b)}は${short(fam(b))}（${fam(b).sci}）。` });
 
   const photo = b => {
     // np: Wikipediaに記事か写真がない種。答えにも選択肢にも使わない

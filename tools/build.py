@@ -383,6 +383,52 @@ dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 NV = {l.strip() for l in open(R/'data/unverified.txt', encoding='utf8') if l[0] != '#'}
 NW = {a: b for a, b in rows('notes_wiki.psv')}
 NSRC = dict(rows('note_src.psv'))
+# 魚は、日本産魚類全種目録 ver. 44（2026年12月3日）の和名・学名・科に合わせる。アカネキンチャクダイは、同目録で日本産から削除されたので載せない
+S[:] = [x for x in S if x['ja'] != 'アカネキンチャクダイ']; out[:] = [x for x in out if x['ja'] != 'アカネキンチャクダイ']
+F44 = {r[0]: r[1:] for r in rows('fish44.psv')}; FM = {x['sci']: x for x in out if x['rank'] == '科'}; P = {x['id']: x for x in out}
+ON = {x['sci']: x['id'] for x in out if x['rank'] == '目'}; FISHES = [x for x in S if x['cls'][2] in ('Actinopterygii', 'Chondrichthyes', 'Hyperoartia', 'Myxini')]
+goal, FJ, home = {}, {}, collections.defaultdict(set)
+for x in FISHES:
+    if x['ja'] not in F44: continue
+    nj, sci, fj, fam, od, un = F44.pop(x['ja']); goal[x['id']] = fam; home[P[x['parent']]['sci']].add(fam); FJ[fam] = fj or fam + '（和名未確認）'
+    if x['cls'][3] != od: bad.append(('目が違う', x['ja'], x['cls'][3], od))
+    x['_g'] = x['sci'].split()[0]
+    if sci: x['alt'] = [x['sci']] + [a for a in x.get('alt') or [] if a != sci]; x['sci'] = sci; x['cls'][5] = sci.split()[0]
+    if un: x['un'] = un
+    if nj:
+        x.setdefault('wiki', short(x['ja'])); o = x['ja']; x['ja'] = nj if o == 'ノコギリエイ' else f"{nj}（{o.replace('（', '').replace('）', '')}）"
+        if o in NW: NW[x['ja']] = NW.pop(o)
+        if o in NV: NV.add(x['ja'])
+    x['checked'] = '日本産魚類全種目録 ver. 44（本村浩之、2026年12月3日）'
+if F44 or bad: sys.exit(f'fish44.psv {list(F44)[:20]} {bad[-20:]}')
+GG = {}   # 目録にない海外の種は、同じ属の種と同じ科へ。なければNCBIの科にする
+for x in FISHES:
+    if x['id'] in goal: GG[x['_g']] = GG[x['cls'][5]] = goal[x['id']]
+for x in FISHES:
+    if x['id'] not in goal:
+        o = P[x['parent']]['sci']; n = x.get('ncbi_family')
+        goal[x['id']] = GG.get(x['cls'][5]) or (n if n and o in home and len(home[o]) > 1 else next(iter(home[o])) if len(home[o]) == 1 else o)
+was = {x['id']: (P[x['parent']]['sci'], short(P[x['parent']]['ja'])) for x in FISHES}; mem = collections.defaultdict(set)
+for x in FISHES: mem[was[x['id']][0]].add(goal[x['id']])
+for o, v in mem.items():   # 中身が丸ごと同じ科に移り、その科がまだないときは、科の名前だけを変える
+    n = next(iter(v))
+    if len(v) == 1 and n != o and n not in FM and not any(n in w for q, w in mem.items() if q != o): FM[n] = FM.pop(o); FM[n]['sci'] = n
+NID = -950000
+for x in FISHES:
+    n, o = goal[x['id']], was[x['id']]
+    if n not in FM:
+        src = P[x['parent']]; t = one(n); NID -= 1; i = t.tax_id if t and t.tax_id not in P else NID
+        FM[n] = P[i] = dict(id=i, sci=n, ja='', rank='科', note='', parent=ON[x['cls'][3]], cls=x['cls'][:4], **({'oh': src['oh']} if 'oh' in src else {})); out.insert(0, FM[n])
+        if n not in FJ: FJ[n] = n + '（和名未確認）'
+    f = FM[n]; x['parent'] = f['id']; x['cls'][4] = n; x.pop('_g', None)
+    if n in FJ and short(f['ja']) != short(FJ[n]): f['ja'] = FJ[n]; f.update({'nameless': 1} if '未確認' in FJ[n] else {}); '未確認' in FJ[n] or f.pop('nameless', None)
+    if short(f['ja']) != o[1] and '未確認' not in o[1] and not (n == o[0] and mem[n] == {n}): x['pf'] = o[1]
+live = {x['parent'] for x in S}; gone = [x['ja'] for x in out if x['rank'] == '科' and x['id'] not in live]; out[:] = [x for x in out if x['rank'] != '科' or x['id'] in live]
+for k in gone:
+    if k not in {x['ja'] for x in out}: NW.pop(k, None)
+dup = [k for k, c in collections.Counter(x['ja'] for x in out if x['rank'] == '科').items() if c > 1]
+if dup: sys.exit(f'同じ名前の科 {dup}')
+print('ver. 44 で科が変わった魚', sum('pf' in x for x in S), 'なくなった科', gone)
 VG = {w for l in open(R/'data/vague.txt', encoding='utf8') if l[0] != '#' for w in l.split()}
 for x in out:
     if x['rank'] == '科' and short(x['ja']) in VG: x['vague'] = 1
