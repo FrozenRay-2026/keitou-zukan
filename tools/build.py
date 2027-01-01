@@ -457,10 +457,9 @@ for x in out:
     if x['ja'] in NW: x['note'] = NW.pop(x['ja'])
     elif x.get('note') and x['ja'] in NV: x['note'] = ''  # 確かめていない説明は載せない
 if NW: raise SystemExit('notes_wiki.psv に、サイトにない名前がある: ' + '、'.join(NW))
-# 記事の有無。na=日本語版Wikipediaに記事がない（「記事を探す」を出す）、wiki=記事名、wt=転送されて開く記事の名前
+# 記事の有無。na=日本語版Wikipediaに記事がない（記事のある上位の分類群の記事を開く）、wiki=記事名、wt=転送されて開く記事の名前
 JW = {n: (w, to) for n, w, to in rows('jawiki.psv')}
 for x in out:
-    if x['rank'] not in ('種', '科'): continue
     x.pop('na', None); w, to = JW.pop(x['ja'], ('', ''))
     if w == '-': x['na'] = 1
     elif w and w != short(x['ja']): x['wiki'] = w
@@ -477,5 +476,5 @@ for k, m, n in rows('latin.psv'):
     for w in n.split():
         if w in LAT[k]: sys.exit(f'latin.psv の重複 {w}')
         LAT[k][w] = m
-(R/'docs/study.json').write_text(json.dumps(dict(rl=RL, st=list(ST), sim=SIM, com=COM, lat=[LAT['属'], LAT['種']], gen={a: b for a, b, _ in rows('genus.psv')}), ensure_ascii=False, indent=0) + '\n', 'utf8')
+(R/'docs/study.json').write_text(json.dumps(dict(rl=RL, st=list(ST), sim=SIM, com=COM, lat=[LAT['属'], LAT['種']], gen={a: b for a, b, _ in rows('genus.psv')}, gw={a: [b, c] if c else b for a, b, c in rows('jawiki_genus.psv')}), ensure_ascii=False, indent=0) + '\n', 'utf8')
 print('ncbi-taxon-db', version('ncbi-taxon-db'), 'groups', len(G), 'species', len(S), 'law', sum('law' in x for x in S), 'jp', sum(x['jp'] for x in S), 'manual', sum('manual' in x for x in S), collections.Counter(x['src'] for x in S))

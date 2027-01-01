@@ -7411,5 +7411,2357 @@
 "Oenanthe@Apiaceae": "セリ属",
 "Pieris@Pieridae": "モンシロチョウ属",
 "Prunella@Prunellidae": "カヤクグリ属"
+},
+"gw": {
+"Euhadra@Bradybaenidae": "",
+"Ruditapes@Veneridae": "",
+"Meretrix@Veneridae": "",
+"Octopus@Octopodidae": "",
+"Tachypleus@Limulidae": [
+"",
+"カブトガニ類"
+],
+"Argiope@Araneidae": "",
+"Eriocheir@Varunidae": "",
+"Orthetrum@Libellulidae": [
+"",
+"シオカラトンボ"
+],
+"Teleogryllus@Gryllidae": [
+"",
+"エンマコオロギ"
+],
+"Cryptotympana@Cicadidae": "",
+"Kirkaldyia@Belostomatidae": [
+"",
+"タガメ"
+],
+"Trypoxylus@Scarabaeidae": "",
+"Prosopocoilus@Lucanidae": "",
+"Dorcus@Lucanidae": "",
+"Lucanus@Lucanidae": "",
+"Batocera@Cerambycidae": [
+"",
+"シロスジカミキリ"
+],
+"Cybister@Dytiscidae": "",
+"Papilio@Papilionidae": "",
+"Pieris@Pieridae": "",
+"Colias@Pieridae": "",
+"Parantica@Nymphalidae": "",
+"Zizeeria@Lycaenidae": "",
+"Lycaena@Lycaenidae": [
+"",
+"シジミチョウ科"
+],
+"Bombyx@Bombycidae": [
+"",
+"カイコガ科"
+],
+"Cephonodes@Sphingidae": [
+"",
+"オオスカシバ"
+],
+"Apis@Apidae": [
+"",
+"ミツバチ"
+],
+"Xylocopa@Apidae": [
+"",
+"クマバチ"
+],
+"Camponotus@Formicidae": "",
+"Hemitrygon@Dasyatidae": [
+"",
+"アカエイ科"
+],
+"Cyprinus@Cyprinidae": "",
+"Carassius@Cyprinidae": [
+"",
+"フナ"
+],
+"Rhodeus@Acheilognathidae": "",
+"Plecoglossus@Plecoglossidae": [
+"",
+"アユ"
+],
+"Salvelinus@Salmonidae": "",
+"Oryzias@Adrianichthyidae": [
+"",
+"メダカ"
+],
+"Poecilia@Poeciliidae": "",
+"Anguilla@Anguillidae": [
+"",
+"ウナギ"
+],
+"Pagrus@Sparidae": "",
+"Acanthopagrus@Sparidae": "",
+"Scomber@Scombridae": "",
+"Thunnus@Scombridae": [
+"",
+"マグロ"
+],
+"Trachurus@Carangidae": "",
+"Seriola@Carangidae": "",
+"Takifugu@Tetraodontidae": "",
+"Dryophytes@Hylidae": "",
+"Lithobates@Ranidae": "",
+"Rana@Ranidae": "",
+"Bufo@Bufonidae": "",
+"Cynops@Salamandridae": "",
+"Andrias@Cryptobranchidae": "",
+"Mauremys@Geoemydidae": "",
+"Trachemys@Emydidae": "",
+"Caretta@Cheloniidae": [
+"",
+"アカウミガメ"
+],
+"Gekko@Gekkonidae": "",
+"Plestiodon@Scincidae": "",
+"Elaphe@Colubridae": "",
+"Phasianus@Phasianidae": "",
+"Gallus@Phasianidae": "",
+"Anas@Anatidae": "",
+"Cygnus@Anatidae": "",
+"Milvus@Accipitridae": "",
+"Accipiter@Accipitridae": "",
+"Butastur@Accipitridae": "",
+"Falco@Falconidae": "",
+"Yungipicus@Picidae": "",
+"Dendrocopos@Picidae": "",
+"Alcedo@Alcedinidae": "",
+"Corvus@Corvidae": "",
+"Cyanopica@Corvidae": "",
+"Garrulus@Corvidae": "",
+"Phoenicurus@Muscicapidae": "",
+"Parus@Paridae": "",
+"Sittiparus@Paridae": "",
+"Periparus@Paridae": "",
+"Chloris@Fringillidae": "",
+"Fringilla@Fringillidae": "",
+"Passer@Passeridae": "",
+"Motacilla@Motacillidae": [
+"",
+"セキレイ"
+],
+"Hypsipetes@Pycnonotidae": "",
+"Macaca@Cercopithecidae": "",
+"Homo@Hominidae": "",
+"Pan@Hominidae": "",
+"Apodemus@Muridae": "",
+"Rattus@Muridae": "",
+"Alexandromys@Cricetidae": "",
+"Sciurus@Sciuridae": "",
+"Petaurista@Sciuridae": "",
+"Lepus@Leporidae": "",
+"Mogera@Talpidae": [
+"",
+"ニホンモグラ属"
+],
+"Crocidura@Soricidae": "",
+"Pipistrellus@Vespertilionidae": "",
+"Canis@Canidae": "",
+"Vulpes@Canidae": "",
+"Nyctereutes@Canidae": [
+"",
+"タヌキ"
+],
+"Felis@Felidae": "",
+"Prionailurus@Felidae": "",
+"Ursus@Ursidae": "",
+"Mustela@Mustelidae": [
+"",
+"イタチ"
+],
+"Meles@Mustelidae": "",
+"Martes@Mustelidae": "",
+"Capricornis@Bovidae": [
+"",
+"カモシカ"
+],
+"Bos@Bovidae": "",
+"Cervus@Cervidae": "",
+"Sus@Suidae": "",
+"Tursiops@Delphinidae": "",
+"Orcinus@Delphinidae": [
+"",
+"シャチ"
+],
+"Equus@Equidae": "",
+"Equisetum@Equisetaceae": [
+"",
+"トクサ科"
+],
+"Pteridium@Dennstaedtiaceae": "",
+"Osmunda@Osmundaceae": "",
+"Ginkgo@Ginkgoaceae": [
+"",
+"イチョウ"
+],
+"Pinus@Pinaceae": [
+"",
+"マツ"
+],
+"Abies@Pinaceae": "",
+"Magnolia@Magnoliaceae": "",
+"Neolitsea@Lauraceae": "",
+"Houttuynia@Saururaceae": [
+"",
+"ドクダミ"
+],
+"Lilium@Liliaceae": [
+"",
+"ユリ"
+],
+"Erythronium@Liliaceae": [
+"",
+"カタクリ"
+],
+"Tulipa@Liliaceae": [
+"",
+"チューリップ"
+],
+"Lycoris@Amaryllidaceae": "",
+"Allium@Amaryllidaceae": "",
+"Narcissus@Amaryllidaceae": "",
+"Asparagus@Asparagaceae": "",
+"Hosta@Asparagaceae": [
+"",
+"ギボウシ"
+],
+"Ophiopogon@Asparagaceae": "",
+"Iris@Iridaceae": "",
+"Cymbidium@Orchidaceae": "",
+"Oryza@Poaceae": "",
+"Zea@Poaceae": "",
+"Cyperus@Cyperaceae": "",
+"Colocasia@Araceae": "",
+"Lysichiton@Araceae": "",
+"Commelina@Commelinaceae": "",
+"Adonis@Ranunculaceae": "",
+"Papaver@Papaveraceae": "",
+"Prunus@Rosaceae": [
+"",
+"サクラ属"
+],
+"Malus@Rosaceae": "",
+"Fragaria@Rosaceae": "",
+"Trifolium@Fabaceae": "",
+"Vicia@Fabaceae": "",
+"Pueraria@Fabaceae": "",
+"Wisteria@Fabaceae": "",
+"Quercus@Fagaceae": "",
+"Fagus@Fagaceae": "",
+"Castanea@Fagaceae": "",
+"Brassica@Brassicaceae": "",
+"Raphanus@Brassicaceae": "",
+"Acer@Sapindaceae": [
+"",
+"カエデ"
+],
+"Hibiscus@Malvaceae": "",
+"Viola@Violaceae": "",
+"Cucumis@Cucurbitaceae": "",
+"Cucurbita@Cucurbitaceae": "",
+"Citrus@Rutaceae": "",
+"Zanthoxylum@Rutaceae": "",
+"Stachyurus@Stachyuraceae": [
+"",
+"キブシ科"
+],
+"Taraxacum@Asteraceae": [
+"",
+"タンポポ"
+],
+"Sonchus@Asteraceae": "",
+"Youngia@Asteraceae": "",
+"Helianthus@Asteraceae": "",
+"Artemisia@Asteraceae": "",
+"Lamium@Lamiaceae": "",
+"Solanum@Solanaceae": "",
+"Ipomoea@Convolvulaceae": "",
+"Calystegia@Convolvulaceae": "",
+"Plantago@Plantaginaceae": "",
+"Veronica@Plantaginaceae": "",
+"Rhododendron@Ericaceae": [
+"",
+"ツツジ"
+],
+"Pieris@Ericaceae": [
+"",
+"アセビ"
+],
+"Camellia@Theaceae": "",
+"Chenopodium@Amaranthaceae": [
+"",
+"アカザ (植物)"
+],
+"Fagopyrum@Polygonaceae": "",
+"Dianthus@Caryophyllaceae": [
+"",
+"ナデシコ"
+],
+"Stellaria@Caryophyllaceae": [
+"",
+"ハコベ"
+],
+"Primula@Primulaceae": "",
+"Lysimachia@Primulaceae": "",
+"Aspergillus@Aspergillaceae": [
+"Aspergillus",
+"コウジカビ"
+],
+"Penicillium@Aspergillaceae": [
+"Penicillium",
+"アオカビ"
+],
+"Turbo@Turbinidae": "",
+"Mytilus@Mytilidae": "",
+"Sinanodonta@Unionidae": [
+"",
+"ドブガイ"
+],
+"Ligia@Ligiidae": [
+"",
+"フナムシ"
+],
+"Marsupenaeus@Penaeidae": [
+"",
+"クルマエビ"
+],
+"Palaemon@Palaemonidae": [
+"",
+"スジエビ"
+],
+"Macrobrachium@Palaemonidae": [
+"",
+"テナガエビ"
+],
+"Caridina@Atyidae": "",
+"Neocaridina@Atyidae": "",
+"Cambaroides@Cambaroididae": [
+"",
+"アジアザリガニ科"
+],
+"Paracercion@Coenagrionidae": "",
+"Periplaneta@Blattidae": "",
+"Graphium@Papilionidae": [
+"",
+"アオスジアゲハ"
+],
+"Eurema@Pieridae": "",
+"Curetis@Lycaenidae": [
+"",
+"ウラギンシジミ"
+],
+"Parnara@Hesperiidae": "",
+"Antheraea@Saturniidae": "",
+"Bombus@Apidae": [
+"",
+"マルハナバチ"
+],
+"Asterina@Asterinidae": "",
+"Pseudaspius@Leuciscidae": "",
+"Nipponocypris@Xenocyprididae": [
+"",
+"クセノキプリス科"
+],
+"Pseudorasbora@Gobionidae": "",
+"Tanakia@Acheilognathidae": "",
+"Tachysurus@Bagridae": "",
+"Hypomesus@Osmeridae": "",
+"Mugil@Mugilidae": "",
+"Channa@Channidae": [
+"",
+"ライギョ"
+],
+"Micropterus@Centrarchidae": [
+"",
+"ブラックバス"
+],
+"Lateolabrax@Lateolabracidae": "",
+"Coreoperca@Sinipercidae": "",
+"Cottus@Cottidae": [
+"",
+"カジカ (魚)"
+],
+"Acanthogobius@Oxudercidae": "",
+"Rhinogobius@Oxudercidae": [
+"",
+"ヨシノボリ"
+],
+"Boleophthalmus@Oxudercidae": "",
+"Buergeria@Rhacophoridae": "",
+"Hynobius@Hynobiidae": "",
+"Onychodactylus@Hynobiidae": "",
+"Chelonia@Cheloniidae": [
+"",
+"アオウミガメ"
+],
+"Euprepiophis@Colubridae": "",
+"Protobothrops@Viperidae": "",
+"Syrmaticus@Phasianidae": "",
+"Coturnix@Phasianidae": "",
+"Aix@Anatidae": "",
+"Aythya@Anatidae": "",
+"Anser@Anatidae": "",
+"Podiceps@Podicipedidae": "",
+"Phalacrocorax@Phalacrocoracidae": "",
+"Nipponia@Threskiornithidae": [
+"",
+"トキ"
+],
+"Ciconia@Ciconiidae": "",
+"Vanellus@Charadriidae": [
+"",
+"タゲリ"
+],
+"Pandion@Pandionidae": [
+"",
+"ミサゴ"
+],
+"Buteo@Accipitridae": "",
+"Aquila@Accipitridae": "",
+"Haliaeetus@Accipitridae": "",
+"Picus@Picidae": "",
+"Spodiopsar@Sturnidae": "",
+"Turdus@Turdidae": "",
+"Cinclus@Cinclidae": [
+"",
+"カワガラス科"
+],
+"Troglodytes@Troglodytidae": "",
+"Aegithalos@Aegithalidae": [
+"",
+"エナガ科"
+],
+"Sitta@Sittidae": [
+"",
+"ゴジュウカラ科"
+],
+"Emberiza@Emberizidae": "",
+"Eophona@Fringillidae": "",
+"Pyrrhula@Fringillidae": "",
+"Pica@Corvidae": "",
+"Procyon@Procyonidae": "",
+"Enhydra@Mustelidae": [
+"",
+"ラッコ"
+],
+"Phoca@Phocidae": "",
+"Pteromys@Sciuridae": [
+"",
+"モモンガ"
+],
+"Eutamias@Sciuridae": "",
+"Mus@Muridae": "",
+"Urotrichus@Talpidae": [
+"",
+"ヒミズ"
+],
+"Chimarrogale@Soricidae": "",
+"Miniopterus@Vespertilionidae": "",
+"Myotis@Vespertilionidae": "",
+"Rhinolophus@Rhinolophidae": [
+"",
+"キクガシラコウモリ科"
+],
+"Pteropus@Pteropodidae": "",
+"Muntiacus@Cervidae": "",
+"Pentalagus@Leporidae": [
+"",
+"アマミノクロウサギ"
+],
+"Ochotona@Ochotonidae": [
+"",
+"ナキウサギ"
+],
+"Neophocaena@Phocoenidae": [
+"",
+"スナメリ"
+],
+"Horornis@Cettiidae": "",
+"Sorex@Soricidae": "",
+"Suncus@Soricidae": "",
+"Dymecodon@Talpidae": [
+"",
+"ヒメヒミズ"
+],
+"Tokudaia@Muridae": [
+"",
+"リュウキュウトゲネズミ属"
+],
+"Craseomys@Cricetidae": "",
+"Ondatra@Cricetidae": [
+"",
+"マスクラット"
+],
+"Oryctolagus@Leporidae": [
+"",
+"アナウサギ"
+],
+"Neogale@Mustelidae": "",
+"Lutra@Mustelidae": "",
+"Eumetopias@Otariidae": [
+"",
+"トド"
+],
+"Callorhinus@Otariidae": [
+"",
+"キタオットセイ"
+],
+"Histriophoca@Phocidae": [
+"",
+"クラカケアザラシ"
+],
+"Erignathus@Phocidae": [
+"",
+"アゴヒゲアザラシ"
+],
+"Physeter@Physeteridae": [
+"",
+"マッコウクジラ"
+],
+"Balaenoptera@Balaenopteridae": "",
+"Phocoena@Phocoenidae": "",
+"Phocoenoides@Phocoenidae": [
+"",
+"イシイルカ"
+],
+"Grampus@Delphinidae": [
+"",
+"ハナゴンドウ"
+],
+"Pseudorca@Delphinidae": [
+"",
+"オキゴンドウ"
+],
+"Berardius@Ziphiidae": "",
+"Eubalaena@Balaenidae": "",
+"Lagopus@Phasianidae": "",
+"Branta@Anatidae": "",
+"Mareca@Anatidae": "",
+"Spatula@Anatidae": "",
+"Sibirionetta@Anatidae": [
+"",
+"トモエガモ"
+],
+"Bucephala@Anatidae": "",
+"Mergellus@Anatidae": [
+"",
+"ミコアイサ"
+],
+"Mergus@Anatidae": "",
+"Histrionicus@Anatidae": [
+"",
+"シノリガモ"
+],
+"Melanitta@Anatidae": "",
+"Treron@Columbidae": "",
+"Sula@Sulidae": "",
+"Urile@Phalacrocoracidae": "",
+"Bubulcus@Ardeidae": [
+"",
+"アマサギ"
+],
+"Platalea@Threskiornithidae": "",
+"Haematopus@Haematopodidae": "",
+"Saundersilarus@Laridae": [
+"",
+"ズグロカモメ"
+],
+"Rissa@Laridae": "",
+"Uria@Alcidae": "",
+"Fratercula@Alcidae": "",
+"Circus@Accipitridae": "",
+"Upupa@Upupidae": [
+"",
+"ヤツガシラ科"
+],
+"Dryocopus@Picidae": "",
+"Pitta@Pittidae": "",
+"Pericrocotus@Campephagidae": "",
+"Poecile@Paridae": "",
+"Locustella@Locustellidae": [
+"",
+"マキノセンニュウ属"
+],
+"Garrulax@Leiothrichidae": "",
+"Regulus@Regulidae": "",
+"Certhia@Certhiidae": "",
+"Sturnus@Sturnidae": "",
+"Prunella@Prunellidae": [
+"",
+"イワヒバリ属"
+],
+"Acanthis@Fringillidae": [
+"",
+"ベニヒワ"
+],
+"Leucosticte@Fringillidae": "",
+"Loxia@Fringillidae": "",
+"Coccothraustes@Fringillidae": [
+"",
+"シメ"
+],
+"Eretmochelys@Cheloniidae": [
+"",
+"タイマイ"
+],
+"Zootoca@Lacertidae": [
+"",
+"コモチカナヘビ"
+],
+"Hebius@Colubridae": "",
+"Laticauda@Elapidae": "",
+"Salamandrella@Hynobiidae": "",
+"Hyla@Hylidae": "",
+"Acheilognathus@Acheilognathidae": "",
+"Hypophthalmichthys@Xenocyprididae": "",
+"Ischikauia@Xenocyprididae": [
+"",
+"ワタカ"
+],
+"Hemibarbus@Gobionidae": "",
+"Hemigrammocypris@Xenocyprididae": [
+"",
+"カワバタモロコ"
+],
+"Cobitis@Cobitidae": [
+"",
+"シマドジョウ"
+],
+"Salangichthys@Salangidae": [
+"",
+"シラウオ"
+],
+"Trachidermus@Cottidae": [
+"",
+"ヤマノカミ"
+],
+"Leucopsarion@Oxudercidae": [
+"",
+"シロウオ"
+],
+"Gymnogobius@Oxudercidae": "",
+"Tridentiger@Oxudercidae": "",
+"Sicyopterus@Oxudercidae": "",
+"Periophthalmus@Oxudercidae": [
+"",
+"トビハゼ"
+],
+"Luciogobius@Oxudercidae": [
+"",
+"ミミズハゼ"
+],
+"Odontamblyopus@Oxudercidae": "",
+"Hyporhamphus@Hemiramphidae": [
+"",
+"サヨリ"
+],
+"Platichthys@Pleuronectidae": "",
+"Ictinogomphus@Gomphidae": [
+"",
+"タイワンウチワヤンマ"
+],
+"Pseudorhynchus@Tettigoniidae": [
+"",
+"カヤキリ"
+],
+"Geisha@Flatidae": "",
+"Dytiscus@Dytiscidae": "",
+"Platycerus@Lucanidae": "",
+"Figulus@Lucanidae": "",
+"Pyrocoelia@Lampyridae": [
+"",
+"マドボタル"
+],
+"Epilachna@Coccinellidae": "",
+"Celastrina@Lycaenidae": "",
+"Everes@Lycaenidae": "",
+"Japonica@Lycaenidae": "",
+"Plebejus@Lycaenidae": "",
+"Vanessa@Nymphalidae": [
+"",
+"アカタテハ"
+],
+"Brenthis@Nymphalidae": [
+"",
+"ヒョウモンチョウ族"
+],
+"Danaus@Nymphalidae": "",
+"Acherontia@Sphingidae": [
+"",
+"メンガタスズメ"
+],
+"Anopheles@Culicidae": [
+"",
+"ハマダラカ"
+],
+"Drosophila@Drosophilidae": [
+"",
+"ショウジョウバエ"
+],
+"Ctenolepisma@Lepismatidae": "",
+"Araneus@Araneidae": "",
+"Cyclosa@Araneidae": "",
+"Cyrtarachne@Araneidae": "",
+"Leucauge@Tetragnathidae": "",
+"Tetragnatha@Tetragnathidae": "",
+"Oxyopes@Oxyopidae": "",
+"Dolomedes@Dolomedidae": [
+"",
+"ハシリグモ"
+],
+"Atypus@Atypidae": "",
+"Paratya@Atyidae": "",
+"Panulirus@Palinuridae": "",
+"Chionoecetes@Majidae": "",
+"Coenobita@Coenobitidae": [
+"",
+"オカヤドカリ"
+],
+"Oncomelania@Pomatiopsidae": "",
+"Reishia@Muricidae": "",
+"Babylonia@Buccinidae": "",
+"Clione@Clionidae": "",
+"Anadara@Arcidae": "",
+"Hediste@Nereididae": "",
+"Chrysaora@Pelagiidae": "",
+"Nemopilema@Rhizostomatidae": [
+"",
+"エチゼンクラゲ"
+],
+"Picoides@Picidae": "",
+"Hydrobates@Hydrobatidae": [
+"",
+"ウミツバメ科"
+],
+"Eucorydia@Corydiidae": "",
+"Neolucanus@Lucanidae": "",
+"Rhinocypha@Chlorocyphidae": "",
+"Megalophaedusa@Clausiliidae": [
+"",
+"オオギセル"
+],
+"Sagittaria@Alismataceae": "",
+"Arisaema@Araceae": "",
+"Asarum@Aristolochiaceae": "",
+"Asplenium@Aspleniaceae": "",
+"Lonicera@Caprifoliaceae": "",
+"Silene@Caryophyllaceae": "",
+"Aster@Asteraceae": "",
+"Crepidiastrum@Asteraceae": "",
+"Saussurea@Asteraceae": "",
+"Carex@Cyperaceae": "",
+"Eleocharis@Cyperaceae": "",
+"Microlepia@Dennstaedtiaceae": "",
+"Polystichum@Dryopteridaceae": "",
+"Vaccinium@Ericaceae": "",
+"Eriocaulon@Eriocaulaceae": "",
+"Euphorbia@Euphorbiaceae": "",
+"Gentiana@Gentianaceae": "",
+"Geranium@Geraniaceae": "",
+"Ajuga@Lamiaceae": "",
+"Scutellaria@Lamiaceae": "",
+"Crotalaria@Fabaceae": "",
+"Vigna@Fabaceae": "",
+"Chionographis@Melanthiaceae": "",
+"Fritillaria@Liliaceae": "",
+"Polygonatum@Asparagaceae": "",
+"Tricyrtis@Liliaceae": "",
+"Najas@Hydrocharitaceae": "",
+"Nuphar@Nymphaeaceae": "",
+"Calanthe@Orchidaceae": "",
+"Crepidium@Orchidaceae": "",
+"Cypripedium@Orchidaceae": "",
+"Dendrobium@Orchidaceae": "",
+"Gastrodia@Orchidaceae": "",
+"Goodyera@Orchidaceae": "",
+"Habenaria@Orchidaceae": "",
+"Liparis@Orchidaceae": "",
+"Oreorchis@Orchidaceae": "",
+"Platanthera@Orchidaceae": "",
+"Plagiogyria@Plagiogyriaceae": "",
+"Piper@Piperaceae": "",
+"Pittosporum@Pittosporaceae": "",
+"Polemonium@Polemoniaceae": "",
+"Polygala@Polygalaceae": "",
+"Persicaria@Polygonaceae": "",
+"Lepisorus@Polypodiaceae": [
+"",
+"ノキシノブ"
+],
+"Potamogeton@Potamogetonaceae": "",
+"Haplopteris@Pteridaceae": "",
+"Pteris@Pteridaceae": "",
+"Aconitum@Ranunculaceae": [
+"",
+"トリカブト"
+],
+"Anemone@Ranunculaceae": "",
+"Ranunculus@Ranunculaceae": "",
+"Thalictrum@Ranunculaceae": "",
+"Rhamnus@Rhamnaceae": "",
+"Deutzia@Hydrangeaceae": "",
+"Mitella@Saxifragaceae": "",
+"Veronicastrum@Plantaginaceae": "",
+"Symplocos@Symplocaceae": [
+"",
+"ハイノキ科"
+],
+"Triumfetta@Malvaceae": "",
+"Tilingia@Apiaceae": "",
+"Patrinia@Caprifoliaceae": "",
+"Trichosurus@Phalangeridae": "",
+"Erinaceus@Erinaceidae": "",
+"Dama@Cervidae": "",
+"Elaphurus@Cervidae": "",
+"Ianthocincla@Leiothrichidae": "",
+"Pterorhinus@Leiothrichidae": "",
+"Atractosteus@Lepisosteidae": [
+"",
+"ガー目"
+],
+"Lates@Latidae": "",
+"Hydrocotyle@Araliaceae": "",
+"Pistia@Araceae": [
+"",
+"ボタンウキクサ"
+],
+"Azolla@Salviniaceae": "",
+"Rudbeckia@Asteraceae": "",
+"Drosera@Droseraceae": "",
+"Myriophyllum@Haloragaceae": "",
+"Utricularia@Lentibulariaceae": "",
+"Ludwigia@Onagraceae": "",
+"Gavia@Gaviidae": "",
+"Tadorna@Anatidae": "",
+"Otis@Otididae": [
+"",
+"ノガン"
+],
+"Fregata@Fregatidae": "",
+"Pelecanus@Pelecanidae": "",
+"Phaethon@Phaethontidae": "",
+"Tinamus@Tinamidae": [
+"Tinamus",
+"オオシギダチョウ属"
+],
+"Antilocapra@Antilocapridae": [
+"",
+"プロングホーン"
+],
+"Addax@Bovidae": [
+"",
+"アダックス"
+],
+"Bubalus@Bovidae": [
+"",
+"スイギュウ"
+],
+"Capra@Bovidae": "",
+"Gazella@Bovidae": [
+"",
+"ガゼル"
+],
+"Naemorhedus@Bovidae": "",
+"Oryx@Bovidae": "",
+"Rucervus@Cervidae": "",
+"Moschus@Moschidae": [
+"",
+"ジャコウジカ"
+],
+"Babyrousa@Suidae": "",
+"Ailurus@Ailuridae": [
+"",
+"レッサーパンダ"
+],
+"Acinonyx@Felidae": "",
+"Caracal@Felidae": "",
+"Catopuma@Felidae": "",
+"Leopardus@Felidae": "",
+"Lynx@Felidae": "",
+"Neofelis@Felidae": "",
+"Panthera@Felidae": "",
+"Pardofelis@Felidae": [
+"",
+"マーブルキャット"
+],
+"Puma@Felidae": "",
+"Aonyx@Mustelidae": "",
+"Lontra@Mustelidae": "",
+"Lutrogale@Mustelidae": [
+"",
+"ビロードカワウソ"
+],
+"Pteronura@Mustelidae": [
+"",
+"オオカワウソ"
+],
+"Monachus@Phocidae": [
+"",
+"チチュウカイモンクアザラシ"
+],
+"Ailuropoda@Ursidae": "",
+"Helarctos@Ursidae": [
+"",
+"マレーグマ"
+],
+"Acerodon@Pteropodidae": "",
+"Sotalia@Delphinidae": [
+"",
+"コビトイルカ"
+],
+"Sousa@Delphinidae": "",
+"Lipotes@Lipotidae": [
+"",
+"ヨウスコウカワイルカ"
+],
+"Platanista@Platanistidae": [
+"",
+"ガンジスカワイルカ科"
+],
+"Hyperoodon@Ziphiidae": "",
+"Lagostrophus@Macropodidae": [
+"",
+"シマウサギワラビー"
+],
+"Caprolagus@Leporidae": [
+"",
+"アラゲウサギ"
+],
+"Romerolagus@Leporidae": [
+"",
+"メキシコウサギ"
+],
+"Tapirus@Tapiridae": [
+"",
+"バク"
+],
+"Priodontes@Chlamyphoridae": [
+"",
+"オオアルマジロ"
+],
+"Elephas@Elephantidae": "",
+"Loxodonta@Elephantidae": "",
+"Chinchilla@Chinchillidae": "",
+"Alouatta@Atelidae": [
+"Alouatta",
+"ホエザル属"
+],
+"Saguinus@Cebidae": [
+"",
+"タマリン"
+],
+"Saimiri@Cebidae": [
+"",
+"リスザル"
+],
+"Cercopithecus@Cercopithecidae": "",
+"Mandrillus@Cercopithecidae": "",
+"Nasalis@Cercopithecidae": [
+"",
+"テングザル"
+],
+"Gorilla@Hominidae": [
+"",
+"ゴリラ"
+],
+"Pongo@Hominidae": [
+"",
+"オランウータン"
+],
+"Lepilemur@Lepilemuridae": [
+"Lepilemur",
+"イタチキツネザル科"
+],
+"Nycticebus@Lorisidae": [
+"",
+"スローロリス"
+],
+"Parapodisma@Catantopidae": [
+"",
+"フキバッタ"
+],
+"Conocephalus@Tettigoniidae": [
+"",
+"ササキリ"
+],
+"Ochlodes@Hesperiidae": "",
+"Chrysozephyrus@Lycaenidae": "",
+"Favonius@Lycaenidae": "",
+"Fixsenia@Lycaenidae": "",
+"Zizina@Lycaenidae": "",
+"Aglais@Nymphalidae": "",
+"Junonia@Nymphalidae": "",
+"Euploea@Nymphalidae": "",
+"Aegus@Lucanidae": "",
+"Prismognathus@Lucanidae": "",
+"Crematogaster@Formicidae": "",
+"Neoscona@Araneidae": "",
+"Poltys@Araneidae": "",
+"Oxytate@Thomisidae": "",
+"Thomisus@Thomisidae": [
+"",
+"アズチグモ"
+],
+"Heptathela@Heptathelidae": "",
+"Metapenaeopsis@Penaeidae": "",
+"Alpheus@Alpheidae": "",
+"Ibacus@Scyllaridae": "",
+"Scyllarides@Scyllaridae": [
+"",
+"セミエビ"
+],
+"Erimacrus@Atelecyclidae": [
+"",
+"ケガニ"
+],
+"Scylla@Portunidae": [
+"",
+"ノコギリガザミ"
+],
+"Chasmagnathus@Varunidae": [
+"",
+"ハマガニ"
+],
+"Ocypode@Ocypodidae": "",
+"Perna@Mytilidae": "",
+"Conus@Conidae": [
+"",
+"イモガイ"
+],
+"Architeuthis@Architeuthidae": [
+"",
+"ダイオウイカ"
+],
+"Ficus@Moraceae": "",
+"Morus@Moraceae": [
+"",
+"クワ"
+],
+"Broussonetia@Moraceae": [
+"",
+"コウゾ属"
+],
+"Urtica@Urticaceae": "",
+"Rumex@Polygonaceae": [
+"",
+"スイバ属"
+],
+"Phytolacca@Phytolaccaceae": "",
+"Portulaca@Portulacaceae": "",
+"Cerastium@Caryophyllaceae": "",
+"Achyranthes@Amaranthaceae": [
+"",
+"イノコヅチ"
+],
+"Cercidiphyllum@Cercidiphyllaceae": [
+"",
+"カツラ科"
+],
+"Clematis@Ranunculaceae": "",
+"Eranthis@Ranunculaceae": "",
+"Akebia@Lardizabalaceae": "",
+"Cocculus@Menispermaceae": [
+"",
+"アオツヅラフジ"
+],
+"Chloranthus@Chloranthaceae": "",
+"Aristolochia@Aristolochiaceae": "",
+"Illicium@Schisandraceae": "",
+"Kadsura@Schisandraceae": "",
+"Lindera@Lauraceae": "",
+"Cinnamomum@Lauraceae": [
+"",
+"ニッケイ属"
+],
+"Actinidia@Actinidiaceae": "",
+"Eurya@Pentaphylacaceae": "",
+"Stewartia@Theaceae": "",
+"Hypericum@Hypericaceae": "",
+"Corydalis@Papaveraceae": "",
+"Cardamine@Brassicaceae": "",
+"Hamamelis@Hamamelidaceae": [
+"",
+"マンサク"
+],
+"Saxifraga@Saxifragaceae": "",
+"Sorbus@Rosaceae": "",
+"Kerria@Rosaceae": [
+"",
+"ヤマブキ"
+],
+"Rosa@Rosaceae": "",
+"Potentilla@Rosaceae": "",
+"Rubus@Rosaceae": "",
+"Sanguisorba@Rosaceae": "",
+"Agrimonia@Rosaceae": "",
+"Spiraea@Rosaceae": "",
+"Lespedeza@Fabaceae": "",
+"Hylodesmum@Fabaceae": [
+"",
+"ヌスビトハギ"
+],
+"Indigofera@Fabaceae": "",
+"Astragalus@Fabaceae": "",
+"Robinia@Fabaceae": "",
+"Oxalis@Oxalidaceae": "",
+"Rhus@Anacardiaceae": [
+"",
+"ヌルデ"
+],
+"Toxicodendron@Anacardiaceae": [
+"",
+"ウルシ"
+],
+"Sapindus@Sapindaceae": [
+"",
+"ムクロジ"
+],
+"Impatiens@Balsaminaceae": "",
+"Ilex@Aquifoliaceae": [
+"",
+"モチノキ科"
+],
+"Euonymus@Celastraceae": "",
+"Hovenia@Rhamnaceae": [
+"",
+"ケンポナシ"
+],
+"Vitis@Vitaceae": "",
+"Ampelopsis@Vitaceae": "",
+"Cayratia@Vitaceae": "",
+"Tilia@Malvaceae": "",
+"Trichosanthes@Cucurbitaceae": "",
+"Trapa@Lythraceae": "",
+"Oenothera@Onagraceae": "",
+"Aucuba@Garryaceae": [
+"",
+"アオキ (植物)"
+],
+"Cornus@Cornaceae": "",
+"Fatsia@Araliaceae": [
+"",
+"ヤツデ"
+],
+"Aralia@Araliaceae": "",
+"Hedera@Araliaceae": "",
+"Angelica@Apiaceae": "",
+"Cicuta@Apiaceae": "",
+"Torilis@Apiaceae": "",
+"Schizocodon@Diapensiaceae": "",
+"Monotropastrum@Ericaceae": "",
+"Enkianthus@Ericaceae": "",
+"Lyonia@Ericaceae": [
+"",
+"ネジキ"
+],
+"Ardisia@Primulaceae": "",
+"Diospyros@Ebenaceae": "",
+"Styrax@Styracaceae": "",
+"Ligustrum@Oleaceae": "",
+"Fraxinus@Oleaceae": "",
+"Swertia@Gentianaceae": "",
+"Trachelospermum@Apocynaceae": [
+"",
+"テイカカズラ"
+],
+"Gardenia@Rubiaceae": "",
+"Galium@Rubiaceae": "",
+"Trigonotis@Boraginaceae": "",
+"Clerodendrum@Lamiaceae": "",
+"Prunella@Lamiaceae": "",
+"Isodon@Lamiaceae": "",
+"Lycium@Solanaceae": "",
+"Mazus@Mazaceae": "",
+"Conandron@Gesneriaceae": "",
+"Sambucus@Adoxaceae": "",
+"Viburnum@Adoxaceae": "",
+"Adenophora@Campanulaceae": "",
+"Campanula@Campanulaceae": "",
+"Codonopsis@Campanulaceae": "",
+"Lobelia@Campanulaceae": "",
+"Solidago@Asteraceae": "",
+"Eupatorium@Asteraceae": "",
+"Xanthium@Asteraceae": "",
+"Bidens@Asteraceae": "",
+"Farfugium@Asteraceae": "",
+"Pseudognaphalium@Asteraceae": [
+"",
+"ハハコグサ"
+],
+"Cirsium@Asteraceae": "",
+"Pertya@Asteraceae": "",
+"Ixeridium@Asteraceae": "",
+"Lactuca@Asteraceae": "",
+"Lapsanastrum@Asteraceae": "",
+"Alisma@Alismataceae": "",
+"Egeria@Hydrocharitaceae": "",
+"Vallisneria@Hydrocharitaceae": "",
+"Liriope@Asparagaceae": "",
+"Cardiocrinum@Liliaceae": "",
+"Disporum@Colchicaceae": "",
+"Convallaria@Asparagaceae": [
+"",
+"スズラン"
+],
+"Hemerocallis@Asphodelaceae": "",
+"Smilax@Smilacaceae": [
+"",
+"シオデ属"
+],
+"Dioscorea@Dioscoreaceae": "",
+"Crinum@Amaryllidaceae": "",
+"Pollia@Commelinaceae": [
+"",
+"ヤブミョウガ"
+],
+"Juncus@Juncaceae": "",
+"Luzula@Juncaceae": "",
+"Phragmites@Poaceae": "",
+"Digitaria@Poaceae": "",
+"Eleusine@Poaceae": [
+"",
+"オヒシバ"
+],
+"Poa@Poaceae": "",
+"Alopecurus@Poaceae": "",
+"Zoysia@Poaceae": "",
+"Phyllostachys@Poaceae": "",
+"Zizania@Poaceae": "",
+"Avena@Poaceae": "",
+"Acorus@Acoraceae": "",
+"Pinellia@Araceae": "",
+"Symplocarpus@Araceae": [
+"",
+"ザゼンソウ"
+],
+"Lemna@Araceae": "",
+"Spirodela@Araceae": "",
+"Typha@Typhaceae": [
+"",
+"ガマ科"
+],
+"Sparganium@Typhaceae": "",
+"Schoenoplectus@Cyperaceae": "",
+"Cephalanthera@Orchidaceae": "",
+"Bletilla@Orchidaceae": [
+"",
+"シラン (植物)"
+],
+"Taxus@Taxaceae": "",
+"Podocarpus@Podocarpaceae": [
+"",
+"マキ科"
+],
+"Sciadopitys@Sciadopityaceae": [
+"",
+"コウヤマキ"
+],
+"Thujopsis@Cupressaceae": [
+"",
+"アスナロ"
+],
+"Juniperus@Cupressaceae": [
+"",
+"ビャクシン属"
+],
+"Larix@Pinaceae": "",
+"Tsuga@Pinaceae": "",
+"Picea@Pinaceae": "",
+"Cycas@Cycadaceae": [
+"",
+"ソテツ科"
+],
+"Metasequoia@Cupressaceae": [
+"",
+"メタセコイア"
+],
+"Betula@Betulaceae": "",
+"Alnus@Betulaceae": "",
+"Corylus@Betulaceae": "",
+"Castanopsis@Fagaceae": [
+"",
+"シイ"
+],
+"Juglans@Juglandaceae": [
+"",
+"クルミ"
+],
+"Morella@Myricaceae": [
+"",
+"ヤマモモ"
+],
+"Zelkova@Ulmaceae": "",
+"Ulmus@Ulmaceae": [
+"",
+"ニレ"
+],
+"Celtis@Cannabaceae": [
+"",
+"エノキ"
+],
+"Salix@Salicaceae": [
+"",
+"ヤナギ"
+],
+"Populus@Salicaceae": [
+"",
+"ポプラ"
+],
+"Euryale@Nymphaeaceae": [
+"",
+"オニバス"
+],
+"Nymphaea@Nymphaeaceae": "",
+"Brasenia@Cabombaceae": [
+"",
+"ジュンサイ"
+],
+"Onoclea@Onocleaceae": [
+"",
+"コウヤワラビ"
+],
+"Lygodium@Lygodiaceae": "",
+"Adiantum@Pteridaceae": "",
+"Lemmaphyllum@Polypodiaceae": "",
+"Psilotum@Psilotaceae": "",
+"Botrychium@Ophioglossaceae": "",
+"Huperzia@Lycopodiaceae": "",
+"Selaginella@Selaginellaceae": [
+"",
+"イワヒバ科"
+],
+"Isoetes@Isoetaceae": "",
+"Bacillus@Bacillaceae": [
+"Bacillus",
+"バシラス属"
+],
+"Lactobacillus@Lactobacillaceae": [
+"Lactobacillus",
+"ラクトバチルス属"
+],
+"Iguana@Iguanidae": [
+"",
+"グリーンイグアナ属"
+],
+"Phalaropus@Scolopacidae": "",
+"Bombycilla@Bombycillidae": [
+"",
+"レンジャク科"
+],
+"Zalophus@Otariidae": "",
+"Eutaeniichthys@Oxudercidae": [
+"",
+"ヒモハゼ"
+],
+"Apocryptodon@Oxudercidae": "",
+"Lentipes@Oxudercidae": "",
+"Dryobates@Picidae": "",
+"Lepidochelys@Cheloniidae": [
+"",
+"ヒメウミガメ"
+],
+"Taenioides@Oxudercidae": "",
+"Pseudogobius@Oxudercidae": "",
+"Stiphodon@Oxudercidae": "",
+"Sicyopus@Oxudercidae": "",
+"Epinephelus@Epinephelidae": "",
+"Plectropomus@Epinephelidae": "",
+"Dentex@Sparidae": "",
+"Evynnis@Sparidae": "",
+"Decapterus@Carangidae": [
+"",
+"ムロアジ"
+],
+"Acanthocybium@Scombridae": [
+"",
+"カマスサワラ"
+],
+"Lagocephalus@Tetraodontidae": "",
+"Thamnaconus@Monacanthidae": "",
+"Rudarius@Monacanthidae": "",
+"Sebastes@Scorpaenidae": "",
+"Sebastiscus@Scorpaenidae": "",
+"Scorpaenopsis@Scorpaenidae": "",
+"Scorpaena@Scorpaenidae": "",
+"Paracentropogon@Synanceiidae": "",
+"Pleurogrammus@Hexagrammidae": [
+"",
+"アイナメ科"
+],
+"Parapristipoma@Haemulidae": "",
+"Chaenogobius@Oxudercidae": "",
+"Pterogobius@Oxudercidae": "",
+"Sagamia@Oxudercidae": [
+"",
+"サビハゼ"
+],
+"Gomphosus@Labridae": "",
+"Pseudolabrus@Labridae": "",
+"Bodianus@Labridae": "",
+"Pteragogus@Labridae": "",
+"Amphiprion@Pomacentridae": "",
+"Conger@Congridae": "",
+"Ostorhinchus@Apogonidae": "",
+"Hippocampus@Syngnathidae": [
+"",
+"タツノオトシゴ"
+],
+"Lutjanus@Lutjanidae": "",
+"Lethrinus@Lethrinidae": "",
+"Dipturus@Rajidae": "",
+"Heterodontus@Heterodontidae": [
+"",
+"ネコザメ目"
+],
+"Alopias@Alopiidae": [
+"",
+"オナガザメ"
+],
+"Squatina@Squatinidae": "",
+"Branchiostegus@Latilidae": [
+"",
+"アマダイ"
+],
+"Auxis@Scombridae": [
+"",
+"ソウダガツオ"
+],
+"Euthynnus@Scombridae": [
+"",
+"スマ"
+],
+"Chilomycterus@Diodontidae": [
+"",
+"イシガキフグ"
+],
+"Lophiomus@Lophiidae": [
+"",
+"アンコウ"
+],
+"Notorynchus@Hexanchidae": [
+"",
+"エビスザメ"
+],
+"Oxynotus@Oxynotidae": [
+"",
+"オロシザメ科"
+],
+"Platyrhina@Platyrhinidae": "",
+"Sinobatis@Anacanthobatidae": "",
+"Plesiobatis@Plesiobatidae": [
+"",
+"ウスエイ"
+],
+"Hexatrygon@Hexatrygonidae": [
+"",
+"ムツエラエイ"
+],
+"Urolophus@Urolophidae": "",
+"Aetobatus@Aetobatidae": "",
+"Rhinoptera@Rhinopteridae": "",
+"Beringraja@Rajidae": "",
+"Okamejei@Rajidae": "",
+"Glaucostegus@Glaucostegidae": [
+"",
+"ミナミサカタザメ科"
+],
+"Arius@Ariidae": "",
+"Cyclothone@Gonostomatidae": "",
+"Himantolophus@Himantolophidae": [
+"",
+"チョウチンアンコウ科"
+],
+"Ceratias@Ceratiidae": [
+"",
+"ビワアンコウ"
+],
+"Hoplostethus@Trachichthyidae": "",
+"Apistus@Synanceiidae": [
+"",
+"ハチ (魚)"
+],
+"Apogonichthyoides@Apogonidae": "",
+"Caesio@Lutjanidae": "",
+"Hapalogenys@Lobotidae": "",
+"Drepane@Drepaneidae": [
+"",
+"スダレダイ科"
+],
+"Scarus@Labridae": "",
+"Lycodes@Zoarcidae": "",
+"Aspasma@Gobiesocidae": [
+"",
+"ウバウオ"
+],
+"Triacanthus@Triacanthidae": "",
+"Triodon@Triodontidae": [
+"",
+"ウチワフグ"
+],
+"Lobotes@Lobotidae": [
+"",
+"マツダイ科"
+],
+"Cephalopholis@Epinephelidae": "",
+"Variola@Epinephelidae": "",
+"Grammistes@Grammistidae": [
+"",
+"ヌノサラシ"
+],
+"Aulacocephalus@Liopropomatidae": [
+"",
+"ルリハタ"
+],
+"Oxymonacanthus@Monacanthidae": "",
+"Rhinecanthus@Balistidae": "",
+"Balistapus@Balistidae": [
+"",
+"クマドリ"
+],
+"Selar@Carangidae": [
+"",
+"メアジ"
+],
+"Lepidotrigla@Triglidae": "",
+"Lethocerus@Belostomatidae": "",
+"Antecaridina@Atyidae": [
+"",
+"ドウクツヌマエビ"
+],
+"Halocaridinides@Atyidae": [
+"",
+"チカヌマエビ"
+],
+"Lissodelphis@Delphinidae": "",
+"Indopacetus@Ziphiidae": [
+"",
+"タイヘイヨウアカボウモドキ"
+],
+"Mesoplodon@Ziphiidae": "",
+"Mirounga@Phocidae": "",
+"Dendrocygna@Anatidae": "",
+"Netta@Anatidae": "",
+"Polysticta@Anatidae": [
+"",
+"コケワタガモ"
+],
+"Somateria@Anatidae": "",
+"Lophodytes@Anatidae": [
+"",
+"オウギアイサ"
+],
+"Tetrax@Otididae": [
+"",
+"ヒメノガン"
+],
+"Centropus@Cuculidae": "",
+"Pagophila@Laridae": [
+"",
+"ゾウゲカモメ"
+],
+"Xema@Laridae": [
+"",
+"クビワカモメ"
+],
+"Hydrocoloeus@Laridae": [
+"",
+"ヒメカモメ"
+],
+"Rhodostethia@Laridae": [
+"",
+"ヒメクビワカモメ"
+],
+"Hydroprogne@Laridae": [
+"",
+"オニアジサシ"
+],
+"Pardaliparus@Paridae": [
+"",
+"ヒガラ属"
+],
+"Cyanistes@Paridae": "",
+"Curruca@Sylviidae": "",
+"Dendronanthus@Motacillidae": [
+"",
+"イワミセキレイ"
+],
+"Lonchura@Estrildidae": "",
+"Vidua@Viduidae": "",
+"Gnorimosphaeroma@Sphaeromatidae": "",
+"Glycymeris@Glycymerididae": "",
+"Geloina@Cyrenidae": "",
+"Pseudosuccinea@Lymnaeidae": [
+"",
+"ハブタエモノアラガイ"
+],
+"Paraplectana@Araneidae": "",
+"Phrynarachne@Thomisidae": "",
+"Atyopsis@Atyidae": [
+"",
+"オニヌマエビ"
+],
+"Euphaea@Euphaeidae": "",
+"Atachycines@Rhaphidophoridae": [
+"",
+"カマドウマ"
+],
+"Sclerogryllus@Gryllidae": "",
+"Boninoxya@Catantopidae": [
+"",
+"アニジマイナゴ"
+],
+"Acytolepis@Lycaenidae": "",
+"Ishikawatrechus@Carabidae": "",
+"Rhaetulus@Lucanidae": "",
+"Ampulex@Ampulicidae": [
+"",
+"セナガアナバチ科"
+],
+"Zenarchopterus@Zenarchopteridae": [
+"",
+"コモチサヨリ"
+],
+"Megalaspis@Carangidae": [
+"",
+"オニアジ"
+],
+"Scolopsis@Nemipteridae": "",
+"Kuhlia@Kuhliidae": [
+"",
+"ユゴイ科"
+],
+"Cheilio@Labridae": [
+"",
+"カマスベラ"
+],
+"Callogobius@Gobiidae": [
+"",
+"オキナワハゼ"
+],
+"Siphonogobius@Oxudercidae": [
+"",
+"ヌエハゼ"
+],
+"Smilosicyopus@Oxudercidae": "",
+"Tomiyamichthys@Gobiidae": "",
+"Eviota@Gobiidae": "",
+"Acreichthys@Monacanthidae": "",
+"Ostracion@Ostraciidae": "",
+"Caconemobius@Trigonidiidae": "",
+"Mugilogobius@Oxudercidae": "",
+"Bathygobius@Gobiidae": "",
+"Tachyglossus@Tachyglossidae": [
+"",
+"ハリモグラ"
+],
+"Zaglossus@Tachyglossidae": "",
+"Osphranter@Macropodidae": "",
+"Dromiciops@Microbiotheriidae": [
+"",
+"チロエオポッサム"
+],
+"Choloepus@Megalonychidae": "",
+"Camelus@Camelidae": [
+"",
+"ラクダ"
+],
+"Giraffa@Giraffidae": [
+"",
+"キリン"
+],
+"Bison@Bovidae": "",
+"Hydrochoerus@Caviidae": "",
+"Hystrix@Hystricidae": "",
+"Hyaena@Hyaenidae": [
+"",
+"シマハイエナ"
+],
+"Galago@Galagidae": [
+"",
+"ガラゴ属"
+],
+"Aotus@Aotidae": [
+"",
+"ヨザル"
+],
+"Toxotes@Toxotidae": [
+"",
+"テッポウウオ"
+],
+"Carcharodon@Lamnidae": [
+"",
+"ホホジロザメ"
+],
+"Rhincodon@Rhincodontidae": [
+"",
+"ジンベエザメ"
+],
+"Cancer@Cancridae": "",
+"Odontodactylus@Odontodactylidae": "",
+"Cypraea@Cypraeidae": [
+"",
+"タカラガイ"
+],
+"Pecten@Pectinidae": "",
+"Araucaria@Araucariaceae": "",
+"Abudefduf@Pomacentridae": "",
+"Acanthurus@Acanthuridae": "",
+"Achillea@Asteraceae": "",
+"Acrobates@Acrobatidae": "",
+"Aegypius@Accipitridae": [
+"",
+"クロハゲワシ"
+],
+"Agapanthus@Amaryllidaceae": [
+"",
+"アガパンサス"
+],
+"Agastache@Lamiaceae": "",
+"Agave@Asparagaceae": "",
+"Alces@Cervidae": [
+"",
+"ヘラジカ"
+],
+"Alectis@Carangidae": [
+"",
+"イトヒキアジ"
+],
+"Alocasia@Araceae": "",
+"Alpinia@Zingiberaceae": "",
+"Aluterus@Monacanthidae": "",
+"Amaranthus@Amaranthaceae": [
+"",
+"アマランサス"
+],
+"Amelanchier@Rosaceae": "",
+"Amorphophallus@Araceae": "",
+"Anaphalis@Asteraceae": "",
+"Anoplogaster@Anoplogastridae": [
+"",
+"オニキンメ"
+],
+"Anoplopoma@Anoplopomatidae": [
+"",
+"ギンダラ"
+],
+"Anthriscus@Apiaceae": "",
+"Antilope@Bovidae": [
+"",
+"ブラックバック"
+],
+"Aphareus@Lutjanidae": "",
+"Aprion@Lutjanidae": [
+"",
+"アオチビキ"
+],
+"Aquilegia@Ranunculaceae": "",
+"Arabidopsis@Brassicaceae": "",
+"Arctictis@Viverridae": [
+"",
+"ビントロング"
+],
+"Asimina@Annonaceae": "",
+"Atelocynus@Canidae": [
+"",
+"コミミイヌ"
+],
+"Atelomycterus@Atelomycteridae": [
+"",
+"サンゴトラザメ"
+],
+"Aulostomus@Aulostomidae": [
+"",
+"ヘラヤガラ科"
+],
+"Balistoides@Balistidae": "",
+"Bassariscus@Procyonidae": "",
+"Bassia@Amaranthaceae": [
+"",
+"バッシア属"
+],
+"Begonia@Begoniaceae": [
+"",
+"ベゴニア"
+],
+"Berberis@Berberidaceae": "",
+"Beryx@Berycidae": "",
+"Bistorta@Polygonaceae": "",
+"Boselaphus@Bovidae": [
+"",
+"ニルガイ"
+],
+"Buxus@Buxaceae": "",
+"Canavalia@Fabaceae": "",
+"Capsicum@Solanaceae": "",
+"Carcharhinus@Carcharhinidae": "",
+"Catharanthus@Apocynaceae": [
+"",
+"ニチニチソウ"
+],
+"Cavia@Caviidae": [
+"",
+"テンジクネズミ"
+],
+"Cedrus@Pinaceae": "",
+"Cephalorhynchus@Delphinidae": "",
+"Cephaloscyllium@Scyliorhinidae": [
+"",
+"ナヌカザメ"
+],
+"Ceratotherium@Rhinocerotidae": [
+"",
+"シロサイ"
+],
+"Cestrum@Solanaceae": "",
+"Chaenomeles@Rosaceae": "",
+"Chauliodus@Stomiidae": "",
+"Chelidonichthys@Triglidae": "",
+"Chlamydoselachus@Chlamydoselachidae": [
+"",
+"ラブカ"
+],
+"Chlorophytum@Asparagaceae": [
+"",
+"クロロフィツム属"
+],
+"Chromis@Pomacentridae": "",
+"Chrysanthemum@Asteraceae": "",
+"Chrysocyon@Canidae": [
+"",
+"タテガミオオカミ"
+],
+"Clangula@Anatidae": [
+"",
+"コオリガモ"
+],
+"Clupea@Clupeidae": "",
+"Comarum@Rosaceae": "",
+"Coptis@Ranunculaceae": "",
+"Coriandrum@Apiaceae": "",
+"Coris@Labridae": "",
+"Cortaderia@Poaceae": [
+"",
+"シロガネヨシ"
+],
+"Corylopsis@Hamamelidaceae": "",
+"Coryphaena@Coryphaenidae": "",
+"Crassula@Crassulaceae": "",
+"Crataegus@Rosaceae": "",
+"Croton@Euphorbiaceae": "",
+"Cryptoprocta@Eupleridae": [
+"",
+"フォッサ"
+],
+"Cuon@Canidae": [
+"",
+"ドール"
+],
+"Cyclopes@Cyclopedidae": [
+"",
+"ヒメアリクイ"
+],
+"Cymbopogon@Poaceae": "",
+"Cystophora@Phocidae": [
+"",
+"ズキンアザラシ"
+],
+"Dactylis@Poaceae": [
+"",
+"カモガヤ"
+],
+"Dactylopsila@Petauridae": "",
+"Daphne@Thymelaeaceae": "",
+"Daphniphyllum@Daphniphyllaceae": [
+"",
+"ユズリハ"
+],
+"Dascyllus@Pomacentridae": "",
+"Dasyprocta@Dasyproctidae": [
+"",
+"アグーチ"
+],
+"Dasypus@Dasypodidae": "",
+"Delphinus@Delphinidae": "",
+"Diceros@Rhinocerotidae": [
+"",
+"クロサイ"
+],
+"Didelphis@Didelphidae": "",
+"Digitalis@Plantaginaceae": [
+"",
+"ジギタリス"
+],
+"Doederleinia@Acropomatidae": [
+"",
+"アカムツ"
+],
+"Dracaena@Asparagaceae": "",
+"Echeneis@Echeneidae": [
+"",
+"コバンザメ科"
+],
+"Edgeworthia@Thymelaeaceae": "",
+"Eira@Mustelidae": [
+"",
+"タイラ (動物)"
+],
+"Elaeagnus@Elaeagnaceae": [
+"",
+"グミ (植物)"
+],
+"Elagatis@Carangidae": [
+"",
+"ツムブリ"
+],
+"Eleginus@Gadidae": "",
+"Eleutherococcus@Araliaceae": "",
+"Epilobium@Onagraceae": "",
+"Epimedium@Berberidaceae": "",
+"Erilepis@Anoplopomatidae": [
+"",
+"アブラボウズ"
+],
+"Eriophorum@Cyperaceae": "",
+"Etelis@Lutjanidae": "",
+"Eupleres@Eupleridae": "",
+"Feresa@Delphinidae": [
+"",
+"ユメゴンドウ"
+],
+"Festuca@Poaceae": "",
+"Filipendula@Rosaceae": "",
+"Firmiana@Malvaceae": [
+"",
+"アオギリ"
+],
+"Fistularia@Fistulariidae": [
+"",
+"ヤガラ科"
+],
+"Fulvia@Cardiidae": "",
+"Galeocerdo@Galeocerdonidae": [
+"",
+"イタチザメ"
+],
+"Garcinia@Clusiaceae": "",
+"Glis@Gliridae": "",
+"Globicephala@Delphinidae": "",
+"Gobiodon@Gobiidae": "",
+"Grammatorcynus@Scombridae": [
+"",
+"ニジョウサバ"
+],
+"Gulo@Mustelidae": [
+"",
+"クズリ"
+],
+"Gymnomuraena@Muraenidae": [
+"",
+"ゼブラウツボ"
+],
+"Gymnosarda@Scombridae": [
+"",
+"イソマグロ"
+],
+"Gymnothorax@Muraenidae": "",
+"Gypsophila@Caryophyllaceae": "",
+"Halichoerus@Phocidae": [
+"",
+"ハイイロアザラシ"
+],
+"Hapalemur@Lemuridae": "",
+"Heptranchias@Hexanchidae": [
+"",
+"エドアブラザメ"
+],
+"Hexagrammos@Hexagrammidae": "",
+"Hexanchus@Hexanchidae": [
+"",
+"カグラザメ"
+],
+"Hippopotamus@Hippopotamidae": "",
+"Hordeum@Poaceae": "",
+"Hydrurga@Phocidae": [
+"",
+"ヒョウアザラシ"
+],
+"Hylotelephium@Crassulaceae": "",
+"Icosteus@Icosteidae": [
+"",
+"イレズミコンニャクアジ"
+],
+"Ictonyx@Mustelidae": "",
+"Indri@Indriidae": [
+"",
+"インドリ"
+],
+"Inia@Iniidae": [
+"",
+"アマゾンカワイルカ"
+],
+"Inimicus@Synanceiidae": "",
+"Isistius@Dalatiidae": [
+"",
+"ダルマザメ"
+],
+"Istiophorus@Istiophoridae": [
+"",
+"バショウカジキ"
+],
+"Isurus@Lamnidae": [
+"",
+"アオザメ"
+],
+"Katsuwonus@Scombridae": [
+"",
+"カツオ"
+],
+"Kniphofia@Asphodelaceae": "",
+"Kogia@Physeteridae": [
+"",
+"コマッコウ科"
+],
+"Lactoria@Ostraciidae": "",
+"Lagenodelphis@Delphinidae": [
+"",
+"サラワクイルカ"
+],
+"Lagerstroemia@Lythraceae": "",
+"Lama@Camelidae": "",
+"Lampranthus@Aizoaceae": [
+"",
+"マツバギク"
+],
+"Laurus@Lauraceae": [
+"",
+"ゲッケイジュ"
+],
+"Lebbeus@Hippolytidae": "",
+"Leptailurus@Felidae": [
+"",
+"サーバル"
+],
+"Leptonychotes@Phocidae": [
+"",
+"ウェッデルアザラシ"
+],
+"Leucanthemum@Asteraceae": "",
+"Leucothoe@Ericaceae": "",
+"Linum@Linaceae": "",
+"Linuparus@Palinuridae": "",
+"Liquidambar@Altingiaceae": [
+"",
+"フウ"
+],
+"Liriodendron@Magnoliaceae": "",
+"Lobodon@Phocidae": [
+"",
+"カニクイアザラシ"
+],
+"Luvarus@Luvaridae": [
+"",
+"アマシイラ"
+],
+"Lycaon@Canidae": [
+"",
+"リカオン"
+],
+"Macolor@Lutjanidae": "",
+"Macropus@Macropodidae": "",
+"Maianthemum@Asparagaceae": "",
+"Mammuthus@Elephantidae": [
+"",
+"マンモス"
+],
+"Medicago@Fabaceae": [
+"",
+"ウマゴヤシ"
+],
+"Mellivora@Mustelidae": [
+"",
+"ラーテル"
+],
+"Mentha@Lamiaceae": [
+"",
+"ミント"
+],
+"Mephitis@Mephitidae": "",
+"Microstegium@Poaceae": "",
+"Monodon@Monodontidae": [
+"",
+"イッカク"
+],
+"Morus@Sulidae": "",
+"Musa@Musaceae": "",
+"Myrmecobius@Myrmecobiidae": [
+"",
+"フクロアリクイ"
+],
+"Naso@Acanthuridae": "",
+"Naucrates@Carangidae": [
+"",
+"ブリモドキ"
+],
+"Nemipterus@Nemipteridae": "",
+"Nepeta@Lamiaceae": "",
+"Nephrolepis@Nephrolepidaceae": "",
+"Nigella@Ranunculaceae": "",
+"Nomeus@Nomeidae": [
+"",
+"エボシダイ"
+],
+"Odobenus@Odobenidae": [
+"",
+"セイウチ"
+],
+"Okapia@Giraffidae": [
+"",
+"オカピ"
+],
+"Oplegnathus@Oplegnathidae": [
+"",
+"イシダイ科"
+],
+"Orcaella@Delphinidae": "",
+"Orobanche@Orobanchaceae": "",
+"Orycteropus@Orycteropodidae": [
+"",
+"ツチブタ"
+],
+"Otaria@Otariidae": [
+"",
+"オタリア"
+],
+"Otocyon@Canidae": [
+"",
+"オオミミギツネ"
+],
+"Paeonia@Paeoniaceae": [
+"",
+"ボタン科"
+],
+"Panax@Araliaceae": "",
+"Pandanus@Pandanaceae": "",
+"Paracaesio@Lutjanidae": "",
+"Paracanthurus@Acanthuridae": [
+"",
+"ナンヨウハギ"
+],
+"Paris@Melanthiaceae": "",
+"Parnassia@Celastraceae": [
+"",
+"ウメバチソウ"
+],
+"Paspalum@Poaceae": "",
+"Passiflora@Passifloraceae": [
+"",
+"トケイソウ"
+],
+"Pavo@Phasianidae": "",
+"Pedicularis@Orobanchaceae": "",
+"Peponocephala@Delphinidae": [
+"",
+"カズハゴンドウ"
+],
+"Petrogale@Macropodidae": "",
+"Phacochoerus@Suidae": "",
+"Phlox@Polemoniaceae": [
+"",
+"フロックス属"
+],
+"Photinia@Rosaceae": "",
+"Phyllodoce@Ericaceae": "",
+"Picris@Asteraceae": "",
+"Pinicola@Fringillidae": [
+"",
+"ギンザンマシコ"
+],
+"Pistacia@Anacardiaceae": [
+"",
+"カイノキ"
+],
+"Platax@Ephippidae": "",
+"Platycladus@Cupressaceae": [
+"",
+"コノテガシワ"
+],
+"Pogonia@Orchidaceae": "",
+"Polygonum@Polygonaceae": [
+"",
+"タデ属"
+],
+"Polyporus@Polyporaceae": [
+"Polyporus",
+"タマチョレイタケ属"
+],
+"Pontoporia@Pontoporiidae": [
+"",
+"ラプラタカワイルカ"
+],
+"Poromitra@Melamphaidae": "",
+"Potamochoerus@Suidae": "",
+"Potos@Procyonidae": [
+"",
+"キンカジュー"
+],
+"Prionace@Carcharhinidae": [
+"",
+"ヨシキリザメ"
+],
+"Prionurus@Acanthuridae": "",
+"Pristipomoides@Lutjanidae": "",
+"Psenopsis@Centrolophidae": "",
+"Pterois@Scorpaenidae": "",
+"Punica@Lythraceae": "",
+"Pusa@Phocidae": "",
+"Pyrus@Rosaceae": "",
+"Rangifer@Cervidae": [
+"",
+"トナカイ"
+],
+"Ranina@Raninidae": [
+"",
+"アサヒガニ"
+],
+"Rastrelliger@Scombridae": [
+"",
+"グルクマ"
+],
+"Ratufa@Sciuridae": "",
+"Rhina@Rhinidae": [
+"",
+"シノノメサカタザメ"
+],
+"Rhinobatos@Rhinobatidae": "",
+"Rhinoceros@Rhinocerotidae": "",
+"Rhinomuraena@Muraenidae": [
+"",
+"ハナヒゲウツボ"
+],
+"Rhyacichthys@Rhyacichthyidae": "",
+"Ribes@Grossulariaceae": "",
+"Ricinus@Euphorbiaceae": [
+"",
+"トウゴマ"
+],
+"Sanderia@Pelagiidae": "",
+"Sarcophilus@Dasyuridae": "",
+"Sarda@Scombridae": [
+"",
+"ハガツオ"
+],
+"Saururus@Saururaceae": [
+"",
+"ドクダミ科"
+],
+"Scabiosa@Caprifoliaceae": "",
+"Scatophagus@Scatophagidae": "",
+"Scirpus@Cyperaceae": "",
+"Scombrops@Scombropidae": "",
+"Scyliorhinus@Scyliorhinidae": "",
+"Sebastolobus@Scorpaenidae": "",
+"Sedum@Crassulaceae": "",
+"Seriolina@Carangidae": [
+"",
+"アイブリ"
+],
+"Setonix@Macropodidae": [
+"",
+"クアッカワラビー"
+],
+"Siganus@Siganidae": [
+"",
+"アイゴ科"
+],
+"Simenchelys@Synaphobranchidae": [
+"",
+"コンゴウアナゴ"
+],
+"Sisyrinchium@Iridaceae": "",
+"Skimmia@Rutaceae": "",
+"Solenodon@Solenodontidae": [
+"",
+"ソレノドン科"
+],
+"Sorghum@Poaceae": "",
+"Spathoglottis@Orchidaceae": "",
+"Sphyrna@Sphyrnidae": [
+"",
+"シュモクザメ"
+],
+"Stenella@Delphinidae": "",
+"Steno@Delphinidae": [
+"",
+"シワハイルカ"
+],
+"Stephanolepis@Monacanthidae": "",
+"Streptococcus@Streptococcaceae": [
+"Streptococcus",
+"レンサ球菌"
+],
+"Symphorus@Lutjanidae": [
+"",
+"イトヒキフエダイ"
+],
+"Syneilesis@Asteraceae": "",
+"Tamias@Sciuridae": "",
+"Tasmacetus@Ziphiidae": [
+"",
+"タスマニアクジラ"
+],
+"Thalassoma@Labridae": "",
+"Thylacinus@Thylacinidae": "",
+"Trachinocephalus@Synodontidae": [
+"",
+"オキエソ"
+],
+"Tradescantia@Commelinaceae": "",
+"Triaenodon@Carcharhinidae": [
+"",
+"ネムリブカ"
+],
+"Trochus@Trochidae": [
+"Trochus",
+"ニシキウズガイ属"
+],
+"Urocyon@Canidae": "",
+"Verbena@Verbenaceae": [
+"",
+"バーベナ"
+],
+"Vitex@Lamiaceae": "",
+"Wolffia@Araceae": "",
+"Xiphias@Xiphiidae": [
+"",
+"メカジキ"
+],
+"Yongeichthys@Gobiidae": "",
+"Yucca@Asparagaceae": [
+"",
+"ユッカ"
+],
+"Zantedeschia@Araceae": "",
+"Zebrasoma@Acanthuridae": "",
+"Ziphius@Ziphiidae": [
+"",
+"アカボウクジラ"
+],
+"Castor@Castoridae": [
+"",
+"ビーバー"
+],
+"Lepisosteus@Lepisosteidae": [
+"",
+"ガー目"
+],
+"Platanus@Platanaceae": [
+"",
+"プラタナス"
+]
 }
 }

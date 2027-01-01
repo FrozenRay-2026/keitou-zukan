@@ -112,8 +112,8 @@ git push origin HEAD:main   # 1分ほどで公開ページに反映
 | `wiki` / `wiki_group` | 開く記事の名前 / 1 = 種の記事がなく仲間の記事 |
 | `np` | 1 = 写真問題に使わない |
 | `ph` | 目で見て選んだ写真の番号。`i`＋数字はiNaturalistの観察、`c`＋数字はウィキメディア・コモンズのページ |
-| `na` | 1 = 日本語版Wikipediaに記事がない（種と科）。画面では「記事を探す」（色を反転）を出す。ないときは「記事を読む」 |
-| `wt` | 転送されて開く、別の名前の記事。ボタンの下に名前を出す |
+| `na` | 1 = 日本語版Wikipediaに記事がない（全階級）。画面では、記事のあるいちばん近い上位の分類群の「記事を読む（◯◯属）」を色を反転して出す。属の記事は `study.json` の `gw` |
+| `wt` | 転送されて開く、別の名前の記事。「記事を読む（名前）」と出す |
 | `pic` / `inat` | 代わりに使うコモンズの写真（`-` は出さない）/ iNaturalistの写真 `[番号, 拡張子, 撮影者, ライセンス]` |
 | `rare` | 1 = クイズに出さず、図鑑でだけ見せる（主に海外の種） |
 | `com` | 1 = よく知られた普通種。法令問題の誤答に使う |
@@ -174,7 +174,7 @@ WHERE a.ja = '鳥綱' AND s.rank = '種';
 | `unverified.txt` | **説明を載せない名簿。** 確かめられたら行を消す |
 | `vague.txt` `keep.txt` `regions.txt` | あいまいな科、クイズに残す海外の種、国内と世界の区別 |
 | `redlist.psv` `status.psv` `area.psv` | レッドリスト、固有種と渡り、国内の分布 |
-| `jawiki.psv` | 日本語版Wikipediaの記事の有無（種と科の全件）。`tools/check_wiki.html` と `tools/check_wiki_names.html` で調べる |
+| `jawiki.psv` `jawiki_genus.psv` | 日本語版Wikipediaの記事の有無（全件）。`tools/check_wiki.html`、`check_wiki_names.html`、`check_wiki_ranks.html` で調べる |
 | `photo_ids.psv` | 目で見て選んだ写真の番号。候補は `tools/collect_photos.html` で集める |
 | `articles.psv` `wiki.psv` `photos.psv` `inat.psv` | 開く記事、記事や写真がない種、写真の差し替え、iNaturalistの写真 |
 | `similar.psv` `traits.psv` `common.psv` `latin.psv` | 識別点、生態の問い、共通問題、学名の直訳 |
