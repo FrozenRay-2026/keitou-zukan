@@ -10021,7 +10021,7 @@
 {"id":63788,"sci":"Lilium formosanum","ja":"タカサゴユリ","rank":"種","jp":1,"en":"Formosan lily","parent":4677,"cls":["Plantae","Tracheophyta","Magnoliopsida","Liliales","Liliaceae","Lilium"]},
 {"id":79000,"sci":"Lilium pensylvanicum","ja":"エゾスカシユリ","rank":"種","jp":1,"en":"Siberian lily","parent":4677,"cls":["Plantae","Tracheophyta","Magnoliopsida","Liliales","Liliaceae","Lilium"]},
 {"id":79008,"sci":"Lilium rubellum","ja":"オトメユリ","rank":"種","jp":1,"en":"maiden lily","parent":4677,"cls":["Plantae","Tracheophyta","Magnoliopsida","Liliales","Liliaceae","Lilium"]},
-{"id":2582962,"sci":"Limnoria lignorum","ja":"キクイムシ","rank":"種","note":"森にすみ、成虫も幼虫も木の材を食べる。","jp":1,"en":"gribble","parent":161571,"cls":["Animalia","Arthropoda","Malacostraca","Isopoda","Limnoriidae","Limnoria"]},
+{"id":2582962,"sci":"Limnoria lignorum","ja":"キクイムシ","rank":"種","jp":1,"en":"gribble","parent":161571,"cls":["Animalia","Arthropoda","Malacostraca","Isopoda","Limnoriidae","Limnoria"],"na":1},
 {"id":4006,"sci":"Linum usitatissimum","ja":"アマ","rank":"種","en":"flax","parent":4004,"cls":["Plantae","Tracheophyta","Magnoliopsida","Malpighiales","Linaceae","Linum"],"rare":1,"np":1,"wiki":"アマ (植物)"},
 {"id":198218,"sci":"Linuparus trigonus","ja":"ハコエビ","rank":"種","note":"箱のように角ばった体の、イセエビの仲間。","jp":1,"en":"Japanese spear lobster","parent":6731,"cls":["Animalia","Arthropoda","Malacostraca","Decapoda","Palinuridae","Linuparus"]},
 {"id":1402070,"sci":"Liopsetta glacialis","ja":"アークティックフラウンダー","rank":"種","en":"Arctic flounder","parent":8256,"cls":["Animalia","Chordata","Actinopterygii","Carangiformes","Pleuronectidae","Liopsetta"],"rare":1,"np":1,"na":1},
