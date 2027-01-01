@@ -160,11 +160,11 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
     const d = take(no.filter(x => x.com), 3, sw); if (d.length < 3) return;
     return { q: `次のうち、${l.name}に指定されているものはどれ？`, a: b.id, c: [b, ...d].map(x => opt(x)), f, w: 1, ref, e: `${short(b)}は${l.name}${why(b)}。${l.law}にもとづく区分です。` };
   };
-  // 似た種の見分け方。データは data/similar.psv
+  // 似た種の識別。データは data/similar.psv
   const tell = pool => {
     const s = rnd(SIM); if (!s) return; const [id, d] = rnd(s.m), b = M.get(id); if (!pool.has(id)) return;
     const o = s.m.filter(x => x[0] !== id).map(x => M.get(x[0])).filter(x => !x.rare).slice(0, 3); if (o.length < 3) o.push(...rivals(b, '科', 3 - o.length, x => sw(x) * (o.some(y => y.parent === x.parent) ? 0 : 1), SP)); if (o.length < 3) return;
-    return { q: `次の特徴に当てはまるものはどれ？「${d}」`, a: id, c: [b, ...o].map(x => opt(x)), f: b.parent, w: 1.2, e: `${short(b)}。見分けのポイント: ${s.how}。`, sim: SIM.indexOf(s) };
+    return { q: `次の特徴に当てはまるものはどれ？「${d}」`, a: id, c: [b, ...o].map(x => opt(x)), f: b.parent, w: 1.2, e: `${short(b)}。識別のポイント: ${s.how}。`, sim: SIM.indexOf(s) };
   };
   // 分布・渡り・レッドリスト
   const RLN = { CR: '絶滅危惧ⅠA類（CR）', EN: '絶滅危惧ⅠB類（EN）', VU: '絶滅危惧Ⅱ類（VU）', NT: '準絶滅危惧（NT）' };

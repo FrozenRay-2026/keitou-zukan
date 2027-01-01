@@ -9,7 +9,7 @@
 - 法令種: 国内希少・国際希少野生動植物種、特定外来生物、狩猟鳥獣、天然記念物の一覧。生息地などの場所だけの指定は「地域指定」と注記し、指定の有無を問う問題には使わない
 - 写真問題に出さない種: 自由に使える写真がない種。Wikipediaに記事がない種は、目で見て選んだ写真が `data/photo_ids.psv` にあるときだけ出す（`data/wiki.psv`。`tools/wiki_check.html` と `tools/wiki_read.py` で調べる）。ほかの形式の問題には出す
 - 世界の種: クイズに出すのは代表種だけ（`data/world.psv` と `data/keep.txt`）。それ以外の海外の種は図鑑で見られる
-- 似た種の見分け方、レッドリストの区分、固有種・分布・渡り
+- 似た種の識別、レッドリストの区分、固有種・分布・渡り
 - 模擬試験（時間制限と分野別の点数）、間違えた問題を日をおいて出し直す復習、共通問題
 - 種ごとに、界・門・綱・目・科・属・種の表（学名つき）と、日本語の解説ページへのリンク
 - 比較: 2〜3種をすべて含む最も小さい分類群を調べる
@@ -45,7 +45,7 @@ GitHubの Settings → Pages で、Source を「Deploy from a branch」、ブラ
 1. `data/species.psv` に `和名|学名|特徴` を足します。学名の候補は `/` で区切ります。特徴がまだないものは `data/extra.psv`（国内）か `data/world.psv`（世界）に `和名|学名` で足します。
 2. 新しい科の和名は `data/family_names.txt`、特徴も書くなら `data/groups.psv` に足します。目などの和名は `data/rank_names.txt` です。
 3. 法令の区分は `data/laws.psv`、国内と世界の区別は `data/regions.txt` で直します。
-4. 種の説明は `data/notes.psv`、科の説明は `data/family_notes.psv`、見分け方は `data/similar.psv`、共通問題は `data/common.psv`、レッドリストは `data/redlist.psv`、分布と渡りは `data/status.psv` です。
+4. 種の説明は `data/notes.psv`、科の説明は `data/family_notes.psv`、識別点は `data/similar.psv`、共通問題は `data/common.psv`、レッドリストは `data/redlist.psv`、分布と渡りは `data/status.psv` です。
 5. 次を実行します。
 
 ```
@@ -123,7 +123,7 @@ WHERE a.ja = '鳥綱' AND s.rank = '種';
 - 確認できたのは6,415種。うち915種は、環境省などの法令の一覧にある学名だけを確認した。国内の動物のうち126種、植物・菌類・藻類の多く、世界の種の多くは未確認
 - 法令種: 環境省の国内希少野生動植物種一覧と特定外来生物等一覧、種の保存法施行令 別表第二（動物のみ）、狩猟鳥獣の資料、文化庁のデータベースなど。属や科ごとの指定は代表種だけを載せている。指定は変わるので、最新の公式一覧で確認してください
 - レッドリスト: 環境省 第5次（鳥類、爬虫類・両生類。令和8年3月公表）と2020年版（哺乳類、汽水・淡水魚類、昆虫類、貝類、その他無脊椎動物。昆虫と無脊椎動物は収録種だけ）。公開PDFから書き写したもの
-- 見分け方、共通問題、固有種・分布・渡りの区分はClaudeが作成。過去問ではなく、専門家の確認も受けていません
+- 識別点、共通問題、固有種・分布・渡りの区分はClaudeが作成。過去問ではなく、専門家の確認も受けていません
 - 国内・世界の区別は、魚類と鳥類以外はClaudeが一般的な知識で付けたもので、分布の目録とは未確認
 - `data/jmdict.psv` は [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) から作ったもの。著作権は Electronic Dictionary Research and Development Group にあり、[EDRDGのライセンス](https://www.edrdg.org/edrdg/licence.html)（CC BY-SA 4.0）に従う。`docs/taxa.json` と `db/keitou.sqlite` にも、この和名と英名が含まれる。月1回を目安に `tools/update_jmdict.py` で新しい版に合わせる
 - NCBIに学名がない種は同じ属か科の位置に置き、`manual` の印を付けている
