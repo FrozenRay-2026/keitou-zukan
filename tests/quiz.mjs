@@ -25,6 +25,15 @@ const pc = o => Object.fromEntries(Object.entries(o).sort((a, b) => b[1] - a[1])
 console.log(pc(cnt), pc(ar), tc, (Date.now() - t0) / N + 'ms/問', '名前だけで分かる', (easy / lev * 100).toFixed(1) + '%', '名前が紛らわしい誤答あり', (trap / lev * 100).toFixed(1) + '%');
 assert(easy / lev < .05);
 for (const kind of Z.cats) for (const pool of [A.filter(t => t.cls[2] === 'Aves'), A.filter(t => t.cls[1] === 'Mollusca'), T.filter(t => t.rank === '種' && t.cls[0] === 'Plantae')]) for (let i = 0; i < 20; i++) { const q = Z.make({ pool, kind, even: 1 }); if (q && !q.in) assert.equal(q.c.length, 4) }
+// 科が変わった魚も出す。新旧どちらの科名で考えても、正解は1つ
+{ const sh = t => t.ja.split('（')[0], nw = t => sh(M.get(t.parent)), od = t => t.pf || nw(t), P = A.filter(t => t.pf); let np = 0, ol = 0;
+  for (let i = 0; i < 4000; i++) { const q = Z.make({ pool: i % 2 ? P : A, kind: '科', tiers: 1 }); if (!q) continue;
+    const b = M.get(q.b) || M.get(q.a), X = q.c.map(c => [c.i === q.a, M.get(c.r)]);
+    if (q.in) { if (b.pf) { np++; assert(Z.judge(q, b.pf) && Z.judge(q, nw(b)), q.q) } continue }
+    if (/何科/.test(q.q)) { if (b.pf) np++; if (/以前は何科/.test(q.q)) { ol++; assert.equal(q.c.find(c => c.i === q.a).t, b.pf) } for (const [ok, x] of X) if (!ok) assert(![nw(x), od(x)].some(n => n === nw(b) || n === od(b)), q.q + sh(x)) }
+    else if (/と同じ科/.test(q.q)) { if (b.pf) np++; for (const [ok, x] of X) ok ? assert(nw(x) === nw(b) && od(x) === od(b), q.q) : assert(![nw(x), od(x)].some(n => n === nw(b) || n === od(b)), q.q + sh(x)) }
+    else if (/属さない/.test(q.q)) { const o = X.find(x => x[0])[1]; for (const [ok, x] of X) if (!ok) assert(![nw(x), od(x)].some(n => n === nw(o) || n === od(o)), q.q) } }
+  assert(np > 500 && ol > 50, np + ' ' + ol); console.log('科が変わった魚の問題', np, 'うち前の科名', ol) }
 // 説明から種を選ぶ問題に、同じ属の種を並べない
 let nf = 0; for (let i = 0; i < 1500; i++) { const q = Z.make({ pool: A, kind: '特徴', tiers: 1 }); if (!q || !/^最もよく当てはまる/.test(q.q)) continue; nf++; const g = M.get(q.a).cls[5]; assert(q.c.every(c => c.i === q.a || M.get(c.i).cls[5] !== g), q.q) } assert(nf > 200, nf);
 if (process.argv[3]) for (const k in sample) console.log('\n' + k + '\n' + sample[k].slice(0, +process.argv[3]).join('\n'));
