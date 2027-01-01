@@ -17,6 +17,8 @@
 - 答え合わせ: 正解と不正解のすべての選択肢に、写真、解説ページ、参考文献を表示
 - クイズ: 門・綱・目・科・属、学名（答えに直訳つき）、近縁、生態、特徴、記述、写真。出題傾向に合わせて重み付け。範囲は、大きなグループ、目、科の3段から複数選べる
 
+別の人やAIが続きを作るときは [SPEC.md](SPEC.md)（仕様書）、ライセンスは [LICENSE.md](LICENSE.md) と [THIRD_PARTY.md](THIRD_PARTY.md) を見てください。
+
 ## 構成
 
 | 場所 | 内容 |
@@ -43,12 +45,13 @@ GitHubの Settings → Pages で、Source を「Deploy from a branch」、ブラ
 5. 次を実行します。
 
 ```
-pip install taxoniq
+pip install "taxoniq==1.0.4" "ncbi-taxon-db==2026.10.22"
 python tools/build.py
 python tools/make_db.py
 python tools/stamp.py
 python -m unittest discover tests
 node tests/quiz.mjs
+python tests/page.py
 ```
 
 親子関係はNCBIの系統から自動で決まります。図鑑とNCBIで科が違うものは `data/family_overrides.psv` で図鑑側に合わせています。
@@ -107,26 +110,26 @@ WHERE a.ja = '鳥綱' AND s.rank = '種';
 - クジラ・イルカ、ウニ・ヒトデ、カニ・エビ、ダニ、害虫、寄生虫などの一部（95種）の和名と学名: 神奈川自然誌資料、隠岐臨海実験所の動物リスト、農林水産省の告示、岡山県野生生物目録など11の資料で確認。種ごとの資料は `data/more.psv`
 - NCBIに目がない科の目は `data/orders.psv` で補う（貝・ゴカイなどは国土交通省の令和8年度版リスト、魚は Eschmeyer's Catalog of Fishes。従来の目は `data/fish_old_orders.psv`）。タニシ科・リンゴガイ科は、NCBIの原始紐舌目ではなく同リストのタニシ目・リンゴガイ目にする
 - 記事の先頭が料理などの写真の種は `data/photos.psv` で差し替える。`tools/check_food.html` と `tools/photo_sheet.html` で探す
-- Wikipediaに写真がない種は iNaturalist の写真を使う（`data/inat.psv`、`tools/check_inat.html`）。撮影者とライセンスを必ず表示する。非営利限定（CC BY-NC）のものが多いので、営利目的では使わない
+- Wikipediaに写真がない種は iNaturalist の写真を使う（`data/inat.psv`、`tools/check_inat.html`）。撮影者とライセンスを必ず表示する。非営利限定（CC BY-NC）のものが多いので、営利目的では使わない。改変禁止（ND）のものは使わない
 - 海の貝とイカ・タコは、BISMaL（海洋研究開発機構）で確かめられた種では、和名・学名ともBISMaLを最優先にする（ほかの資料の名前は別名として残す）
 - 科が変わった魚: 種に `pf`（前の科）を付け、クイズでは新旧どちらの科名とも重ならない種だけを誤答にする。目録で学名が未確定の種には `un` を付け、学名の問題に使わない
-- 哺乳類: 日本哺乳類学会「世界哺乳類標準和名リスト2021年度版」を最優先にする（`data/mammal.psv`）。作り直すときは、`mammal.psv` を見出しだけにして `build.py` を動かしてから `tools/mammal_list.py` を使う
+- 哺乳類: 和名は国土交通省のリスト、法令の一覧、JMdict、日本語版Wikipediaなどから付けた。508種は、日本哺乳類学会「世界哺乳類標準和名リスト2021年度版」とも同じであることを確かめた（`data/mammal_checked.txt`）。このリストは再配布が禁じられているので、表は入れていない
 - 貝とイカ・タコの名前の優先順位: BISMaL → 法令の一覧 → 国土交通省の生物リスト → そのほか。BISMaLで確かめたのは37種（`data/more.psv` の `JA`）
 - 貝とイカ・タコの一部の和名と学名: BISMaL（海洋研究開発機構）、環境省、消費者庁、国立環境研究所、博物館などの12の資料で確認。BISMaLなどは検索で見つけた種のページで確かめた
-- 確認できたのは6,429種。うち861種は、環境省などの法令の一覧にある学名だけを確認した。国内の動物のうち126種、植物・菌類・藻類の多く、世界の種の多くは未確認
+- 確認できたのは6,413種。うち916種は、環境省などの法令の一覧にある学名だけを確認した。国内の動物のうち126種、植物・菌類・藻類の多く、世界の種の多くは未確認
 - 法令種: 環境省の国内希少野生動植物種一覧と特定外来生物等一覧、種の保存法施行令 別表第二（動物のみ）、狩猟鳥獣の資料、文化庁のデータベースなど。属や科ごとの指定は代表種だけを載せている。指定は変わるので、最新の公式一覧で確認してください
 - レッドリスト: 環境省 第5次（鳥類、爬虫類・両生類。令和8年3月公表）と2020年版（哺乳類、汽水・淡水魚類、昆虫類、貝類、その他無脊椎動物。昆虫と無脊椎動物は収録種だけ）。公開PDFから書き写したもの
 - 見分け方、共通問題、固有種・分布・渡りの区分はClaudeが作成。過去問ではなく、専門家の確認も受けていません
 - 国内・世界の区別は、魚類と鳥類以外はClaudeが一般的な知識で付けたもので、分布の目録とは未確認
-- `data/jmdict.psv` は [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) から作ったもの。著作権は Electronic Dictionary Research and Development Group にあり、[EDRDGのライセンス](https://www.edrdg.org/edrdg/licence.html)（CC BY-SA 4.0）に従う。`docs/taxa.json` と `db/keitou.sqlite` にも、この和名と英名が含まれる
+- `data/jmdict.psv` は [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) から作ったもの。著作権は Electronic Dictionary Research and Development Group にあり、[EDRDGのライセンス](https://www.edrdg.org/edrdg/licence.html)（CC BY-SA 4.0）に従う。`docs/taxa.json` と `db/keitou.sqlite` にも、この和名と英名が含まれる。月1回を目安に `tools/update_jmdict.py` で新しい版に合わせる
 - NCBIに学名がない種は同じ属か科の位置に置き、`manual` の印を付けている
 - 和名を確かめられない科や目は、学名だけを示している
 - 和名、特徴の説明、確かめていない科の扱いの調整: Claudeが作成。専門家の校閲は受けていません
 - 途中の階級の一部は省いています。IDはNCBI Taxonomy ID、負の数はNCBIに科がないものです
-- 説明文は、日本語版Wikipediaで内容を確かめたもの（種2,930件、科など377件）だけを載せる。`data/notes_wiki.psv` は記事の内容だけをもとに書いたもの。確かめられなかったものは `data/unverified.txt` に名前があり、サイトには載せない。紙の図鑑とは見比べていない
+- 説明文は、日本語版Wikipediaで内容を確かめたもの（種2,929件、科など377件）だけを載せる。`data/notes_wiki.psv` は記事の内容だけをもとに書いたもの。確かめられなかったものは `data/unverified.txt` に名前があり、サイトには載せない。紙の図鑑とは見比べていない
 - 資料で目が違う科は `data/order_notes.psv`。分類表に出し、「何目？」の問題には出さない
 - 国内の自然分布（`data/area.psv`、329種）は日本語版Wikipediaの分布の記述で確かめた。北海道・本州・四国・九州のうちどこにいるかだけを示す
-- 属の和名（`data/genus.psv`、2,929属）は国土交通省と日本哺乳類学会のリスト、日本語版Wikipediaの分類表から取った（`tools/genus_list.py`）。ない属は学名で示す
+- 属の和名（`data/genus.psv`、2,857属）は国土交通省のリスト（1,890属、`tools/genus_list.py`）と日本語版Wikipediaの分類表（964属、哺乳類は `tools/check_mammal.html`）などから取った。ない属は学名で示す
 - 学名の直訳（`data/latin.psv`）はClaudeが書いたもので、命名した論文とは確かめていない。自信のない名前は空けてある
 - 共通問題は、植物・藻類・菌類・原生生物を合わせて約3割にしている。受験者の記録（2017〜2022年の論点）からの目安で、公式の配分ではない
 - 昆虫の一部（28種）: 国勢調査のリストに和名がないものを、名古屋市・環境省・農林水産省・京都府・大学の論文などで1種ずつ確認（`data/more.psv`）。九州大学のMOKUROKUは2027年1月1日に検索できず、データの転載も断っているため使っていない
