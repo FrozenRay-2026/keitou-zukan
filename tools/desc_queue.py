@@ -1,0 +1,15 @@
+"""くわしい説明がまだない種を、読む順に docs/tmp_desc.json へ書き出す。read_wiki.html と一緒に一時的に置いて使う（終わったら両方消す）。
+   python tools/desc_queue.py [出す数]"""
+import json, sys
+from pathlib import Path
+R = Path(__file__).resolve().parent.parent
+T = json.loads((R/'docs/taxa.json').read_text('utf8')); D = json.loads((R/'docs/desc.json').read_text('utf8'))
+V = ['Amphibia', 'Mammalia', 'Reptilia', 'Aves', 'Actinopterygii', 'Insecta']
+def key(t):
+    k = t['cls'][2]; ani = t['cls'][0] == 'Animalia'
+    return (not t.get('jp'), not ani, not t.get('com'), 'rare' in t, not t.get('law') and not t.get('rl'), V.index(k) if k in V else 9, t['id'])
+S = sorted((t for t in T if t['rank'] == '種' and 'na' not in t and str(t['id']) not in D), key=key)
+if __name__ == '__main__':
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 300
+    (R/'docs/tmp_desc.json').write_text(json.dumps([[t['id'], t['ja'], t.get('wt') or t.get('wiki') or t['ja'].split('（')[0]] for t in S[:n]], ensure_ascii=False), 'utf8')
+    print('残り', len(S)); print('、'.join(t['ja'] for t in S[:n]))
