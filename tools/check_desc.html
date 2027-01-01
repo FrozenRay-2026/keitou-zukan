@@ -1,7 +1,7 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex"><title>要約の数字と名前を記事と比べる</title><body style="font:12px sans-serif"><p id="m">…</p><pre id="r" style="white-space:pre-wrap"></pre><script>
-// 保守用。desc.json の要約に出てくる数字とカタカナの名前が、元の記事にあるかを調べ、ないものだけを並べる。#開始,件数
+// 保守用。desc.json の要約に出てくる数字とカタカナの名前が、元の記事にあるかを調べ、ないものだけを並べる。#開始,件数。tmp_check.json（IDの配列）があれば、その種だけ調べる
 (async()=>{const[a,n]=(location.hash.slice(1)||'0,300').split(',').map(Number),j=async f=>(await fetch(f)).json(),T=await j('taxa.json'),D=await j('desc.json'),m=document.getElementById('m'),out=[];
-const L=T.filter(t=>D[t.id]).slice(a,a+n),nz=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3})/g,'$1').replace(/[ 　]/g,'');let c=0;
+const only=await j('tmp_check.json').catch(()=>null),L=T.filter(t=>D[t.id]&&(!only||only.includes(t.id))).slice(a,a+n),nz=s=>s.normalize('NFKC').replace(/(\d),(?=\d{3})/g,'$1').replace(/[ 　]/g,'');let c=0;
 const one=async t=>{const u=t.wt||t.wiki||t.ja.split('（')[0];let x='';for(let k=0;k<30;k++){try{const r=await fetch('https://ja.wikipedia.org/w/api.php?origin=*&action=query&format=json&formatversion=2&redirects=1&prop=extracts&explaintext=1&titles='+encodeURIComponent(u));if(!r.ok)throw 0;x=(await r.json()).query.pages[0].extract||'';break}catch{await new Promise(z=>setTimeout(z,2500))}}
 x=nz(x);const N=new Set;for(const v of x.match(/\d+(\.\d+)?/g)||[]){const f=+v;for(const g of[f,f/10,f*10,f/1000,f*1000,f/100,f*100])N.add(+g.toFixed(4)),N.add(Math.round(g)),N.add(+g.toFixed(1))}
 const K={一:1,二:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9,十:10};for(const v of x.match(/[一二三四五六七八九十](?=[つ本個対回年匹頭])/g)||[])N.add(K[v]);
