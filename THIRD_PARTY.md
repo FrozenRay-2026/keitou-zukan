@@ -7,7 +7,7 @@
 | 対象 | ライセンス |
 |---|---|
 | データと文章（`data/`、`db/`、`docs/*.json`、`docs/index.html` の説明文、`*.md`） | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt)。JMdictと日本語版Wikipediaをもとにした部分があり、同じ条件で配る必要があるため |
-| プログラム（`tools/`、`tests/`、`docs/quiz.js`、`docs/index.html` のスクリプトとスタイル） | まだ決めていない。決めるまでは、著作権者に断りなく再利用できない |
+| プログラム（`tools/`、`tests/`、`docs/quiz.js`、`docs/index.html` のスクリプトとスタイル） | [MIT License](LICENSES/MIT.txt)。著作権表示と許諾文を残せば、改変も販売もできる |
 | 写真 | 含まない。表示のたびに公開元から読み込む。条件は1枚ごとに違う |
 
 使うときの表示例:

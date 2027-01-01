@@ -81,7 +81,7 @@ class T(unittest.TestCase):
         self.assertFalse([x['ja'] for x in D if 'inat' in x and ('nd' in x['inat'][3].split('-') or not x['inat'][2])])
         h = (R/'docs/index.html').read_text('utf8'); f = h[h.index('<footer'):h.index('</footer>')]
         for w in ('JMdict', 'edrdg.org/edrdg/licence', 'Wikipedia', 'by-sa/4.0', 'THIRD_PARTY.md'): self.assertIn(w, f)
-        for p in ('LICENSE.md', 'LICENSES/CC-BY-SA-4.0.txt', 'THIRD_PARTY.md', 'SPEC.md', 'AGENTS.md'): self.assertTrue((R/p).exists(), p)
+        for p in ('LICENSE.md', 'LICENSES/CC-BY-SA-4.0.txt', 'LICENSES/MIT.txt', 'THIRD_PARTY.md', 'SPEC.md', 'AGENTS.md'): self.assertTrue((R/p).exists(), p)
 
     def test_order_nodes(self):
         """種の分類に書かれた目は、必ず樹の節にもある"""
