@@ -335,7 +335,7 @@ for x in out:
     x['cls'] = c + ([P[x['parent']]['sci'], x['sci'].split()[0]] if x['rank'] == '種' else [])
 print('和名未確認の階級', len(lack), '科', sum('nameless' in x for x in G.values()))
 NOW = {short(x['ja']): x for x in S} | {x['ja']: x for x in S}
-for r in rows('mammal.psv'):  # 表示のときに変わる哺乳類の和名でも引けるようにする
+for r in rows('mammal_names.psv'):  # 表示のときに変わる哺乳類の和名でも引けるようにする
     x = NOW.get(short(r[1])) or NOW.get(short(r[2]))
     if x: NOW[short(r[1])] = NOW[short(r[2])] = x
 for n, a in rows('area.psv'):  # 国内の自然分布（北海道・本州・四国・九州）
@@ -379,16 +379,16 @@ for q, y, n, why, *ref in rows('traits.psv'):
 ids = [x['id'] for x in out]
 if len(ids) != len(set(ids)): bad.append(('dup', [i for i, c in collections.Counter(ids).items() if c > 1]))
 if bad or need: print(*bad, sep='\n'); sys.exit('未解決の項目があります')
-# 哺乳類は、日本哺乳類学会の標準和名リストを最優先にする（前の和名はかっこ内に、前の学名は別名に残す）
-MAM = {(a, b): c for a, b, *c in rows('mammal.psv')}; done = set()
+# 哺乳類の和名を、日本語版Wikipediaで確かめたものに変える（前の和名はかっこ内に、前の学名は別名に残す）
+MAM = {(a, b): c for a, b, *c in rows('mammal_names.psv')}; done = set()
+MOK = {l for l in (R/'data/mammal_checked.txt').read_text('utf8').splitlines() if l and l[0] != '#'}
 for x in S:
+    if x['ja'] in MOK and x['cls'][2] == 'Mammalia': x['checked'] = '世界哺乳類標準和名リスト 2021年度版（日本哺乳類学会）'; MOK.discard(x['ja'])
     k = (x['sci'], x['ja'])
     if k not in MAM or k in done: continue
-    show, use, old = MAM[k]; done.add(k); x.setdefault('wiki', short(x['ja'])) if show != x['ja'] else None; x['ja'] = show
+    show, use = MAM[k]; done.add(k); x.setdefault('wiki', short(x['ja'])); x['ja'] = show; x.setdefault('checked', '日本語版Wikipedia（CC BY-SA 4.0）')
     if use: x['alt'] = [x['sci']] + [a for a in x['alt'] if a != use]; x['sci'] = use; x['cls'][5] = use.split()[0]
-    if old and old not in x['alt']: x['alt'].append(old)
-    x['checked'] = '世界哺乳類標準和名リスト 2021年度版（日本哺乳類学会）'
-if set(MAM) - done: sys.exit(f'mammal.psv の相手がない {set(MAM) - done}')
+if set(MAM) - done or MOK: sys.exit(f'mammal_names.psv か mammal_checked.txt の相手がない {set(MAM) - done} {MOK}')
 def slim(x):
     x = {k: v for k, v in x.items() if k not in ('_n', '_f', '_lawok', 'src') and not (k in ('alt', 'note', 'jp') and not v and x['rank'] == '種')}
     if 'law' in x: x['law'] = [[k, v] if v else [k] for k, v in sorted(x['law'].items())]

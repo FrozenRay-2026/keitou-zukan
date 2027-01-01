@@ -1,4 +1,4 @@
-# 属の和名。属の学名|和名|出典（M=日本哺乳類学会 世界哺乳類標準和名リスト2021年度版、K=国土交通省 河川水辺の国勢調査のための生物リスト 令和8年度版、W=日本語版Wikipediaの分類表 2026-12-30）
+# 属の和名。属の学名|和名|出典（K=国土交通省 河川水辺の国勢調査のための生物リスト 令和8年度版、W=日本語版Wikipediaの分類表 2026-12-30）
 Abbottina|ツチフキ属|K
 Abdopus|カクレダコ属|W
 Abelmoschus|トロロアオイ属|K
@@ -84,6 +84,7 @@ Alcimocoris|ウシカメムシ属|W
 Alectis|イトヒキアジ属|K
 Alectoris|イワシャコ属|K
 Alepisaurus|ミズウオ属|W
+Alexandromys|ヨシハタネズミ属|K
 Alisma|サジオモダカ属|K
 Alle|ヒメウミスズメ属|K
 Allium|ネギ属|K
@@ -174,6 +175,7 @@ Apis|ミツバチ属|W
 Apium|セロリ属|K
 Aplysia|アメフラシ属|W
 Apocryptodon|タビラクチ属|K
+Apodemus|アカネズミ属|K
 Apoderus|オトシブミ属|W
 Apogonichthyoides|カクレテンジクダイ属|K
 Apogon|テンジクダイ属|K
@@ -298,6 +300,7 @@ Balistapus|クマドリ属|W
 Balistoides|モンガラカワハギ属|K
 Bambusa|ホウライチク属|K
 Bambusicola|コジュケイ属|K
+Barbastella|チチブコウモリ属|K
 Barbatia|エガイ属|K
 Barbatula|フクドジョウ属|K
 Barnea|ニオガイ属|K
@@ -396,6 +399,8 @@ Calliope|ノゴマ属|K
 Callistephus|サツマギク属|K
 Callogobius|オキナワハゼ属|K
 Callophrys|コツバメ属|W
+Callorhinus|キタオットセイ属|K
+Callosciurus|タイワンリス属|K
 Calommata|ワスレナグモ属|W
 Calonectris|オオミズナギドリ属|K
 Calopteryx|アオハダトンボ属|K
@@ -410,12 +415,15 @@ Camptoceras|カワネジガイ属|K
 Canavalia|ナタマメ属|K
 Cancer|イチョウガニ属|K
 Candidiopotamon|ミナミサワガニ属|K
+Canis|イヌ属|K
 Cannabis|アサ属|K
 Cantao|アカギカメムシ属|W
 Canthigaster|キタマクラ属|K
 Capitella|イトゴカイ属|K
 Capitulum|カメノテ属|W
+Capra|ヤギ属|K
 Caprella|ワレカラ属|K
+Capricornis|カモシカ属|K
 Caprimulgus|ヨタカ属|K
 Capsella|ナズナ属|K
 Capsicum|トウガラシ属|K
@@ -478,6 +486,7 @@ Ceroplastes|ロウムシ属|W
 Cerorhinca|ウトウ属|K
 Certhia|キバシリ属|K
 Ceruchus|ツヤハダクワガタ属|W
+Cervus|シカ属|K
 Cestrum|キチョウジ属|K
 Cetonia|ハナムグリ属|W
 Cetorhinus|ウバザメ属|W
@@ -515,6 +524,7 @@ Chiasmodon|オニボウズギス属|W
 Chilomycterus|イシガキフグ属|W
 Chiloscyllium|テンジクザメ属|W
 Chimaera|ギンザメ属|W
+Chimarrogale|カワネズミ属|K
 Chimonobambusa|カンチク属|K
 Chionanthus|ヒトツバタゴ属|K
 Chionoecetes|ズワイガニ属|W
@@ -637,6 +647,7 @@ Coturnicops|シマクイナ属|K
 Coturnix|ウズラ属|K
 Crangonyx|マミズヨコエビ属|K
 Crangon|エビジャコ属|K
+Craseomys|タイリクヤチネズミ属|K
 Craspedacusta|マミズクラゲ属|W
 Crassocephalum|ベニバナボロギク属|K
 Crassula|クラッスラ属|K
@@ -650,6 +661,7 @@ Crex|ウズラクイナ属|K
 Crinum|ハマオモト属|K
 Cristaria|カラスガイ属|K
 Cristatogobius|トサカハゼ属|K
+Crocidura|ジネズミ属|K
 Crocothemis|ショウジョウトンボ属|K
 Crotalaria|タヌキマメ属|K
 Croton|ハズ属|K
@@ -749,6 +761,7 @@ Diplazium|ノコギリシダ属|K
 Diploderma|キノボリトカゲ属|K
 Diplonychus|タイワンコオイムシ属|K
 Diplopterygium|ウラジロ属|K
+Diplothrix|ケナガネズミ属|K
 Dipteromimus|ガガンボカゲロウ属|K
 Dipturus|ガンギエイ属|W
 Disporum|チゴユリ属|K
@@ -775,9 +788,11 @@ Dryophytes|アマガエル属|K
 Dryopteris|オシダ属|K
 Ducetia|セスジツユムシ属|W
 Dugesia|ナミウズムシ属|K
+Dugong|ジュゴン属|K
 Dulinius|ヘクソカズラグンバイ属|W
 Duolandrevus|クチキコオロギ属|W
 Dussumieria|ギンイワシ属|K
+Dymecodon|ヒメヒミズ属|K
 Dytiscus|ゲンゴロウモドキ属|K
 Ebrechtella|ハナグモ属|W
 Ecdyonurus|タニガワカゲロウ属|K
@@ -814,6 +829,7 @@ Enchelycore|コケウツボ属|W
 Enchytraeus|ヒメミミズ属|K
 Endelus|エグリタマムシ属|W
 Engraulis|カタクチイワシ属|K
+Enhydra|ラッコ属|K
 Enkianthus|ドウダンツツジ属|K
 Enneapterygius|ヘビギンポ属|K
 Enochrus|ヒラタガムシ属|K
@@ -839,6 +855,7 @@ Epiophlebia|ムカシトンボ属|K
 Epitheca|トラフトンボ属|K
 Epophthalmia|オオヤマトンボ属|K
 Eptatretus|ヌタウナギ属|K
+Eptesicus|クビワコウモリ属|K
 Equisetum|トクサ属|K
 Equulites|イトヒキヒイラギ属|K
 Eragrostis|カゼクサ属|K
@@ -850,8 +867,10 @@ Eretes|ハイイロゲンゴロウ属|K
 Eretmochelys|タイマイ属|K
 Ergaea|ヒラフネガイ属|K
 Erigeron|アズマギク属|K
+Erignathus|アゴヒゲアザラシ属|K
 Erilepis|アブラボウズ属|W
 Erimacrus|ケガニ属|W
+Erinaceus|ハリネズミ属|K
 Eriobotrya|ビワ属|K
 Eriocaulon|ホシクサ属|K
 Eriocheir|モクズガニ属|K
@@ -873,6 +892,7 @@ Eudromias|コバシチドリ属|K
 Eudynamys|オニカッコウ属|K
 Euhadra|マイマイ属|W
 Eulophia|イモネヤガラ属|K
+Eumetopias|トド属|K
 Eumyias|アイイロヒタキ属|K
 Eunapius|ヨワカイメン属|K
 Euonymus|ニシキギ属|K
@@ -914,6 +934,7 @@ Fatsia|ヤツデ属|K
 Favonigobius|ヒメハゼ属|K
 Favonius|オオミドリシジミ属|W
 Fejervarya|ヌマガエル属|K
+Felis|ネコ属|K
 Ferrissia|カワコザラガイ属|K
 Festuca|ウシノケグサ属|K
 Fibramia|サンギルイシモチ属|K
@@ -985,6 +1006,7 @@ Glauconome|ハナグモリガイ属|K
 Glaucostegus|ミナミサカタザメ属|W
 Glechoma|カキドオシ属|K
 Gleditsia|サイカチ属|K
+Glirulus|ヤマネ属|K
 Glossanodon|ニギス属|K
 Glossaulax|ツメタガイ属|K
 Glossogobius|ウロハゼ属|K
@@ -1104,10 +1126,12 @@ Himantolophus|チョウチンアンコウ属|W
 Himantopus|セイタカシギ属|K
 Hippichthys|カワヨウジ属|K
 Hippocampus|タツノオトシゴ属|K
+Hipposideros|カグラコウモリ属|K
 Hirundapus|ハリオアマツバメ属|K
 Hirundo|ツバメ属|K
 Hishimonoides|ヒシモンモドキ属|W
 Histrionicus|シノリガモ属|K
+Histriophoca|クラカケアザラシ属|K
 Histrio|ハナオコゼ属|K
 Hodotermopsis|オオシロアリ属|W
 Holopedium|ホロミジンコ属|K
@@ -1162,6 +1186,7 @@ Hypothymis|クロエリヒタキ属|K
 Hypseleotris|タナゴモドキ属|K
 Hypselodoris|アオウミウシ属|W
 Hypsipetes|ヒヨドリ属|K
+Hypsugo|オオアブラコウモリ属|K
 Hyptiotes|オウギグモ属|W
 Ianthocincla|ヒゲガビチョウ属|K
 Ibacus|ウチワエビ属|W
@@ -1307,6 +1332,7 @@ Leptodora|ノロ属|K
 Leptoglossus|アシビロヘリカメムシ属|W
 Leptogomphus|ホソサナエ属|K
 Leptopoma|アオミオカタニシ属|W
+Lepus|ノウサギ属|K
 Lernaea|イカリムシ属|W
 Lespedeza|ハギ属|K
 Lestes|アオイトトンボ属|K
@@ -1380,6 +1406,7 @@ Lumbriculus|オヨギミミズ属|K
 Lunella|オオベソスガイ属|K
 Luscinia|オガワコマドリ属|K
 Lutjanus|フエダイ属|K
+Lutra|カワウソ属|K
 Luvarus|アマシイラ属|W
 Luzula|スズメノヤリ属|K
 Lycaena|ベニシジミ属|W
@@ -1399,6 +1426,7 @@ Lysichiton|ミズバショウ属|K
 Lysimachia|オカトラノオ属|K
 Lysmus|ヒロバカゲロウ属|K
 Lythrum|ミソハギ属|K
+Macaca|マカク属|K
 Machilus|タブノキ属|K
 Macleaya|タケニグサ属|K
 Macolor|マダラタルミ属|W
@@ -1430,6 +1458,7 @@ Mareca|ヨシガモ属|K
 Margaritifera|カワシンジュガイ属|K
 Marsilea|デンジソウ属|K
 Marsupenaeus|クルマエビ属|K
+Martes|テン属|K
 Mastigias|タコクラゲ属|W
 Mataeopsephus|ヒラタドロムシ属|K
 Matrona|タイワンハグロトンボ属|K
@@ -1455,6 +1484,7 @@ Melanitta|ビロードキンクロ属|K
 Melanocorypha|コウテンシ属|K
 Melanoides|ヌノメカワニナ属|K
 Melastoma|ノボタン属|K
+Meles|アナグマ属|K
 Melia|センダン属|K
 Melitaea|ヒョウモンモドキ属|W
 Melligomphus|オナガサナエ属|K
@@ -1471,6 +1501,7 @@ Mergellus|ミコアイサ属|K
 Mergus|ウミアイサ属|K
 Merops|ハチクイ属|K
 Mesocentrotus|キタムラサキウニ属|W
+Mesocricetus|ゴールデンハムスター属|K
 Messor|クロナガアリ属|W
 Metanephrops|アカザエビ属|W
 Metapenaeopsis|アカエビ属|K
@@ -1486,6 +1517,7 @@ Microcanthus|カゴカキダイ属|K
 Microhyla|ヒメアマガエル属|K
 Microlepia|フモトシダ属|K
 Micrommata|ツユグモ属|W
+Micromys|カヤネズミ属|K
 Micropercops|ヨコシマドンコ属|K
 Microphis|テングヨウジ属|K
 Micropterus|オオクチバス属|K
@@ -1495,6 +1527,7 @@ Microstomus|ババガレイ属|W
 Mictyris|ミナミコメツキガニ属|K
 Mikania|ツルギク属|K
 Milvus|トビ属|K
+Miniopterus|ユビナガコウモリ属|K
 Minois|ジャノメチョウ属|W
 Minous|ヒメオコゼ属|K
 Mirabilis|オシロイバナ属|K
@@ -1507,6 +1540,7 @@ Mnais|カワトンボ属|K
 Mobula|イトマキエイ属|W
 Modiolus|ヒバリガイ属|K
 Mogannia|クサゼミ属|W
+Mogera|モグラ属|K
 Moina|タマミジンコ属|K
 Moinodaphnia|タマミジンコモドキ属|K
 Mola|マンボウ属|W
@@ -1529,18 +1563,24 @@ Muda|クロイワゼミ属|W
 Mugilogobius|アベハゼ属|K
 Mugil|ボラ属|K
 Mulloidichthys|アカヒメジ属|K
+Muntiacus|ホエジカ属|K
 Muraenesox|ハモ属|K
+Murina|テングコウモリ属|K
 Musa|バショウ属|K
 Musca|イエバエ属|W
 Muscicapa|サメビタキ属|K
 Musculium|ドブシジミ属|K
+Mustela|イタチ属|K
 Mustelus|ホシザメ属|W
+Mus|ハツカネズミ属|K
 Mya|オオノガイ属|K
 Mycalesis|コジャノメ属|W
 Myersina|ハゴロモハゼ属|K
 Myiopsitta|オキナインコ属|K
 Myliobatis|トビエイ属|K
 Mylopharyngodon|アオウオ属|K
+Myocastor|ヌートリア属|K
+Myotis|ホオヒゲコウモリ属|K
 Myoxocephalus|ギスカジカ属|K
 Myriophyllum|フサモ属|K
 Myrmarachne|アリグモ属|W
@@ -1578,6 +1618,7 @@ Neolucanus|マルバネクワガタ属|W
 Neomysis|イサザアミ属|K
 Neoniphon|ウケグチイットウダイ属|K
 Neope|キマダラヒカゲ属|W
+Neophocaena|スナメリ属|K
 Neosalangichthys|イシカワシラウオ属|K
 Neosalanx|ヒメシラウオ属|K
 Neoscona|ヒメオニグモ属|W
@@ -1630,6 +1671,8 @@ Nucifraga|ホシガラス属|K
 Numenius|ダイシャクシギ属|K
 Nuphar|コウホネ属|K
 Nuttallia|イソシジミ属|K
+Nyctalus|ヤマコウモリ属|K
+Nyctereutes|タヌキ属|K
 Nycticorax|ゴイサギ属|K
 Nylanderia|アメイロアリ属|W
 Nymphaea|スイレン属|K
@@ -1638,11 +1681,13 @@ Nymphicus|オカメインコ属|K
 Obovalis|カタハガイ属|K
 Oceanites|アシナガウミツバメ属|K
 Ochlodes|コキマダラセセリ属|W
+Ochotona|ナキウサギ属|K
 Ochterus|メミズムシ属|K
 Ochthebius|セスジダルマガムシ属|K
 Octopus|マダコ属|W
 Ocynectes|イダテンカジカ属|K
 Ocypode|スナガニ属|K
+Odobenus|セイウチ属|K
 Odontamblyopus|ワラスボ属|K
 Odontaspis|オオワニザメ属|W
 Odontesthes|ペヘレイ属|K
@@ -1660,6 +1705,7 @@ Omobranchus|ナベカ属|K
 Onchidium|ドロアワモチ属|W
 Oncomelania|ミゾヒダニナ属|K
 Oncorhynchus|サケ属|K
+Ondatra|マスクラット属|K
 Onoclea|コウヤワラビ属|K
 Onychium|タチシノブ属|K
 Onychodactylus|ハコネサンショウウオ属|K
@@ -1679,6 +1725,7 @@ Orectochilus|オナガミズスマシ属|K
 Orectolobus|オオセ属|W
 Oreochromis|カワスズメ属|K
 Oreorchis|コケイラン属|K
+Oreoscaptor|ミズラモグラ属|K
 Oriolus|コウライウグイス属|K
 Orisarma|クロベンケイガニ属|W
 Orobanche|ハマウツボ属|K
@@ -1686,6 +1733,7 @@ Orobdella|クガビル属|K
 Orthetrum|シオカラトンボ属|K
 Orthotylus|アオナガカスミカメムシ属|W
 Oryctes|サイカブト属|W
+Oryctolagus|アナウサギ属|K
 Oryza|イネ属|K
 Oryzias|メダカ属|K
 Osmanthus|キンモクセイ属|K
@@ -1718,6 +1766,7 @@ Paederia|ヘクソカズラ属|K
 Paeonia|ボタン属|K
 Pagophila|ゾウゲカモメ属|K
 Pagrus|マダイ属|K
+Paguma|ハクビシン属|K
 Paguristes|ヒメヨコバサミ属|K
 Pagurus|ホンヤドカリ属|K
 Palaemon|スジエビ属|K
@@ -1806,6 +1855,7 @@ Pempheris|ハタンポ属|K
 Penaeus|ウシエビ属|K
 Pennahia|シログチ属|K
 Pennisetum|チカラシバ属|K
+Pentalagus|アマミノクロウサギ属|K
 Pentatoma|アカアシカメムシ属|W
 Pericrocotus|サンショウクイ属|K
 Perilla|シソ属|K
@@ -1821,6 +1871,7 @@ Peronia|イソアワモチ属|W
 Persicaria|イヌタデ属|K
 Pertya|コウヤボウキ属|K
 Petasites|フキ属|K
+Petaurista|ムササビ属|K
 Petroscirtes|ハタタテギンポ属|K
 Phacosoma|カガミガイ属|K
 Phaethon|ネッタイチョウ属|K
@@ -1835,6 +1886,7 @@ Phelotrupes|オオセンチコガネ属|W
 Pheretima|フトミミズ属|K
 Phleum|アワガエリ属|K
 Phlox|クサキョウチクトウ属|K
+Phoca|ゴマフアザラシ属|K
 Phoebastria|アホウドリ属|K
 Phoenicurus|ジョウビタキ属|K
 Pholcus|ユウレイグモ属|W
@@ -1871,6 +1923,7 @@ Pinicola|ギンザンマシコ属|K
 Pinnotheres|シロピンノ属|K
 Pinus|マツ属|K
 Piper|コショウ属|K
+Pipistrellus|アブラコウモリ属|K
 Pirenella|ヘナタリ属|K
 Pisidium|マメシジミ属|K
 Pistacia|カイノキ属|K
@@ -1899,6 +1952,7 @@ Platypleura|ニイニイゼミ属|W
 Platyrhina|ウチワザメ属|W
 Plebejus|ヒメシジミ属|W
 Plecoglossus|アユ属|K
+Plecotus|ウサギコウモリ属|K
 Plectorhinchus|コショウダイ属|K
 Plectroglyphidodon|イシガキスズメダイ属|K
 Plectrophenax|ユキホオジロ属|K
@@ -1966,6 +2020,7 @@ Priacanthus|キントキダイ属|W
 Primula|サクラソウ属|K
 Priolepis|イレズミハゼ属|K
 Prionace|ヨシキリザメ属|W
+Prionailurus|ベンガルヤマネコ属|K
 Prionurus|ニザダイ属|K
 Prionus|ノコギリカミキリ属|W
 Prismognathus|オニクワガタ属|W
@@ -1974,6 +2029,7 @@ Pristipomoides|ヒメダイ属|W
 Pristolycus|スジグロボタル属|W
 Pristomyrmex|アミメアリ属|W
 Procambarus|アメリカザリガニ属|K
+Procyon|アライグマ属|K
 Pronodularia|マツカサガイ属|K
 Propylea|ヒメカメノコテントウ属|W
 Prosopocoilus|ノコギリクワガタ属|W
@@ -2021,6 +2077,7 @@ Pterocarya|サワグルミ属|K
 Pterodroma|シロハラミズナギドリ属|K
 Pterogobius|キヌバリ属|K
 Pterois|ミノカサゴ属|K
+Pteromys|モモンガ属|K
 Pterorhinus|カオグロガビチョウ属|K
 Pthirus|ケジラミ属|W
 Ptilinopus|ヒメアオバト属|K
@@ -2032,6 +2089,7 @@ Puffinus|マンクスミズナギドリ属|K
 Pungitius|トミヨ属|K
 Pungtungia|ムギツク属|K
 Punica|ザクロ属|K
+Pusa|ワモンアザラシ属|K
 Pycnonotus|シロガシラ属|K
 Pycnoscelus|オガサワラゴキブリ属|W
 Pygocentrus|パイゴセントラス属|K
@@ -2056,6 +2114,7 @@ Rapala|トラフシジミ属|W
 Rapana|チリメンボラ属|K
 Raphanus|ダイコン属|K
 Rastrelliger|グルクマ属|W
+Rattus|クマネズミ属|K
 Ravenala|オウギバショウ属|K
 Recurvirostra|ソリハシセイタカシギ属|K
 Redigobius|ヒナハゼ属|K
@@ -2086,6 +2145,7 @@ Rhinella|ナンベイヒキガエル属|K
 Rhinobatos|サカタザメ属|W
 Rhinocypha|ハナダカトンボ属|K
 Rhinogobius|ヨシノボリ属|K
+Rhinolophus|キクガシラコウモリ属|K
 Rhinomuraena|ハナヒゲウツボ属|W
 Rhinoptera|ウシバナトビエイ属|W
 Rhipicephalus|コイタマダニ属|W
@@ -2173,6 +2233,7 @@ Sciaphila|ホンゴウソウ属|K
 Scincella|スベトカゲ属|K
 Scirpus|アブラガヤ属|K
 Scirtes|トビイロマルハナノミ属|K
+Sciurus|リス属|K
 Sclerogryllus|クマスズムシ属|W
 Scoliodon|トガリアンコウザメ属|W
 Scolopax|ヤマシギ属|K
@@ -2268,6 +2329,7 @@ Somatochlora|エゾトンボ属|K
 Sonchus|ノゲシ属|K
 Sophora|クララ属|K
 Sorbus|ナナカマド属|K
+Sorex|トガリネズミ属|K
 Sorghum|モロコシ属|K
 Sparganium|ミクリ属|K
 Spathoglottis|コウトウシラン属|K
@@ -2331,6 +2393,8 @@ Stylurus|メガネサナエ属|K
 Styrax|エゴノキ属|K
 Suisha|ケナガニイニイ属|W
 Sula|カツオドリ属|K
+Suncus|ジャコウネズミ属|K
+Sus|イノシシ属|K
 Swertia|センブリ属|K
 Sympecma|オツネントンボ属|K
 Sympetrum|アカネ属|K
@@ -2351,10 +2415,12 @@ Tachybaptus|カイツブリ属|K
 Tachycineta|ミドリツバメ属|K
 Tachypleus|カブトガニ属|W
 Tachysurus|ギバチ属|K
+Tadarida|オヒキコウモリ属|K
 Tadorna|ツクシガモ属|K
 Taenioides|チワラスボ属|K
 Takifugu|トラフグ属|K
 Takydromus|カナヘビ属|K
+Tamias|シマリス属|K
 Tanakaius|トウゴウヤブカ属|K
 Tanakia|アブラボテ属|K
 Tanichthys|タニクチス属|K
@@ -2409,6 +2475,7 @@ Tinearia|ホシチョウバエ属|K
 Tipula|ガガンボ属|K
 Todarodes|スルメイカ属|W
 Todiramphus|ナンヨウショウビン属|K
+Tokudaia|トゲネズミ属|K
 Tomiyamichthys|オニハゼ属|K
 Tongeia|クロツバメシジミ属|W
 Torilis|ヤブジラミ属|K
@@ -2489,7 +2556,10 @@ Urodynamis|キジカッコウ属|K
 Urolophus|ヒラタエイ属|W
 Urosphena|ヤブサメ属|K
 Uroteuthis|ケンサキイカ属|W
+Urotrichus|ヒミズ属|K
+Ursus|クマ属|K
 Urtica|イラクサ属|K
+Urva|カニクイマングース属|K
 Ussuriana|ウラキンシジミ属|W
 Utricularia|タヌキモ属|K
 Vaccinium|スノキ属|K
@@ -2512,6 +2582,7 @@ Vernicia|アブラギリ属|K
 Veronicastrum|クガイソウ属|K
 Veronica|クワガタソウ属|K
 Vespa|スズメバチ属|W
+Vespertilio|ヒナコウモリ属|K
 Vespula|クロスズメバチ属|W
 Viburnum|ガマズミ属|K
 Vicia|ソラマメ属|K
@@ -2521,6 +2592,7 @@ Vinca|ツルニチニチソウ属|K
 Viola|スミレ属|K
 Vitex|ハマゴウ属|K
 Vitis|ブドウ属|K
+Vulpes|キツネ属|K
 Wagimo|ウラミスジシジミ属|W
 Watasenia|ホタルイカ属|W
 Whitmania|ウマビル属|K
@@ -2549,6 +2621,7 @@ Youngia|オニタビラコ属|K
 Ypthima|ウラナミジャノメ属|W
 Yucca|イトラン属|K
 Yungipicus|コゲラ属|K
+Zalophus|カリフォルニアアシカ属|K
 Zanclus|ツノダシ属|K
 Zantedeschia|オランダカイウ属|K
 Zanthoxylum|サンショウ属|K

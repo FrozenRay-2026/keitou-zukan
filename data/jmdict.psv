@@ -1,4 +1,5 @@
 # 日本語辞書JMdict（EDRDG, CC BY-SA 4.0）から、学名がNCBI Taxonomyと一致した種。和名|学名|英名|別名
+# 最後に確かめた日: 2027-01-01（johnmorrisdotca-jisho-2.14.1.tgz）
 ツチフキ|Abbottina rivularis|Chinese false gudgeon|
 ウデナガカクレダコ|Abdopus aculeatus|algae octopus|
 オクラ|Abelmoschus esculentus|okra|オカレンコン,オカレンコン
@@ -149,7 +150,7 @@
 ミシシッピワニ|Alligator mississippiensis|American alligator|アメリカアリゲーター
 エシャロット|Allium ascalonicum|shallot|エシャレット,シャロット
 オニオン|Allium cepa|onion|タマネギ,タマネギ
-ラッキョウ|Allium chinense|Japanese leek|ラッキョ,ラッキョ
+ラッキョウ|Allium chinense|Chinese onion|ラッキョ,ラッキョ
 ネギ|Allium fistulosum|Welsh onion|フユキ,フユネギ,フユネギ
 アララギ|Allium grayi|wild rocambole|コビル,メビル,コビル
 ニンニク|Allium sativum|garlic|ニモジ
@@ -555,7 +556,7 @@
 ケッパー|Capparis spinosa|caper|ケイパー,ケーパー
 マーコール|Capra falconeri|markhor|
 ワレカラ|Caprella mutica|skeleton shrimp|
-ノロ|Capreolus capreolus|European roe deer|
+ノロ|Capreolus capreolus|roe deer|
 ニホンカモシカ|Capricornis crispus|Japanese serow|
 ヨタカ|Caprimulgus indicus|grey nightjar|ブンボチョウ
 ナズナ|Capsella bursa-pastoris|shepherd's purse|ペンペングサ,ペンペングサ,ペンペングサ
@@ -592,7 +593,7 @@
 ホオジロ|Carcharodon carcharias|white pointer|ホホジロ,ホホジロ,ホオジロザメ
 タガラシ|Cardamine flexuosa|woodland bittercress|タネツケバナ,タネツケバナ
 ウィルソンアメリカムシクイ|Cardellina pusilla|Wilson's warbler|
-ショウジョウコウカンチョウ|Cardinalis cardinalis|cardinal|ショウジョウコウカンチョウ,ショウジョウコウカンチョウ
+ショウジョウコウカンチョウ|Cardinalis cardinalis|northern cardinal|ショウジョウコウカンチョウ,ショウジョウコウカンチョウ
 ゴシキヒワ|Carduelis carduelis|European goldfinch|
 アカウミガメ|Caretta caretta|loggerhead turtle|
 ヤラメスゲ|Carex lyngbyei|Lyngbye's sedge|
@@ -619,7 +620,7 @@
 ヨーロッパビーバー|Castor fiber|European beaver|
 モクマオウ|Casuarina equisetifolia|beefwood|トキワギョリュウ,トキワギョリュウ
 チャコペッカリー|Catagonus wagneri|Chacoan peccary|
-アラビアチャノキ|Catha edulis|khat|
+アラビアチャノキ|Catha edulis|khat tree|
 ニチニチソウ|Catharanthus roseus|Madagascar periwinkle|
 ヒメコンドル|Cathartes aura|turkey vulture|
 パーカーホ|Catlocarpio siamensis|giant barb|
@@ -918,13 +919,13 @@
 ジャバラ|Citrus jabara|jabara|
 ザボン|Citrus maxima|pomelo|ブンタン,ボンタン,ブンタン
 シトロン|Citrus medica|citron|マルブシュカン,マルブシュカン,クエン
-ナツミカン|Citrus natsudaidai|Chinese citron|アマナツ,アマナツ,ナツカン
+ナツミカン|Citrus natsudaidai|natsumikan|アマナツ,アマナツ,ナツカン
 マンダリン|Citrus reticulata|mandarin|ポンカン,ポンカン
 カボス|Citrus sphaerocarpa|kabosu|
 サンボウカン|Citrus sulcata|sanbokan sour orange|サンポウカン,サンポウカン
 タチバナ|Citrus tachibana|tachibana orange|
 タンカン|Citrus tankan|tankan orange|
-ミカン|Citrus unshiu|mandarin|ウンシュウミカン,ウンシュウミカン,オンシュウミカン
+ミカン|Citrus unshiu|mandarin (esp. the satsuma mandarin)|ウンシュウミカン,ウンシュウミカン,オンシュウミカン
 ユコウ|Citrus yuko|yukou|
 マダラカンムリカッコウ|Clamator glandarius|great spotted cuckoo|
 コオリガモ|Clangula hyemalis|long-tailed duck|
@@ -1006,7 +1007,7 @@
 ハシバミ|Corylus heterophylla|Asian hazel|
 ツノハシバミ|Corylus sieboldiana|Japanese hazel|
 シイラ|Coryphaena hippurus|mahi-mahi|マヒマヒ
-コスモス|Cosmos bipinnatus|common cosmos|アキザクラ,アキザクラ
+コスモス|Cosmos bipinnatus|cosmos|アキザクラ,アキザクラ
 ヨーロッパウズラ|Coturnix coturnix|common quail|
 ウズラ|Coturnix japonica|Japanese quail|ニホンウズラ,ニホンウズラ
 ハマナ|Crambe maritima|sea kale|
@@ -1253,7 +1254,7 @@
 ミヤマアズマギク|Erigeron thunbergii|Thunberg's fleabane|
 アゴヒゲアザラシ|Erignathus barbatus|bearded seal|
 アブラボウズ|Erilepis zonifer|skilfish|
-ケガニ|Erimacrus isenbeckii|hair crab|
+ケガニ|Erimacrus isenbeckii|horsehair crab|
 アムールハリネズミ|Erinaceus amurensis|Amur hedgehog|
 ヒトイロハリネズミ|Erinaceus concolor|southern white-breasted hedgehog|
 ナミハリネズミ|Erinaceus europaeus|European hedgehog|ヨーロッパハリネズミ
@@ -1300,7 +1301,7 @@
 サンフォードキツネザル|Eulemur sanfordi|Sanford's brown lemur|
 オオアナコンダ|Eunectes murinus|green anaconda|
 ニシキギ|Euonymus alatus|winged spindle-tree|
-マサキ|Euonymus japonicus|Japanese spindletree|
+マサキ|Euonymus japonicus|evergreen spindle|
 ツリバナ|Euonymus oxyphyllus|Korean spindletree|
 トウダイグサ|Euphorbia helioscopia|wartweed|
 チャボタイゲキ|Euphorbia peplus|petty spurge|
@@ -1543,7 +1544,7 @@
 コビトマングース|Helogale parvula|common dwarf mongoose|
 ノボリリュウ|Helvella crispa|white saddle|
 エゾゼンテイカ|Hemerocallis dumortieri|day lily|ニッコウキスゲ,ニッコウキスゲ
-ノカンゾウ|Hemerocallis fulva|day lily|
+ノカンゾウ|Hemerocallis fulva|orange daylily|
 エゾキスゲ|Hemerocallis lilioasphodelus|lemon day-lily|
 オオミミハリネズミ|Hemiechinus auritus|long-eared hedgehog|
 ヒレトガリザメ|Hemigaleus microstoma|sicklefin weasel shark|
@@ -1662,7 +1663,7 @@
 ガリバルディ|Hypsypops rubicundus|Garibaldi damselfish|
 オオバウチワエビ|Ibacus novemdentatus|smooth fan lobster|
 シロオマングース|Ichneumia albicauda|white-tailed mongoose|
-ハクテンビョウ|Ichthyophthirius multifiliis|ich|
+ハクテンビョウ|Ichthyophthirius multifiliis|ich infection|
 イレズミコンニャクアジ|Icosteus aenigmaticus|ragfish|
 ミシシッピートビ|Ictinia mississippiensis|Mississippi kite|
 ゾリラ|Ictonyx striatus|zorilla|
@@ -1769,9 +1770,9 @@
 セグロカモメ|Larus argentatus|herring gull|
 カモメ|Larus canus|common gull|カマメ
 ウミネコ|Larus crassirostris|black-tailed gull|
-キタミケハナウォンバット|Lasiorhinus krefftii|northern hairy-nosed wombat|クレフトウォンバット
-ミナミケハナウォンバット|Lasiorhinus latifrons|southern hairy-nosed wombat|ミナミケハナウォンバット
-スズキ|Lateolabrax japonicus|Japanese sea perch|
+キタミケハナウォンバット|Lasiorhinus krefftii|northern hairy-nosed wombat|キタケバナウォンバット
+ミナミケハナウォンバット|Lasiorhinus latifrons|southern hairy-nosed wombat|ミナミケバナウォンバット
+スズキ|Lateolabrax japonicus|Japanese sea bass|
 ヒラスズキ|Lateolabrax latus|blackfin sea bass|
 バラマンディ|Lates calcarifer|barramundi|バラムンディ
 ナイルパーチ|Lates niloticus|Nile perch|
@@ -1810,7 +1811,7 @@
 アカツツガムシ|Leptotrombidium akamushi|scrub typhus mite|
 カンジキウサギ|Lepus americanus|snowshoe hare|
 ホッキョクノウサギ|Lepus arcticus|Arctic hare|
-ノウサギ|Lepus brachyurus|Japanese hare|ヤト
+ノウサギ|Lepus brachyurus|hare|ヤト
 ケープノウサギ|Lepus capensis|Cape hare|
 ヤブノウサギ|Lepus europaeus|European hare|
 ユキウサギ|Lepus timidus|mountain hare|
@@ -2023,7 +2024,7 @@
 キタゾウアザラシ|Mirounga angustirostris|northern elephant seal|
 ミナミゾウアザラシ|Mirounga leonina|southern elephant seal|
 オギ|Miscanthus sacchariflorus|Amur silvergrass|
-ススキ|Miscanthus sinensis|Japanese pampas grass|
+ススキ|Miscanthus sinensis|Chinese silvergrass|
 ドジョウ|Misgurnus anguillicaudatus|weather loach|ドンジョウ,ドンジョ
 ミツクリザメ|Mitsukurina owstoni|goblin shark|
 ヒバリガイ|Modiolus nipponicus|Japanese horse mussel|
@@ -2097,7 +2098,7 @@
 オオアリクイ|Myrmecophaga tridactyla|giant anteater|
 イガイダマシ|Mytilopsis sallei|black-striped mussel|
 イガイ|Mytilus coruscus|Korean mussel|ニタリガイ,ニタリガイ
-ムラサキイガイ|Mytilus galloprovincialis|blue mussel|
+ムラサキイガイ|Mytilus galloprovincialis|Mediterranean mussel|
 イェンツーユイ|Myxocyprinus asiaticus|Chinese high fin banded shark|
 アスプ|Naja haje|asp|エジプトコブラ
 インドコブラ|Naja naja|Asian cobra|メガネヘビ
@@ -2247,7 +2248,7 @@
 キンモクセイ|Osmanthus fragrans|fragrant olive|ギンモクセイ,ギンモクセイ
 ヒイラギ|Osmanthus heterophyllus|holly olive|ヒラギ
 キュウリウオ|Osmerus mordax|rainbow smelt|
-ゼンマイ|Osmunda japonica|royal fern|
+ゼンマイ|Osmunda japonica|Japanese royal fern|
 シルバーアロワナ|Osteoglossum bicirrhosum|silver arowana|
 ブラックアロワナ|Osteoglossum ferreirai|black arowana|
 ハコフグ|Ostracion immaculatus|bluespotted boxfish|
@@ -2336,7 +2337,7 @@
 グアユール|Parthenium argentatum|guayule|
 インドヒメジ|Parupeneus barberinoides|bicolor goatfish|
 オオスジヒメジ|Parupeneus barberinus|dash-and-dot goatfish|
-ウミヒゴイ|Parupeneus chrysopleuron|yellow striped goatfish|
+ウミヒゴイ|Parupeneus chrysopleuron|rosy goatfish|
 ホウライヒメジ|Parupeneus ciliatus|whitesaddle goatfish|
 マルクチヒメジ|Parupeneus cyclostomus|gold-saddle goatfish|
 レッドシーゴートフィッシュ|Parupeneus forsskali|Red Sea goatfish|
@@ -2451,7 +2452,7 @@
 ハナトラノオ|Physostegia virginiana|false dragonhead|
 ゾウゲヤシ|Phytelephas macrocarpa|ivory palm|
 ヨウシュヤマゴボウ|Phytolacca americana|American pokeweed|
-カササギ|Pica pica|European magpie|ウジャク,ウシャク,ウシャク
+カササギ|Pica pica|Eurasian magpie|ウジャク,ウシャク,ウシャク
 オウシュウトウヒ|Picea abies|Norway spruce|
 エゾマツ|Picea jezoensis|Yezo spruce|
 コウゾリナ|Picris hieracioides|hawkweed oxtongue|
@@ -2637,7 +2638,7 @@
 ウバガイ|Pseudocardium sachalinense|Sakhalin surf clam|ホッキカイ,ホッキガイ
 ヤスジニセモチノウオ|Pseudocheilinus octotaenia|eightstripe wrasse|
 シラタキベラ|Pseudocoris bleekeri|Philippines wrasse|
-カマツカ|Pseudogobio esocinus|goby minnow|
+カマツカ|Pseudogobio esocinus|pike gudgeon|
 タイガーショベルノーズキャットフィッシュ|Pseudoplatystoma fasciatum|tiger shovelnose catfish|
 モツゴ|Pseudorasbora parva|stone moroko|クチボソ
 オキゴンドウ|Pseudorca crassidens|false killer whale|
@@ -2683,7 +2684,7 @@
 クヌギ|Quercus acutissima|sawtooth oak|クノギ,ツルバミ
 アラカシ|Quercus glauca|ring-cupped oak|
 ミズナラ|Quercus mongolica|Mongolian oak|
-ビンチョウズミ|Quercus phillyraeoides|high-grade charcoal produced from ubame oak|ビンチョウタン,ウバメガシ,ウバメガシ
+ビンチョウズミ|Quercus phillyraeoides|ubame oak|ビンチョウタン,ウバメガシ,ウバメガシ
 オウシュウナラ|Quercus robur|English oak|ヨーロッパナラ,ヨーロッパナラ
 コナラ|Quercus serrata|konara oak|
 アベマキ|Quercus variabilis|Chinese cork oak|
@@ -2886,7 +2887,7 @@
 サクラエビ|Sergia lucens|sakura shrimp|
 カンパチ|Seriola dumerili|greater amberjack|
 イナダ|Seriola quinqueradiata|young Japanese amberjack|ツバス,ツバス
-アイブリ|Seriolina nigrofasciata|blackbanded trevally|
+アイブリ|Seriolina nigrofasciata|black-banded trevally|
 ゴマ|Sesamum indicum|sesame|
 アワ|Setaria italica|foxtail millet|コウリョウ,コウリョウ
 エノコログサ|Setaria viridis|green foxtail|ネコジャラシ,ネコジャラシ
@@ -2968,7 +2969,7 @@
 ショベルノーズキャットフィッシュ|Sorubim lima|shovelnose catfish|
 コビトイルカ|Sotalia fluviatilis|tucuxi|
 シナウスイロイルカ|Sousa chinensis|Chinese white dolphin|
-ハナビラタケ|Sparassis crispa|wood cauliflower mushroom|
+ハナビラタケ|Sparassis crispa|cauliflower fungus|
 ミクリ|Sparganium erectum|branched bur-reed|
 レダマ|Spartium junceum|Spanish broom|
 ヨーロッパヘダイ|Sparus aurata|gilt-head bream|
@@ -2991,7 +2992,7 @@
 ナミシュモクザメ|Sphyrna tudes|smalleye hammerhead|スモールアイハンマーヘッド
 シロシュモクザメ|Sphyrna zygaena|smooth hammerhead|スムーズハンマーヘッド
 カンムリワシ|Spilornis cheela|crested serpent eagle|
-コデマリ|Spiraea cantoniensis|Reeves spirea|
+コデマリ|Spiraea cantoniensis|Reeve's spirea|
 トモエガ|Spirama retorta|Indian owlet-moth|
 ネジバナ|Spiranthes sinensis|Chinese spiranthis|モジズリ,モジズリ
 シシャモ|Spirinchus lanceolatus|shishamo smelt|
@@ -3052,7 +3053,7 @@
 センブリ|Swertia japonica|Japanese green gentian|
 キトンボ|Sympetrum croceolum|yellow darter|
 エゾアカネ|Sympetrum flaveolum|yellow-winged darter|
-アキアカネ|Sympetrum frequens|var. of red dragonfly|
+アキアカネ|Sympetrum frequens|autumn darter|
 イトヒキフエダイ|Symphorus nematophorus|chinamanfish|
 ザゼンソウ|Symplocarpus foetidus|eastern skunk cabbage|
 オニダルマオコゼ|Synanceia verrucosa|reef stonefish|
@@ -3208,7 +3209,7 @@
 シラヒゲウニ|Tripneustes gratilla|collector urchin|
 アフリカンスペードフィッシュ|Tripterodon orbis|African spadefish|
 ニシキウズガイ|Trochus maculatus|maculated top shell|
-ミソサザイ|Troglodytes troglodytes|winter wren|ショウリョウ,サザキ,ササギ
+ミソサザイ|Troglodytes troglodytes|Eurasian wren|ショウリョウ,サザキ,ササギ
 スナノミ|Tunga penetrans|chigger|
 ツパイ|Tupaia glis|common tree shrew|コモンツパイ
 ウスタケ|Turbinellus floccosus|shaggy chanterelle|
@@ -3398,7 +3399,7 @@
 キヌラン|Zeuxine strateumatica|soldier's orchid|
 ミョウガ|Zingiber mioga|Japanese ginger|
 ショウガ|Zingiber officinale|ginger|ハジカミ
-アカボウクジラ|Ziphius cavirostris|Cuvier's beaked whale|
+アカボウクジラ|Ziphius cavirostris|beaked whale|
 マコモ|Zizania latifolia|Manchurian wild rice|コモ
 ナツメ|Ziziphus jujuba|jujube|タイソウ
 ヌエ|Zoothera dauma|White's thrush|トラツグミ,トラツグミ,ヌエドリ

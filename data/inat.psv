@@ -1,4 +1,4 @@
-# 日本語版Wikipediaに記事はあるが、日本語版・英語版に写真がない種の写真（iNaturalist、2026-12-31に tools/check_inat.html で調査）。和名|写真の番号|拡張子|撮影者|ライセンス
+# 日本語版Wikipediaに記事はあるが、日本語版・英語版に写真がない種の写真（iNaturalist、2026-12-31に tools/check_inat.html で調査）。和名|写真の番号|拡張子|撮影者|ライセンス。改変禁止（ND）の写真は、選択肢で切り抜いて見せるので使わない
 クリシギゾウムシ|237358557|jpg|Masashi Hosotani|cc-by-nc
 アユ|415199110|jpeg|Tse Chung Yi|cc-by-nc
 マツモムシ|208935518|jpeg|Kōsuke Onoda|cc0
@@ -19,7 +19,6 @@
 ハラオカメコオロギ|573133985|jpg|gg_copen|cc-by-nc
 モリチャバネゴキブリ|294286095|jpg|Yasunori Yamamoto|cc-by
 センチコガネ|1347261|jpg|harum.koh|cc-by-sa
-ニンギョウトビケラ|23858143|jpg|Paul B.|cc-by-nc-nd
 クサグモ|119455989|jpeg|taisha568|cc-by-nc
 ヌマエビ|767880494|jpg|Nakahara Kan|cc-by-nc
 シバエビ|168608018|jpeg|もふ|cc-by-nc
@@ -91,7 +90,6 @@
 ヨコスジフエダイ|27145983|jpeg|kuroshio|cc-by-nc
 ニベ|184466962|jpeg|yah_japan|cc-by-nc
 ユメザメ|56023990|jpg|Ken Graham|cc-by-nc
-イトヒキエイ|480040776|jpg|Eric.L.Chen|cc-by-nd
 トウゴロウイワシ|660584467|jpg|sharkdevotee|cc-by-nc
 ナンヨウチヌ|2404073|JPG|H.T.Cheng|cc-by-nc
 ミナミクロダイ|3540373|JPG|H.T.Cheng|cc-by-nc
@@ -103,7 +101,6 @@
 ミルクイ|181071947|jpg|Kim, Hyun-tae|cc-by-nc-sa
 サクラガイ|61346654|jpg|Kim, Hyun-tae|cc-by-nc-sa
 ドウクツヌマエビ|364946814|jpg|Adrien Cantat|cc-by-nc
-クロツチクジラ|533107502|jpg|Katrin Schmidt|cc-by-nc-nd
 スギドクガ|65174895|jpeg|Соколков Юрий Павлович|cc-by-nc
 ミヤグモ|11793377|jpg|Alexander Ganse|cc-by-nc
 キュウシュウササノハガイ|184833516|jpg|aznyanpas|cc-by-nc
@@ -138,7 +135,6 @@
 アシブトメミズムシ|620564094|jpg|jimenn_kim|cc-by-nc
 エサキタイコウチ|74466421|jpg|H.T.Cheng|cc-by-nc
 コマツモムシ|121740198|jpeg|Yasuhiko Komatsu|cc-by-nc
-ニトベミノガ|18048316|jpg|Paul B.|cc-by-nc-nd
 ブドウスカシバ|132540016|jpeg|も|cc-by-nc
 クロシタアオイラガ|78738124|jpg|Soma Chiyoda|cc-by-nc
 リンゴハマキクロバ|20459345|jpeg|Seokin Yang|cc-by-nc
@@ -150,7 +146,6 @@
 ジャアナヒラタゴミムシ|764816781|jpg|saturnia_spini|cc-by-nc
 オオナガケシゲンゴロウ|237045585|jpg|paris_yuna|cc-by-nc
 エゾヒメゲンゴロウ|428937374|jpeg|jimenn_kim|cc-by-nc
-エグリゴミムシ|615951542|jpg|howp_izumo|cc-by-nc-nd
 マメガムシ|631650672|jpg|imusan|cc-by-nc
 アマミコクワガタ|48528037|jpeg|Takaaki Hattori|cc-by
 チョウセンヒラタクワガタ|507719574|jpg|adrianuskomnenus|cc-by-nc
@@ -178,14 +173,11 @@
 カシラエビ|64202926|jpeg|Eric A. Lazo-Wasem|pd
 ナメラハギ|1683922|gif|Randall, J.E.|cc-by-nc
 ギンヨウエニシダ|734840294|jpg|Ghernat Hicham|cc-by-nc
-ホコサキ|61324043|jpg|Balazs Buzas|cc-by-nc-nd
 ニッケイ|36164499|jpeg|hakone|cc-by-nc
-オナガドチザメ|387213828|jpg|Eric.L.Chen|cc-by-nd
 ホシクサ|89647820|jpg|國立臺灣博物館|cc-by
 ガストロ|109189394|jpg|Ben Knight|cc-by-nc
 キングクリップ|365300712|png|jgrimshaw|cc-by-nc
 ニギス|755395147|jpg|idi222|cc-by-nc
-ニジョウサバ|476251229|jpg|Jane Kempler & Andrew Goldby Freelance|cc-by-nc-nd
 シロカグラ|172241137|jpg|Ken Graham|cc-by-nc
 ヨロイイタチウオ|170854173|jpg|Ken Graham|cc-by-nc
 コマッコウ|198282116|jpg|Sergio Martínez|cc-by-nc

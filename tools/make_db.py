@@ -25,5 +25,8 @@ def build(path=R/'db/keitou.sqlite'):
         a, d = r['id'], 0
         while a is not None: con.execute('INSERT INTO closure VALUES(?,?,?)', (a, r['id'], d)); a, d = parent[a], d + 1
     con.executemany('INSERT INTO rank_name VALUES(?,?,?)', [(k, *v) for k, v in json.loads((R/'docs/ranks.json').read_text('utf8')).items()])
+    con.execute('CREATE TABLE about(key TEXT PRIMARY KEY, value TEXT NOT NULL)')
+    con.executemany('INSERT INTO about VALUES(?,?)', [('license', 'CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/'), ('source', 'https://github.com/FrozenRay-2026/keitou-zukan'),
+      ('attribution', 'NCBI Taxonomy / JMdict (EDRDG, https://www.edrdg.org/edrdg/licence.html) / 日本語版Wikipedia の記事の執筆者 / 環境省 / 国土交通省 ほか。一覧は THIRD_PARTY.md')])
     con.commit(); con.close(); return len(rows)
 if __name__ == '__main__': print(build(), '件を登録しました')
