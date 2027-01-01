@@ -9293,7 +9293,7 @@
 {"id":300208,"sci":"Canarium album","ja":"カンラン","rank":"種","en":"Chinese white olive","parent":4014,"cls":["Plantae","Tracheophyta","Magnoliopsida","Sapindales","Burseraceae","Canarium"],"wiki":"カンラン (カンラン科)","rare":1},
 {"id":3824,"sci":"Canavalia gladiata","ja":"ナタマメ","rank":"種","en":"sword bean","parent":3803,"cls":["Plantae","Tracheophyta","Magnoliopsida","Fabales","Fabaceae","Canavalia"],"rare":1},
 {"id":5476,"sci":"Candida albicans","ja":"ガコウソウキン","rank":"種","jp":1,"en":"thrush fungus","parent":766764,"cls":["Fungi","Ascomycota","Pichiomycetes","Serinales","Debaryomycetaceae","Candida"],"np":1,"na":1},
-{"id":45781,"sci":"Canis rufus","ja":"アカオオカミ","rank":"種","en":"red wolf","parent":9608,"cls":["Animalia","Chordata","Mammalia","Carnivora","Canidae","Canis"],"rare":1,"wt":"ドール"},
+{"id":45781,"sci":"Canis rufus","ja":"アカオオカミ","rank":"種","en":"red wolf","parent":9608,"cls":["Animalia","Chordata","Mammalia","Carnivora","Canidae","Canis"],"rare":1,"wt":"アメリカアカオオカミ"},
 {"id":3483,"sci":"Cannabis sativa","ja":"アサ","rank":"種","en":"cannabis","parent":3481,"cls":["Plantae","Tracheophyta","Magnoliopsida","Rosales","Cannabaceae","Cannabis"],"rare":1},
 {"id":36066,"sci":"Cantharellus cibarius","ja":"アンズタケ","rank":"種","jp":1,"en":"chanterelle mushroom","parent":68758,"cls":["Fungi","Basidiomycota","Agaricomycetes","Cantharellales","Hydnaceae","Cantharellus"]},
 {"id":303712,"sci":"Cantherhines dumerilii","ja":"ハクセイハギ","rank":"種","jp":1,"en":"barred filefish","parent":143346,"checked":"日本産魚類全種目録 ver. 44（本村浩之、2026年12月3日）","cls":["Animalia","Chordata","Actinopterygii","Tetraodontiformes","Monacanthidae","Cantherhines"],"np":1,"na":1},
