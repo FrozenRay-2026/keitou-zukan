@@ -80,7 +80,7 @@ select{width:100%;border:1px solid var(--sub);border-radius:8px;background:var(-
 .lt{display:flex;flex-wrap:wrap;gap:8px}.lt button{border:1px solid var(--act);background:none;border-radius:99px;padding:6px 14px;font-weight:700}.lt button[aria-pressed=true]{background:var(--act);color:var(--on)}
 .ll{list-style:none;padding:0;margin:8px 0 26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 24px}.ll button{width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:9px 2px;line-height:1.4}.ll small{display:block;color:var(--sub);font-size:13px}
 </style>
-<section id="v-law" class="w pad" hidden><h2>法律で決められた生き物</h2><p class="lead">区分を選ぶと、指定された種と亜種の一覧が出ます。属や科の全種が指定されたものは、代表の種に印を付けています。</p><div class="lt" id="lt"></div><p id="ld" class="lead" style="margin-top:16px"></p><div id="ll"></div></section>
+<section id="v-law" class="w pad" hidden><h2>法律で決められた生き物</h2><div class="lt" id="lt"></div><p id="ld" class="lead" style="margin-top:16px"></p><div id="ll"></div></section>
 
 <style>
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:22px}.bar label{flex:1 1 150px;font-size:14px;font-weight:700}.bar p{flex:1 1 100%}
@@ -93,7 +93,7 @@ select{width:100%;border:1px solid var(--sub);border-radius:8px;background:var(-
 .rate{display:grid;grid-template-columns:11em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px;margin-top:8px}.rate i{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.rate b{display:block;height:100%;background:var(--act)}.rate span:last-child{text-align:right}
 .ex{margin-bottom:20px}.ex .mul{margin:0}.ln2{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.exh{display:flex;justify-content:space-between;font-size:18px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}.ex .ch button[aria-pressed=true]{border-color:var(--act);background:var(--soft)}#why{min-height:120px}#next{display:block;width:100%;max-width:420px;min-height:56px;margin:14px 0;font-size:18px;touch-action:manipulation}#why #next{background:#ffb300;color:#231a00;border-color:#ffb300;font-size:19px}#why #next:hover{background:#ffc233}#why #next:disabled{background:#ffe2a0;color:#5c4a1a;opacity:1}#next:disabled{opacity:.6}.ch3{margin:22px 0 6px}.card{border-top:1px solid var(--line)}.card:last-child{border-bottom:1px solid var(--line)}.card summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;min-height:52px;padding:8px 0}.card summary::after{content:"開く";margin-left:auto;font-size:14px;text-decoration:underline;text-underline-offset:4px}.card[open] summary::after{content:"閉じる"}.card summary span{font-size:13px;font-weight:700;border:1px solid var(--sub);border-radius:99px;padding:0 10px}.card summary .good{color:var(--ok1);border-color:var(--ok1)}.card summary .miss{color:var(--ng1);border-color:var(--ng1)}.card summary b{font-size:18px}.card small{font-weight:400;font-size:14px}.card>div{padding:0 0 18px}#why .card p{margin-bottom:6px}#why .ln{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.ln a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}#why .rh{font-weight:700;font-size:14px;margin:12px 0 2px}.refs{margin:0;padding-left:1.2em;font-size:15px}#why p{margin-bottom:12px}#weak{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}#weak button{margin:8px 8px 0 0}
 </style>
-<section id="v-quiz" class="w pad" hidden><h2>分類クイズ</h2><p class="lead">分類群と問題の種類の割合を、2級動物部門の出題傾向に近づけています。名前だけで答えがわかる問題は避け、紛らわしいものを多く出します。公式の過去問ではありません。</p>
+<section id="v-quiz" class="w pad" hidden><h2>分類クイズ</h2>
 <div class="bar"><label>範囲<select id="scope"></select></label><label>種の範囲<select id="tier"></select></label><label>形式<select id="kind"></select></label><label>写真<select id="pho"><option value="1">答える前から出す</option><option value="0">答えのあとだけ出す</option></select></label><p id="score"></p></div>
 <details id="pkbox" class="pk"><summary>出題する分類群を絞る<span id="pksum"></span></summary>
 <label class="pkf">名前で探す<input id="pkq" type="search" placeholder="目、科、種の名前" autocomplete="off"></label>
@@ -116,7 +116,7 @@ pre{overflow-x:auto;background:var(--deep);color:#f3faec;padding:16px;border-rad
 <script>
 {
 // 版の印。ブラウザに残った古いファイルと新しいページが混ざるのを防ぐ（tools/stamp.py が書き換える）
-const V=location.hostname.endsWith('github.io')?'?v=0b5691ba':'';
+const V=location.hostname.endsWith('github.io')?'?v=1a39cdf5':'';
 const engine=new Promise((ok,ng)=>{const e=document.createElement('script');e.src='quiz.js'+V;e.onload=()=>ok();e.onerror=ng;document.head.append(e)});
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),rnd=a=>a[Math.random()*a.length|0];
 const mixup=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -285,8 +285,8 @@ const TI=[['おまかせ（国内を中心に世界も）',null],['法令種だ�
 $('tier').innerHTML=TI.map((x,i)=>`<option value="${i}">${x[0]}${TF[i]?`（${TF[i].size}）`:''}</option>`).join('');
 const poolOf=(a,ti)=>{const c=poolOf.c??=new Map,k=a+'/'+ti;if(a==='weak'){return QS.filter(t=>log.bad[t.parent]&&(!TF[ti]||TF[ti].has(t.id)))}if(a==='pick')return QS.filter(t=>SEL.has(t.parent)&&(!TF[ti]||TF[ti].has(t.id)));if(!c.has(k))c.set(k,TF[ti]?SC[a][1].filter(t=>TF[ti].has(t.id)):SC[a][1]);return c.get(k)};
 $('scope').innerHTML=SC.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('')+'<option value="pick">分類群を選ぶ</option><option value="weak">苦手な科</option><option value="review"></option>';
-const KN={門:'門を問う',綱:'綱を問う',目:'目を問う',科:'科を問う',属:'属を問う',学名:'学名',近縁:'もっとも近縁なもの',生態:'生態・外来種など',特徴:'特徴の○×',記述:'科名を書く（記述）',写真:'写真から種名',法令:'法令（特定外来・希少種など）',識別:'似た種の識別',生息:'国内の生息範囲',分布:'固有種・渡り・レッドリスト',共通:'共通問題（分類の基礎・学名・標本・法律）'};
-$('kind').innerHTML='<option value="mix">おまかせ（出題傾向の配分）</option>'+['門','綱','目','科','属','学名','近縁','生態','特徴','識別','生息','分布','法令','共通','記述','写真'].map(k=>`<option value="${k}">${KN[k]}</option>`).join('');
+const KN={学名:'学名',近縁:'もっとも近縁なもの',生態:'生態・外来種など',記述:'科名を書く（記述）',写真:'写真から種名',法令:'法令（特定外来・希少種など）',共通:'共通問題（分類の基礎・学名・標本・法律）'};for(const[g,l]of Object.entries(Z.groups)){KN[g]=g;for(const k of l)KN[k]=g}
+$('kind').innerHTML='<option value="mix">おまかせ（出題傾向の配分）</option>'+['分類問題','二者択一','学名','近縁','生態','法令','共通','記述','写真'].map(k=>`<option value="${k}">${KN[k]}</option>`).join('');
 // 選ぶ画面。開いた行だけ中身を描く
 const open3=new Set;const prow=(x,d,ex)=>{const v=st3(x);return`<div class="pr" style="padding-left:${d*20}px"><label><input type="checkbox" data-pk="${esc(x.k)}" ${v===2?'checked':''} data-v="${v}"><span>${esc(x.ja)}${ex?` <small>${esc(ex)}</small>`:''} <small>${x.n}種</small></span></label>${x.c&&ex==null?`<button data-po="${esc(x.k)}" aria-expanded="${open3.has(x.k)}">${open3.has(x.k)?'閉じる':d?'科を見る':'目を見る'}</button>`:''}</div>${x.c&&ex==null&&open3.has(x.k)?x.c.map(y=>prow(y,d+1)).join(''):''}`};
 const KA=v=>v.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
@@ -301,12 +301,12 @@ $('pkt').onclick=e=>{const k=e.target.dataset?.po;if(!k)return;open3.has(k)?open
 $('pkq').oninput=pktree;$('pkclr').onclick=()=>{SEL.clear();pksc();pkchg()};
 let Q=null,turn=0,fails=0;const HOST=location.hostname.endsWith('github.io')||location.hostname==='localhost';let online=HOST;
 // 復習: 間違えた問題を1日、3日、7日、14日あけて出し直す
-const DAY=864e5,STEP=[1,3,7,14],qkey=q=>q.q+'|'+q.a+'|'+(q.photo||'');log.miss??=[];log.miss=log.miss.filter(m=>m.q&&m.q.c&&m.q.c.every(c=>c.r==null||M.has(c.r)));
+const DAY=864e5,STEP=[1,3,7,14],qkey=q=>q.q+'|'+q.a+'|'+(q.photo||'');log.miss??=[];log.miss=log.miss.filter(m=>m.q&&m.q.c&&m.q.c.every(c=>c.r==null||M.has(c.r))&&!Z.old(m.q));
 const morning=d=>{const t=new Date(Date.now()+d*DAY);t.setHours(4,0,0,0);return +t};
 const remember=(q,ok)=>{const i=log.miss.findIndex(m=>qkey(m.q)===qkey(q));if(ok){if(i>=0&&log.miss[i].due<=Date.now()){const m=log.miss[i];if(++m.s>=STEP.length)log.miss.splice(i,1);else m.due=morning(STEP[m.s])}}else{const {p,t,bp,th,...x}=q,m={q:x,s:0,due:morning(1)};if(i>=0)log.miss.splice(i,1);log.miss.push(m);if(log.miss.length>300)log.miss.shift()}};
 const dueList=()=>log.miss.filter(m=>{const t=M.get(m.q?.b??m.q?.a);return m.due<=Date.now()&&!t?.rare&&!(t?.np&&m.q?.k==='写真')&&!(m.q&&Z.old(m.q))});
 const revOpt=()=>{const o=$('scope').querySelector('[value=review]');o.textContent=`間違えた問題の復習（今日${dueList().length}問・全部で${log.miss.length}問）`};
-const stat=()=>{revOpt();$('score').textContent=log.n?`これまで ${log.n}問中 ${log.ok}問正解（${Math.round(log.ok/log.n*100)}%）`:'';const by=Object.entries(log.by).filter(([k])=>KN[k]);const b=Object.entries(log.bad).filter(([i])=>M.has(+i)).sort((x,y)=>y[1]-x[1]).slice(0,8);
+const stat=()=>{revOpt();$('score').textContent=log.n?`これまで ${log.n}問中 ${log.ok}問正解（${Math.round(log.ok/log.n*100)}%）`:'';const by=Object.entries(Object.entries(log.by).reduce((o,[k,[n,c]])=>{if(KN[k]){const g=Object.keys(Z.groups).find(g=>Z.groups[g].includes(k))||k,y=o[g]??=[0,0];y[0]+=n;y[1]+=c}return o},{}));const b=Object.entries(log.bad).filter(([i])=>M.has(+i)).sort((x,y)=>y[1]-x[1]).slice(0,8);
 $('weak').innerHTML=(b.length?'<h3>復習したい科</h3>'+b.map(([i])=>`<button class="alt" data-go="${i}">${esc(short(M.get(+i)))}</button>`).join(''):'')+(by.length?`<h3 style="margin-top:20px">種類ごとの正解率</h3>${by.map(([k,[n,o]])=>`<div class="rate"><span>${KN[k]}</span><i><b style="width:${o/n*100}%"></b></i><span>${o}/${n}</span></div>`).join('')}`:'')};
 const paint=()=>{if(!Q){$('quiz').innerHTML=`<p>${$('scope').value==='review'?(log.miss.length?`今日の復習は終わりです。残りの${log.miss.length}問は、日をおいて出し直します。`:'復習する問題はありません。間違えた問題がここにたまります。'):$('scope').value==='pick'&&!SEL.size?'「分類群を選ぶ」の一覧から、出題する分類群を選んでください。':$('scope').value==='weak'?'苦手な科はまだありません。間違えた科がここにたまります。':$('kind').value==='写真'?'写真を読み込めませんでした。写真の問題は、GitHubの公開ページで通信できるときに使えます。':'この組み合わせでは、意味のある問題を作れません。範囲か種類を変えてください。'}</p>`;$('why').innerHTML='';return}
 const d=Q.p!==undefined,th=Q.th&&(d||log.pho!=='0'&&!Q.photo);$('quiz').innerHTML=`<p class="kd">${KN[Q.k]}</p><p class="q">${esc(Q.q)}</p>${Q.photo?'<figure class="pic" id="qp"></figure>':''}${Q.bp&&(d||log.pho!=='0')?'<figure class="qb" id="qb"><div class="im"></div><figcaption></figcaption></figure>':''}`+(Q.in?`<form id="wf" class="wf"><input id="wi" aria-label="科名" placeholder="例: 〇〇科" autocomplete="off" autocapitalize="off" class="${d?(Q.p===Q.a?'ok':'ng'):''}" ${d?'disabled':''} value="${esc(Q.t||'')}"><button class="go" ${d?'hidden':''}>答え合わせ</button></form>`:`<div class="ch${Q.tf?' tf':''}">${Q.c.map((c,i)=>`<button data-a="${i}" ${d?'disabled':''} class="${th?'t ':''}${d?(c.i===Q.a?'ok':c.i===Q.p?'ng':''):''}">${c.sci||(Q.k==='属'&&typeof c.i==='string')?`<i>${esc(c.t)}</i>`:esc(c.t)}${d?`<small>${esc(c.s)}${c.i===Q.a?'（正解）':c.i===Q.p?'（選んだ答え）':''}</small>`:''}</button>`).join('')}</div>`);
@@ -316,7 +316,7 @@ if(th)document.querySelectorAll('#quiz .t').forEach(b=>thumb(b,M.get(Q.c[+b.data
 const f=M.get(Q.f);const okA=Q.p===Q.a,at=Q.in?short(f):(Q.c.find(c=>c.i===Q.a)||{}).t;$('why').innerHTML=!d?$('quiz').querySelector('.t,#qp')?'<p class="pn">写真の作者とライセンスは、答えのあとに出ます。</p>':'':`<div class="res ${okA?'y':'n'}"><span aria-hidden="true">${okA?'':'×'}</span>${okA?'正解':'不正解'}${okA?'':`<small>正解は ${esc(at)}</small>`}</div><p>${esc(Q.e)}</p>${['科','記述'].includes(Q.k)?`<p>${esc(short(f))}: ${esc(about(f))}</p>`:''}${latWhy(Q)}<button class="go" id="next">次の問題</button>${Q.sim!=null?simBox(Q.sim):''}${['生態','法令','識別','分布','共通'].includes(Q.k)?`<p class="rh">問題の根拠</p><p style="font-size:15px">${Q.ref?`<a href="${esc(Q.ref[1])}" target="_blank" rel="noopener">${esc(Q.ref[0])}</a>`:'この問題の解説は、特定の文献では確かめていません。図鑑や教科書で確かめてください。'}</p>`:''}${cards(Q)}${repA('【クイズ】'+Q.q.slice(0,80),'## 問題\n\n'+Q.q+'\n\n'+(Q.in?'':Q.c.map(c=>'- '+c.t+(c.i===Q.a?'（正解とされたもの）':'')).join('\n')))}`;document.querySelectorAll('#why .card').forEach(fill)};
 // 出す写真を決める。代表の種が問題の種と同じだと答えが分かるので、別の種に替える
 const LVI={門:1,綱:2,目:3,属:5};
-const prep=async q=>{if(!q)return q;q.bp=q.th=0;if(!online||q.tf)return q;
+const prep=async q=>{if(!q)return q;q.bp=q.th=0;if(!online||q.tf&&['特徴','識別'].includes(q.k))return q;
 if(!q.in&&q.c.every(c=>c.r!=null&&!/^L\d/.test(c.i))){for(const c of q.c)if(c.r===q.b){const o=M.get(c.r),l=LVI[q.k],s=(l||q.k==='科')&&SP.filter(t=>t.id!==o.id&&t.note&&!t.rare&&(l?t.cls[l]===o.cls[l]:t.parent===o.parent));if(!s||!s.length)break;const j=s.filter(t=>t.jp),n=rnd(j.length?j:s);c.r=n.id;if(/^例: /.test(c.s))c.s='例: '+short(n)}
 const w=q.c.map(c=>M.get(c.r).wiki);if(!q.c.some(c=>c.r===q.b)&&new Set(w).size===w.length)q.th=1}
 if(q.b&&!q.photo){const x=await Promise.race([photo(M.get(q.b)).catch(()=>null),new Promise(k=>setTimeout(k,2500,null))]);if(x)q.bp=1}return q};
@@ -358,7 +358,7 @@ pkshow();next();stat();
 const route=()=>{const h=location.hash.slice(1),v=['law','quiz','data'].includes(h)?h:'tree';for(const x of['tree','law','quiz','data']){$('v-'+x).hidden=x!==v;document.querySelector(`nav a[href="#${x}"]`).toggleAttribute('aria-current',x===v)}if(v==='tree')show(HG.get(decodeURIComponent(h))||M.get(+h.slice(2))||null)};
 addEventListener('hashchange',route);route();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({s:$('scope').value,r:$('tier').value,k:$('kind').value,Q}));
-const d=hot?.data;if(d&&d.k){$('scope').value=[...$('scope').options].some(o=>o.value===d.s)?d.s:'0';pkshow();$('tier').value=d.r||'0';$('kind').value=d.k;if(d.Q&&d.Q.e&&(d.Q.f==null||M.has(d.Q.f))){turn++;Q=d.Q;paint()}}
+const d=hot?.data;if(d&&d.k){$('scope').value=[...$('scope').options].some(o=>o.value===d.s)?d.s:'0';pkshow();$('tier').value=d.r||'0';$('kind').value=[...$('kind').options].some(o=>o.value===d.k)?d.k:'mix';if(d.Q&&d.Q.e&&(d.Q.f==null||M.has(d.Q.f))){turn++;Q=d.Q;paint()}}
 };
 Promise.all([...['taxa.json','ranks.json','traits.json','laws.json','study.json','desc.json'].map(u=>fetch(u+V).then(r=>{if(!r.ok)throw 0;return r.json()})),engine]).then(start).catch(e=>{console.error(e);$('now').innerHTML='<p>データを読み込めませんでした。ページを開き直してください。</p>'});
 }

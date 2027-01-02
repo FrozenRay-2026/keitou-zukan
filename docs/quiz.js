@@ -8,6 +8,8 @@ const AREA = { 哺乳類: 10, 鳥類: 11, '爬虫類・両生類': 10, 魚類: 8
 // 問題の種類の重み
 // 写真は、Wikipediaに接続できるときだけ出す（受験者の記録では100問中10問ほどが写真問題）
 const CAT = { 写真: 11, 門: 6, 綱: 6, 目: 14, 科: 28, 属: 10, 学名: 5, 近縁: 6, 生態: 20, 特徴: 10, 記述: 6, 法令: 6, 識別: 14, 生息: 16, 分布: 6, 共通: 34 };
+// 形式の選択肢のうち、いくつかの種類をまとめたもの
+const GROUP = { 分類問題: ['門', '綱', '目', '科', '属'], 二者択一: ['特徴', '識別', '生息', '分布'] };
 // 種の範囲を「おまかせ」にしたときの割合。試験には国内と世界の両方が出るので、国内を中心に世界も混ぜる
 const TIER = { 法令種: .25, 国内: .5, 世界: .25 };
 // その階級を問う意味があるか（鳥に「何綱？」と聞いても簡単すぎる）
@@ -123,10 +125,12 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   // 特徴の○×。半分は説明のまま、半分は説明の1か所を反対の内容に変えた文（data/marubatsu.psv。全件を読んで選んだもの）を出す。
   // まちがいの文を作れる種と科だけを使うので、出たこと自体は手がかりにならない
   const MB = (STUDY || {}).mb || {}, hasMB = t => !!MB[t.id] || !!MB[t.parent];
+  // ○×の問題。ok=文が正しいか
+  const tf = (b, q, ok, e, more) => ({ b: b.id, tf: 1, q, a: ok ? 'o' : 'x', c: [{ i: 'o', r: b.id, t: '○ 正しい', s: '' }, { i: 'x', r: b.id, t: '× まちがい', s: '' }], f: b.parent, w: 1, e, ...more });
   const feature = b => {
     const f = MB[b.id] && (!MB[b.parent] || Math.random() < .8) ? b : fam(b), m = MB[f.id]; if (!m || !f.note) return;
     const ok = Math.random() < .5, n = short(f);
-    return { b: b.id, tf: 1, q: `次の${n}の説明は、○か×か？「${ok ? f.note : f.note.replace(m[0], m[1])}」`, a: ok ? 'o' : 'x', c: [{ i: 'o', r: b.id, t: '○ 正しい', s: '' }, { i: 'x', r: b.id, t: '× まちがい', s: '' }], f: b.parent, w: 1, e: ok ? `${n}の正しい説明です。` : `「${m[1]}」がまちがいで、正しくは「${m[0]}」。正しい説明は「${f.note}」` };
+    return tf(b, `次の${n}の説明は、○か×か？「${ok ? f.note : f.note.replace(m[0], m[1])}」`, ok, ok ? `${n}の正しい説明です。` : `「${m[1]}」がまちがいで、正しくは「${m[0]}」。正しい説明は「${f.note}」`);
   };
   const write = b => fam(b).nameless ? null : ({ b: b.id, q: `${b.ja}は何科？ 科名を書いてください。`, a: b.parent, c: [], in: 1, f: b.parent, w: has(short(b), short(fam(b))) ? .01 : has(short(b), 'ネズミ科') || [...new Set((IX[3].get(b.cls[3]) || []).map(x => x.parent))].some(i => i !== b.parent && has(short(b), short(M.get(i)))) ? 3 : 1, e: `${short(b)}は${both(b)}（${fam(b).sci}）。${b.pf ? '以前の科名でも正解にします。' : ''}` });
 
@@ -157,10 +161,12 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
     return { q: `次のうち、${l.name}に指定されているものはどれ？`, a: b.id, c: [b, ...d].map(x => opt(x)), f, w: 1, ref, e: `${short(b)}は${l.name}${why(b)}。${l.law}にもとづく区分です。` };
   };
   // 似た種の識別。データは data/similar.psv
+  // ○×。×は、比べる相手の識別点をその種のものとして出す。相手の識別点がその種にも当てはまる組は TWIN で外す（67組を全部読んで選んだ）
+  const TWIN = new Set('コクチバス>ブルーギル,ヤマメ>ニジマス,ヤマメ>イワナ,コオニヤンマ>ウチワヤンマ,スジエビ>テナガエビ'.split(','));
   const tell = pool => {
-    const s = rnd(SIM); if (!s) return; const [id, d] = rnd(s.m), b = M.get(id); if (!pool.has(id)) return;
-    const o = s.m.filter(x => x[0] !== id).map(x => M.get(x[0])).filter(x => !x.rare).slice(0, 3); if (o.length < 3) o.push(...rivals(b, '科', 3 - o.length, x => sw(x) * (o.some(y => y.parent === x.parent) ? 0 : 1), SP)); if (o.length < 3) return;
-    return { q: `次の特徴に当てはまるものはどれ？「${d}」`, a: id, c: [b, ...o].map(x => opt(x)), f: b.parent, w: 1.2, e: `${short(b)}。識別のポイント: ${s.how}。`, sim: SIM.indexOf(s) };
+    const s = rnd(SIM); if (!s) return; const [id, d] = rnd(s.m), b = M.get(id); if (!pool.has(id) || b.rare) return;
+    const ok = Math.random() < .5, n = short(b), [o, od] = ok ? [] : rnd(s.m.filter(x => x[0] !== id && !TWIN.has(short(M.get(x[0])) + '>' + n) && !x[1].includes(n))) || []; if (!ok && !o) return;
+    return tf(b, `次の${n}の識別点は、○か×か？「${ok ? d : od}」`, ok, `${ok ? '' : `これは${short(M.get(o))}の識別点です。`}${n}は「${d}」。識別のポイント: ${s.how}。`, { sim: SIM.indexOf(s) });
   };
   // 分布・渡り・レッドリスト
   const RLN = { CR: '絶滅危惧ⅠA類（CR）', EN: '絶滅危惧ⅠB類（EN）', VU: '絶滅危惧Ⅱ類（VU）', NT: '準絶滅危惧（NT）' };
@@ -168,31 +174,37 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   const safe = SP.filter(t => t.jp && t.note && !t.rl && !t.rlp && !t.law && (['哺乳類', '鳥類', '爬虫類・両生類'].includes(area.get(t.id)) || FW.has(t.cls[4])));
   // 地域によって旅鳥とも冬鳥・夏鳥ともされる鳥。渡りの問題で、間違いの選択肢には使わない
   const MIXED = new Set('クロツラヘラサギ,タシギ,ズグロカモメ,コクマルガラス,ムナグロ,トウネン,ツルシギ,メダイチドリ,オオソリハシシギ,オグロシギ,ホウロクシギ,キョウジョシギ,エリマキシギ,オバシギ,ヘラシギ,チュウシャクシギ,トモエガモ,ナベヅル,マナヅル,ノゴマ,ノビタキ,コルリ,マミジロ,エゾムシクイ,メボソムシクイ,コサメビタキ,ハリオアマツバメ,アマツバメ,オオジシギ,アカモズ'.split(','));
+  const SAFE = new Set(safe.filter((t, i) => i % 3 === 0));   // レッドリストの×の問題に使う、絶滅危惧種ではない種
+  // 区分を文にする
+  const SAY = n => /鳥（/.test(n) ? `日本では、${n.replace(')', '）')}である` : /（国内）$/.test(n) ? `国内では、${n.replace('（国内）', '').replace(/に自然分布$/, 'に自然分布する')}` : n.replace(/だけに自然分布$/, 'だけに自然分布する').replace(/固有種$/, '固有種である');
+  const LVR = ['NT', 'VU', 'EN', 'CR'];
   const where = b => {
-    const ar = area.get(b.id), st = (b.st || []).filter(i => STN[i][0] !== '（');
-    if (st.length && (!b.rl || Math.random() < .5)) {
-      const k = rnd(st), n = STN[k], end = STN.findIndex(x => x[0] === '（'), ok1 = season(n) ? x => x.st.some(i => season(STN[i])) : region(n) ? x => x.st.some(i => region(STN[i])) : x => x.st.includes(end);
-      const d = take(SP.filter(x => x.st && !x.st.includes(k) && area.get(x.id) === ar && ok1(x) && !(season(n) && MIXED.has(short(x)))), 3, sw); if (d.length < 3) return;
-      return { q: `次のうち、「${n}」に当てはまるものはどれ？`, a: b.id, c: [b, ...d].map(x => opt(x)), f: b.parent, w: 1, e: `${short(b)}: ${st.map(i => STN[i]).join('、')}。` };
+    const ar = area.get(b.id), all = b.st || [], st = all.filter(i => STN[i][0] !== '（'), end = STN.findIndex(x => x[0] === '（'), n = short(b), ok = Math.random() < .5, ask = t => `次の文は、○か×か？「${n}は、${t}。」`;
+    if (all.length && !all.includes(VAG) && (!b.rl || Math.random() < .5)) {
+      const e = `${n}: ${st.length ? st.map(i => STN[i]).join('、') : '固有種ではない'}。`;
+      if (ok) { if (!st.length) return; const m = STN[rnd(st)]; return tf(b, ask(SAY(m)), true, e) }
+      // ×は、同じ種類の区分（渡りどうし、分布どうし）の、当てはまらないもの。固有種でない例には「日本固有種である」
+      const s1 = st.some(i => season(STN[i])), r1 = st.some(i => region(STN[i])); if (s1 && MIXED.has(n)) return;
+      const k = all.includes(end) ? 0 : rnd(STN.map((x, i) => i).filter(i => !all.includes(i) && (s1 && season(STN[i]) || r1 && region(STN[i])))); if (k === undefined) return;
+      return tf(b, ask(SAY(STN[k])), false, e);
     }
-    const N1 = b.rl === 'CR+EN' ? '絶滅危惧Ⅰ類（CR+EN）' : RLN[b.rl]; if (!N1) return; const R0 = RLS[b.rs], ref = [R0.name, R0.url], e = `${short(b)}は${N1}（${R0.name.replace(/（.*/, '')}）。`;
-    if (b.rl !== 'NT' && Math.random() < .5) { const d = take(safe.filter(x => area.get(x.id) === ar), 3, sw); if (d.length === 3) return { q: '次のうち、環境省レッドリストで絶滅危惧種（Ⅰ類・Ⅱ類）とされるものはどれ？', a: b.id, c: [b, ...d].map(x => opt(x)), f: b.parent, w: 1, ref, e } }
-    if (b.rl === 'CR+EN') return;
-    return { b: b.id, q: `${b.ja}の、環境省レッドリストのカテゴリーは？`, a: b.rl, c: Object.keys(RLN).map(k => ({ i: k, r: b.id, t: RLN[k], s: '' })), f: b.parent, w: .5, ref, e };
+    const safe1 = !b.rl && SAFE.has(b); if (!b.rl && !safe1) return;
+    if (safe1) return tf(b, ask('環境省レッドリストで絶滅危惧種（Ⅰ類・Ⅱ類）とされる'), false, `${n}は、環境省レッドリストの絶滅危惧種ではありません。`);
+    const N1 = b.rl === 'CR+EN' ? '絶滅危惧Ⅰ類（CR+EN）' : RLN[b.rl]; if (!N1) return; const R0 = RLS[b.rs], ref = [R0.name, R0.url], e = `${n}は${N1}（${R0.name.replace(/（.*/, '')}）。`;
+    if (b.rl === 'CR+EN' || Math.random() < .4) { if (ok === (b.rl === 'NT')) return; return tf(b, ask('環境省レッドリストで絶滅危惧種（Ⅰ類・Ⅱ類）とされる'), ok, e, { ref, w: ok ? .4 : 1 }) }
+    const c = ok ? b.rl : rnd(LVR.filter(x => x !== b.rl)); return tf(b, ask(`環境省レッドリストで、${RLN[c]}とされる`), ok, e, { ref, w: .7 });
   };
   // 国内の自然分布（北海道・本州・四国・九州）。南西諸島などの島は問わない
-  const RG = { 北: '北海道', 本: '本州', 四: '四国', 九: '九州' }, rs = a => [...a].map(c => RG[c]).join('、') + (a.length === 1 ? 'だけ' : ''), PAT = new Map(), GN = { 魚類: '淡水魚', 昆虫類: '昆虫' };
+  const RG = { 北: '北海道', 本: '本州', 四: '四国', 九: '九州' }, rs = a => [...a].map(c => RG[c]).join('、') + (a.length === 1 ? 'だけ' : ''), PAT = new Map();
   for (const t of SP) if (t.ar && t.jp) PAT.set(t.ar, (PAT.get(t.ar) || 0) + 1);
   const region4 = b => {
-    const ar = area.get(b.id), all = SP.filter(x => x.ar && area.get(x.id) === ar && x.id !== b.id && !x.rare), ex = l => l.map(x => `${short(x)}は${rs(x.ar)}`).join('。') + '。北海道・本州・四国・九州だけについての答えです。ほかの島にもいることがあります。';
-    const near = x => sw(x) * (x.parent === b.parent ? 4 : k(x, '目') === k(b, '目') ? 1.5 : .6);
-    if (Math.random() < .45) {
-      const gap = a => [...'北本四九'].filter(c => a.includes(c) !== b.ar.includes(c)).length, d = take([...PAT.keys()].filter(a => a !== b.ar).map(a => ({ id: a, a })), 3, x => Math.sqrt(PAT.get(x.a)) / gap(x.a)); if (d.length < 3) return;
-      return { b: b.id, q: `${b.ja}が自然分布するのは、北海道・本州・四国・九州のうちどこ？`, a: b.ar, c: [b.ar, ...d.map(x => x.a)].map(a => ({ i: a, r: b.id, t: rs(a), s: '' })), f: b.parent, w: b.ar === '北本四九' ? .7 : 1.2, e: ex([b]) };
+    const n = short(b), ok = Math.random() < .5, full = b.ar === '北本四九', e = `${n}は${rs(b.ar)}。北海道・本州・四国・九州だけについての答えです。ほかの島にもいることがあります。`;
+    if (Math.random() < .5) {
+      const gap = a => [...'北本四九'].filter(c => a.includes(c) !== b.ar.includes(c)).length, a = ok ? b.ar : pick([...PAT.keys()].filter(a => a !== b.ar), x => Math.sqrt(PAT.get(x)) / gap(x)); if (!a) return;
+      return tf(b, `次の文は、○か×か？「北海道・本州・四国・九州のうち、${n}が自然分布するのは、${a === '北本四九' ? '4つ全部' : rs(a)}である。」`, ok, e, { w: full && ok ? .7 : 1.2 });
     }
-    const no = Math.random() < .6, c = rnd([...'北本四九'].filter(x => b.ar.includes(x) !== no)); if (!c || c === '北' && /エゾ|キタ/.test(short(b))) return;
-    const d = take(all.filter(x => x.ar.includes(c) === no), 3, near); if (d.length < 3) return;
-    return { b: b.id, q: `次の${GN[ar] || ar}のうち、${RG[c]}に自然分布${no ? 'しない' : 'する'}ものはどれ？`, a: b.id, c: [b, ...d].map(x => opt(x)), f: b.parent, w: 1.2, e: ex([b, ...d]) };
+    const c = rnd([...'北本四九'].filter(x => b.ar.includes(x) === ok)); if (!c || c === '北' && /エゾ|キタ/.test(n)) return;
+    return tf(b, `次の文は、○か×か？「${n}は、${RG[c]}に自然分布する。」`, ok, e, { w: full ? .4 : 1.2 });
   };
   // 共通問題は、先に分野を選ぶ。2級動物でも植物、藻類、菌類が出るので、合わせて3分の1ほどにする（割合は受験者の記録からの目安）
   const CG = { 植物: 20, 藻類と原生生物: 8, 菌類: 5, 地質年代とバイオーム: 6, 形態: 13, 生態と進化: 13, 分類の基本: 11, 学名: 10, 標本とタイプ: 10, 法律と保全: 8, 大分類: 10 };
@@ -218,7 +230,7 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
     const pool = o.pool.filter(t => !t.rare), ids = new Set(pool.map(t => t.id)); if (!pool.length) return null;
     // 範囲に科が1つしかないときの「何科？」のように、答えがいつも同じになる種類は出さない
     const one = l => pool.every(t => k(t, l) === k(pool[0], l)), dull = o.even && !o.all ? ['門', '綱', '目', '科'].filter(one) : []; if (dull.includes('科')) dull.push('記述', '特徴');
-    const kinds = o.kind && o.kind !== 'mix' ? [o.kind] : Object.keys(CAT).filter(c => (c !== '写真' || o.photo) && (c !== '共通' || o.common) && !dull.includes(c));
+    const gp = GROUP[o.kind], gl = gp && gp.filter(c => !dull.includes(c)), kinds = gp ? (gl.length ? gl : gp) : o.kind && o.kind !== 'mix' ? [o.kind] : Object.keys(CAT).filter(c => (c !== '写真' || o.photo) && (c !== '共通' || o.common) && !dull.includes(c));
     for (let turn = 0; turn < 12; turn++) {
       const cat = pick(kinds, c => kinds.length === 1 ? 1 : CAT[c]); if (!cat) return null;
       if (cat === '共通') { const x = general(); if (!x) return null; recent.push(x.q); if (recent.length > 40) recent.shift(); return x }
@@ -226,7 +238,7 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
       const cand = [], lawOf = {}, lawW = {};
       for (let i = 0; i < 60; i++) {
         const ar = pick(Object.keys(by), a => areaW(a, o, cat)); if (!ar) break;
-        const b = cat === '法令' || cat === '分布' || cat === '生息' || cat === '特徴' ? pick((lawOf[ar] ||= by[ar].filter(cat === '法令' ? lawQ : cat === '生息' ? t => t.ar : cat === '特徴' ? hasMB : t => t.rl || t.st)), cat === '法令' ? lawWt(lawW[ar] ||= {}, lawOf[ar]) : sw) : pick(by[ar], sw); if (!b) continue;
+        const b = cat === '法令' || cat === '分布' || cat === '生息' || cat === '特徴' ? pick((lawOf[ar] ||= by[ar].filter(cat === '法令' ? lawQ : cat === '生息' ? t => t.ar : cat === '特徴' ? hasMB : t => t.rl || t.st || SAFE.has(t))), cat === '法令' ? lawWt(lawW[ar] ||= {}, lawOf[ar]) : sw) : pick(by[ar], sw); if (!b) continue;
         const x = cat === '生態' ? trait(ids) : cat === '特徴' ? feature(b) : cat === '記述' ? write(b) : cat === '写真' ? photo(b) : cat === '法令' ? listed(b, pool) : cat === '識別' ? tell(ids) : cat === '生息' ? region4(b) : cat === '分布' ? where(b) : cat === '学名' ? sci(b, pool) : cat === '近縁' ? near(b, pool) :
           pick([same, odd, which], f => f === same ? 5 : f === odd ? 3 : cat === '属' ? .8 : cat === '綱' ? 1.2 : 2.5)(cat, b, pool);
         if (x && x.w > 0 && !recent.includes(key(x, cat))) { x.ar = area.get(x.b || x.photo || x.c.find(c => c.i === x.a).r); cand.push(x) }
@@ -242,7 +254,7 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
   const norm = v => kata(v.toLowerCase()).replace(/\s/g, '').replace(/科$/, '');
   const judge = (q, v) => { const f = M.get(q.a); return [norm(short(f)), norm(f.sci), norm(M.get(q.b)?.pf || f.sci)].includes(norm(v)) };
   // 前に間違えた問題のうち、今は出していない形のもの
-  const old = q => (q.k === '特徴' && !q.tf) || (q.k === '学名' && M.has(q.a) && !named(M.get(q.a))) || q.k === '共通' ? !COM.some(c => c.q === q.q) : q.k === '法令' && (/次のどれに指定/.test(q.q) || !LAW.some((l, i) => asked(i) && q.q.includes(l.name)) || /条件付|国際希少/.test(q.q));
-  return { make, judge, old, tier, giveaway, areas: Object.keys(AREA).filter(a => a !== '植物'), cats: Object.keys(CAT), has, alike, area };
+  const old = q => (GROUP.二者択一.includes(q.k) && !q.tf) || (q.k === '学名' && M.has(q.a) && !named(M.get(q.a))) || q.k === '共通' ? !COM.some(c => c.q === q.q) : q.k === '法令' && (/次のどれに指定/.test(q.q) || !LAW.some((l, i) => asked(i) && q.q.includes(l.name)) || /条件付|国際希少/.test(q.q));
+  return { make, judge, old, tier, giveaway, areas: Object.keys(AREA).filter(a => a !== '植物'), cats: Object.keys(CAT), groups: GROUP, has, alike, area };
 };
 })(typeof window === 'undefined' ? globalThis : window);
