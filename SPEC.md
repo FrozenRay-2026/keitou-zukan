@@ -300,7 +300,7 @@ const q = Z.make({ pool, kind: 'mix', tiers: 1, common: 1, photo: false });
 - 識別点、共通問題、固有種と渡りの区分、学名の直訳はClaudeが書いたもので、専門家の確認は受けていない。
 - 国内と世界の区別は、魚、鳥、国土交通省のリストにある種以外は、一般的な知識で付けた。
 
-- `docs/index.html` には、持ち主が入れたGoogleアナリティクスと検索向けの説明（`robots.txt`、`sitemap.xml` も）がある。消さないこと。
+- `docs/index.html` には、持ち主が入れたGoogleアナリティクスと検索向けの説明（`robots.txt`、`sitemap.xml` も）がある。消さないこと。全画面の下に、アナリティクスを使っていることの説明（`#ga`）がある。アナリティクスを外すときは、この説明も外す。
 
 ## 11. Claudeのアプリ内のページ
 
