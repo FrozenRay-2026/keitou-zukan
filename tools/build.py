@@ -60,7 +60,7 @@ FSCI = {v[0]: k for k, v in FISH.items()}
 def isfish(sci):
     t, _ = find(sci); t = t or one(sci.split('/')[0].split()[0])
     return bool(t) and bool(FT & {x[1] for x in path(t.tax_id)})
-REN2 = dict(rows('rename.psv')); KSN = {r[0]: r[1:] + ['K'] for r in rows('ksn.psv')} | {r[0]: r[1:] for r in rows('more.psv')}  # 国土交通省の生物リストと、それを補う目録
+REN2 = dict(rows('rename.psv')); KSN = {r[0]: r[1:] + ['K'] for r in rows('ksn.psv')} | {r[0]: r[1:] for r in rows('more.psv')} | {r[0]: [r[1], r[2], '', '', 'K'] for r in rows('gbif.psv')}  # 国土交通省の生物リストと、それを補う目録
 def add(ja, sci, src, **kw):
     """種か亜種を1つ登録する。すでに同じ和名か学名があれば、それを返す"""
     ja = REN2.get(ja, ja)
@@ -146,6 +146,10 @@ for ja, sci, en, alt in sorted(rows('jmdict.psv'), key=lambda r: bool(LOAN.searc
     x = add(RENAME.get(ja, ja), sci, 'jmdict')
     if x and x['src'] == 'jmdict': x.setdefault('jp', jp); x['en'] = en; per[fam] += not jp
     elif x is None and not jp: per[fam] += 1
+for ja, sci, _ in rows('gbif.psv'):  # GBIFの日本の記録と国土交通省のリストで名前が同じ昆虫と貝
+    x = add(ja, sci, 'gbif')
+    if x and x['src'] == 'gbif': x['jp'] = 1
+    else: print('gbif.psv の種が収録済み', ja, x and x['ja'])
 for x in S:  # 目録にある魚は国内、ない魚は世界
     k = next((a for a in [short(x['ja'])] + re.findall('（(.+?)）', x['ja']) if a in FISH), None)
     if FT & x['_n']:
@@ -370,6 +374,7 @@ for x in S:
     if x['ja'] in INAT: x['inat'] = INAT.pop(x['ja']); x.pop('np', None)
     if x['ja'] in PHID: x['ph'] = PHID.pop(x['ja']); x.pop('np', None)  # 目で見て選んだ写真。Wikipediaに記事がなくても写真問題に出す
     if x['ja'] in WIKI['記事なし']: x['na'] = 1
+    if x['src'] == 'gbif': x['rare'] = x['np'] = 1  # GBIFから足した種は、記事も、目で見て確かめた写真もないので、階層と検索にだけ出す
     # よく知られた普通種。法令の問題で「指定されていない種」に使う（手書きの基本種のうち、国内にいて、レッドリストにも法令の指定にもなく、写真のあるもの）
     if x['src'] == 'hand' and x['jp'] and x.get('note') and not any(k in x for k in ('rl', 'rlp', 'np', 'na', 'rare')) and x['ja'] != 'ヒト' and not any(LAWS[l]['name'] in ('国内希少野生動植物種', '特定外来生物', '特別天然記念物', '天然記念物') for l in x.get('law', {})): x['com'] = 1
 if PHID: bad.append(('photo_ids.psv の相手がない', list(PHID)))

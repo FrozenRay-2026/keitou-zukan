@@ -24,6 +24,7 @@
 | [日本語版Wikipedia](https://ja.wikipedia.org/)（各記事の執筆者） | 種と科の説明文、`data/notes_wiki.psv`、`data/area.psv`（分布）、`data/genus.psv` の W、`data/mammal_names.psv` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ja) | 文章は写さず書き直した。種のページに元の記事へのリンクがあり、執筆者は記事の履歴で分かる |
 | [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy)（PyPIの ncbi-taxon-db） | 学名、親子関係、ID | 米国政府機関のデータ。利用の制限は付けられていない | 出典を表示 |
 | [国土交通省 河川水辺の国勢調査のための生物リスト 令和8年度版](https://www.nilim.go.jp/lab/fbg/ksnkankyo/) | `data/ksn.psv`、`data/genus.psv` の K、`data/orders.psv`・`data/fish_old_orders.psv` | [公共データ利用規約 第1.0版](https://www.mlit.go.jp/link.html)。出典と、加工したことの表示 | 「河川水辺の国勢調査のための生物リスト 令和8年度版」（国土交通省）を加工して作成 |
+| [GBIF](https://www.gbif.org/)（各データ提供者） | `data/gbif.psv`（どの種を足すかを、日本の出現記録の件数で選んだ） | 記録ごとに CC0 1.0 か [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)。非営利限定のデータは使っていない | 出典を表示。記録そのもの（場所、日付、写真）は入れていない。2027年1月1日に持ち主が抽出したもので、データ提供者の一覧とダウンロードのDOIは手元にない。受け取ったら書く |
 | 環境省の一覧とレッドリスト | `data/laws.psv`、`data/redlist.psv` | [公共データ利用規約 第1.0版](https://www.env.go.jp/mail.html)。同上 | 環境省の各資料（URLは `docs/laws.json` と `data/redlist.psv`）を加工して作成 |
 | 法令（種の保存法施行令など） | `data/laws.psv` | 法令の条文や告示は著作権の対象にならない | 出典を表示 |
 | [日本産魚類全種目録 ver. 44](https://www.museum.kagoshima-u.ac.jp/staff/motomura/jaf.html)（本村浩之、2026年） | `data/fish44.psv`（1,368種の和名・学名・科・目）、`data/fish.psv`（2020年版） | エクセル版は「利用は自由ですが，できればご一報ください」。引用の形が決まっている | 下の「引用」。収録種の名前だけを使い、分布や備考の欄は入れていない |

@@ -133,8 +133,12 @@ class T(unittest.TestCase):
     def test_homonyms(self):  # 同じ綴りの別分類群と取り違えていないか
         self.assertIn('脊索動物', line('脊椎動物')); self.assertEqual(line('カワゲラ目')[1], '昆虫綱'); self.assertIn('カワゲラ目', line('カワゲラ科'))
     def test_checklist(self):
-        self.assertEqual(sum('checked' in x for x in D), 6415)
+        self.assertEqual(sum('checked' in x for x in D), 7793)
         self.assertEqual(J['ニホンスッポン']['sci'], 'Pelodiscus japonicus'); self.assertIn('Astur gentilis', J['オオタカ']['alt'])
+    def test_gbif(self):  # GBIFから足した種は、分類に目があり、記事と写真を確かめるまでクイズに出さない
+        G = [l.split('|') for l in (R/'data/gbif.psv').read_text('utf8').splitlines() if l[:1] != '#']; self.assertEqual(len(G), 1378); P = {x['id']: x for x in D}
+        for ja, sci, _ in G:
+            x = J[ja]; self.assertEqual(x['sci'], sci); self.assertTrue(x.get('rare') and x.get('np') and x.get('jp'), ja); self.assertIn(x['cls'][2], ('Insecta', 'Gastropoda', 'Bivalvia', 'Polyplacophora'), ja); self.assertTrue(x['cls'][3] or P[x['parent']].get('od'), ja)
     def test_birds(self): self.assertGreaterEqual(sum(x['rank'] == '種' and x['cls'][2] == 'Aves' and x.get('jp', 0) for x in D), 680); self.assertEqual(J['ベニスズメ（鳥）']['cls'][2], 'Aves'); self.assertEqual(J['シマアジ（鳥）']['cls'][2], 'Aves')
     def test_fish(self):  # 日本産魚類全種目録との照合
         self.assertEqual(J['アオギハゼ']['sci'], 'Trimma caudomaculatum'); self.assertEqual(J['サドルラス'].get('jp', 0), 0); self.assertEqual(line('アカアマダイ')[1], 'アマダイ科'); self.assertEqual(J['アカメガシワ']['cls'][0], 'Plantae')
