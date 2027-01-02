@@ -151,7 +151,7 @@ const rep=(t,b,f='data.md')=>`https://github.com/FrozenRay-2026/keitou-zukan/iss
 const nm=t=>t.nameless?t.sci:short(t),artUp=t=>{let u=t;while(u&&u.na)u=upv(u);return u};
 const arts=t=>{const a=artUp(t);if(!a)return[];let b=artUp(upv(a));while(b&&wiki(b).split('#')[0]===wiki(a).split('#')[0])b=artUp(upv(b));return b?[a,b]:[a]};
 const artA=(u,c)=>`<a class="${c}" href="${wiki(u)}" target="_blank" rel="noopener">${esc(isSp(u)&&(u.wt||u.wiki_group&&u.wiki)||nm(u))}の記事を読む</a>`;
-const art=(t,c)=>arts(t).map(u=>artA(u,u===t?c[0]:c[1])).join(''),art1=(t,c)=>{const u=artUp(t);return u?artA(u,u===t?c[0]:c[1]):''};
+const art=(t,c)=>arts(t).map(u=>artA(u,u===t?c[0]:c[1])).join('');
 // くわしい説明。Wikipediaの記事を要約したもの（data/desc.psv）
 const DL={分:'分布',食:'食性',形:'形態',成:'発生・成長',繁:'繁殖',識:'識別点'};
 const detail=t=>{const d=DESC[t.id];return d?`<dl class="ds">${Object.keys(DL).filter(k=>d[k]).map(k=>`<dt>${DL[k]}</dt><dd>${esc(d[k])}</dd>`).join('')}</dl><p class="dsrc">日本語版Wikipediaの記事<a href="${wiki(t)}" target="_blank" rel="noopener">「${esc(t.wt||t.wiki)}」</a>を要約しました（CC BY-SA 4.0）。</p>`:''};
@@ -259,10 +259,6 @@ return `<ul class="refs">${a.join('')}</ul>`};
 const under=(n,x)=>line(x).some(y=>y.sci===n);
 // 答えのあとに出す、選択肢ごとの資料。写真は開いたときに読み込む
 // 科のWikipediaと、代表種（記事のある種）のWikipedia
-const fname=f=>f.nameless?f.sci:short(f);
-const famLink=f=>f?.rank==='科'?art1(f,['go','alt']):'';
-const famBox=(f,q,more,i)=>{if(f?.rank!=='科')return'';const own=[q.b,...q.c.map(c=>c.r)],a=f.kids.filter(t=>isSp(t)&&!t.np&&!t.na&&!t.rare&&!t.wiki_group),g=[...a.filter(t=>own.includes(t.id)),...a.filter(t=>!own.includes(t.id))].slice(0,3);
-return `${i?'':'<p class="rh">科と代表の種の記事</p>'}<p class="ln fam">${famLink(f)}${g.map(t=>art1(t,['go','alt'])).join('')}</p>${g.length&&!more?'<p style="font-size:14px">左が科、続きは代表の種です。</p>':''}`};
 const cards=q=>{if(q.k==='共通')return'';const L=[];if(q.b&&!q.c.some(c=>c.r===q.b))L.push([q.b,'問題の生き物','',0]);const o=(q.b&&q.c.every(c=>c.r===q.b)?q.c.filter(c=>c.i===q.a):[...q.c]).sort((x,y)=>(y.i===q.a)-(x.i===q.a)||(y.i===q.p)-(x.i===q.p));for(const c of o)L.push([c.r,c.i===q.a?'正解':c.i===q.p?'選んだ答え':'ほかの選択肢',c.i===c.r?'':c.t,c.i===q.a?1:0]);
 if(q.in)L[0]&&(L[0][3]=1);
 return `<h3 class="ch3">写真と資料</h3>`+L.map(([id,k,g,open])=>{const t=M.get(id);return `<details class="card" data-t="${id}" ${open?'open':''}><summary><span class="${k==='正解'?'good':k==='選んだ答え'?'miss':''}">${k==='正解'?'○ 正解':k==='選んだ答え'?'× 選んだ答え':k}</span><b>${g?`${esc(g)}<small>（例: ${esc(short(t))}）</small>`:esc(t.ja)}</b></summary><div><p><i>${esc(t.sci)}</i></p>${crumb(t)}<p>${tags(t)}</p>${about(t)?`<p>${esc(about(t))}</p>`:''}${lawBox(t)}${infoBox(t)}<figure class="pic" hidden></figure>${detail(t)}<p class="ln">${art(t,['go','alt'])}<button class="alt" data-go="${id}">この図鑑で見る</button></p><p class="rh">参考文献</p>${refs(t)}</div></details>`}).join('')};
@@ -317,7 +313,7 @@ const d=Q.p!==undefined,th=Q.th&&(d||log.pho!=='0'&&!Q.photo);$('quiz').innerHTM
 if(Q.photo)showPic($('qp'),M.get(Q.photo),d,'問題の写真');
 if($('qb')){const t=M.get(Q.b);photo(t).then(x=>{const f=$('qb');if(!x||!f)return;const i=new Image;i.alt=(t.wiki_group?t.wiki+'の仲間':short(t))+'の写真';i.src=x.src;f.firstChild.replaceChildren(i);f.lastChild.innerHTML=credit(x,t)}).catch(()=>{})}
 if(th)document.querySelectorAll('#quiz .t').forEach(b=>thumb(b,M.get(Q.c[+b.dataset.a].r)));
-const f=M.get(Q.f);const okA=Q.p===Q.a,at=Q.in?short(f):(Q.c.find(c=>c.i===Q.a)||{}).t;$('why').innerHTML=!d?$('quiz').querySelector('.t,#qp')?'<p class="pn">写真の作者とライセンスは、答えのあとに出ます。</p>':'':`<div class="res ${okA?'y':'n'}"><span aria-hidden="true">${okA?'':'×'}</span>${okA?'正解':'不正解'}${okA?'':`<small>正解は ${esc(at)}</small>`}</div><p>${esc(Q.e)}</p>${['科','記述'].includes(Q.k)?`<p>${esc(short(f))}: ${esc(about(f))}</p>`:''}${latWhy(Q)}<button class="go" id="next">次の問題</button>${Q.sim!=null?simBox(Q.sim):''}${['科','記述'].includes(Q.k)?`${[f,...(Q.k==='科'&&Q.c.every(c=>c.i===c.r)?[...new Set(Q.c.map(c=>M.get(c.r).parent))].map(i=>M.get(i)).filter(x=>x!==f):[]).slice(0,1)].map((x,i,a)=>famBox(x,Q,i<a.length-1,i)).join('')}`:''}${['生態','法令','識別','分布','共通'].includes(Q.k)?`<p class="rh">問題の根拠</p><p style="font-size:15px">${Q.ref?`<a href="${esc(Q.ref[1])}" target="_blank" rel="noopener">${esc(Q.ref[0])}</a>`:'この問題の解説は、特定の文献では確かめていません。図鑑や教科書で確かめてください。'}</p>`:''}${cards(Q)}${repA('【クイズ】'+Q.q.slice(0,80),'## 問題\n\n'+Q.q+'\n\n'+(Q.in?'':Q.c.map(c=>'- '+c.t+(c.i===Q.a?'（正解とされたもの）':'')).join('\n')))}`;document.querySelectorAll('#why .card').forEach(fill)};
+const f=M.get(Q.f);const okA=Q.p===Q.a,at=Q.in?short(f):(Q.c.find(c=>c.i===Q.a)||{}).t;$('why').innerHTML=!d?$('quiz').querySelector('.t,#qp')?'<p class="pn">写真の作者とライセンスは、答えのあとに出ます。</p>':'':`<div class="res ${okA?'y':'n'}"><span aria-hidden="true">${okA?'':'×'}</span>${okA?'正解':'不正解'}${okA?'':`<small>正解は ${esc(at)}</small>`}</div><p>${esc(Q.e)}</p>${['科','記述'].includes(Q.k)?`<p>${esc(short(f))}: ${esc(about(f))}</p>`:''}${latWhy(Q)}<button class="go" id="next">次の問題</button>${Q.sim!=null?simBox(Q.sim):''}${['生態','法令','識別','分布','共通'].includes(Q.k)?`<p class="rh">問題の根拠</p><p style="font-size:15px">${Q.ref?`<a href="${esc(Q.ref[1])}" target="_blank" rel="noopener">${esc(Q.ref[0])}</a>`:'この問題の解説は、特定の文献では確かめていません。図鑑や教科書で確かめてください。'}</p>`:''}${cards(Q)}${repA('【クイズ】'+Q.q.slice(0,80),'## 問題\n\n'+Q.q+'\n\n'+(Q.in?'':Q.c.map(c=>'- '+c.t+(c.i===Q.a?'（正解とされたもの）':'')).join('\n')))}`;document.querySelectorAll('#why .card').forEach(fill)};
 // 出す写真を決める。代表の種が問題の種と同じだと答えが分かるので、別の種に替える
 const LVI={門:1,綱:2,目:3,属:5};
 const prep=async q=>{if(!q)return q;q.bp=q.th=0;if(!online)return q;
