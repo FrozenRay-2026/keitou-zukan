@@ -485,11 +485,17 @@ for l in (R/'data/desc.psv').read_text('utf8').splitlines():
 (R/'docs/ranks.json').write_text(json.dumps(used, ensure_ascii=False, indent=0) + '\n', 'utf8')
 (R/'docs/laws.json').write_text(json.dumps(LAWS, ensure_ascii=False, indent=0) + '\n', 'utf8')
 (R/'docs/traits.json').write_text('[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in TR) + '\n]\n', 'utf8')
+# ○×の問題で使う、まちがいの言葉。説明が変わって元の言葉がなくなった行は、直すまで止める
+MB = {}; nn = {x['ja']: x for x in out if x['rank'] in ('種', '科')}
+for n, a, b in rows('marubatsu.psv'):
+    x = nn.get(n)
+    if not x or (x.get('note') or '').count(a) != 1 or a == b: raise SystemExit(f'marubatsu.psv の言葉が説明と合わない: {n}|{a}')
+    MB[x['id']] = [a, b]
 # 学名の直訳（種小名と属名）
 LAT = {'種': {}, '属': {}}
 for k, m, n in rows('latin.psv'):
     for w in n.split():
         if w in LAT[k]: sys.exit(f'latin.psv の重複 {w}')
         LAT[k][w] = m
-(R/'docs/study.json').write_text(json.dumps(dict(rl=RL, st=list(ST), sim=SIM, com=COM, lat=[LAT['属'], LAT['種']], gen={a: b for a, b, _ in rows('genus.psv')}, gw={a: [b, c] if c else b for a, b, c in rows('jawiki_genus.psv')}), ensure_ascii=False, indent=0) + '\n', 'utf8')
+(R/'docs/study.json').write_text(json.dumps(dict(mb=MB, rl=RL, st=list(ST), sim=SIM, com=COM, lat=[LAT['属'], LAT['種']], gen={a: b for a, b, _ in rows('genus.psv')}, gw={a: [b, c] if c else b for a, b, c in rows('jawiki_genus.psv')}), ensure_ascii=False, indent=0) + '\n', 'utf8')
 print('ncbi-taxon-db', version('ncbi-taxon-db'), 'groups', len(G), 'species', len(S), 'law', sum('law' in x for x in S), 'jp', sum(x['jp'] for x in S), 'manual', sum('manual' in x for x in S), collections.Counter(x['src'] for x in S))

@@ -120,17 +120,13 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
     if (d.length < 3) return;
     return { q: `次のうち、${x.q}はどれ？`, a: a.id, c: [a, ...d].map(z => opt(z)), f: a.parent, w: (t ? 1.5 : 1) * Math.min(1.4, .5 + x.yes.length * .15), e: x.why, ref: x.ref };
   };
-  // 説明が似すぎている種どうしは、答えが1つに決まらないので並べない
-  const bi = s => new Set([...s].slice(0, -1).map((c, i) => c + s[i + 1])), sameText = (x, y) => { if (!x.note || !y.note) return false; const a = bi(x.note), c = bi(y.note); let n = 0; for (const k of a) if (c.has(k)) n++; return n / Math.min(a.size, c.size) > .5 };
-  const feature = (b, pool) => {
-    if (Math.random() < .3) { const f = fam(b), s = short(f).replace(/科$/, ''); if (!f.note || f.vague || f.nv || f.note.includes(s) || f.note.includes(short(b))) return; const all = [b]; for (const x of mix(rivals(b, '科', 12, () => 1, SP))) if (all.length < 4 && !fam(x).nameless && !all.some(y => y.parent === x.parent)) all.push(x); if (all.length < 4) return;
-      return { q: `次の特徴をもつ科はどれ？「${f.note}」`, a: f.id, c: all.map(x => ({ i: x.parent, r: x.id, t: short(fam(x)), s: '例: ' + short(x) })), f: f.id, w: 1, e: `${short(f)}（${f.sci}）。` } }
-    if (!b.note || b.nv || b.note.length < 15 || b.note.includes(short(b)) || /ない。$/.test(b.note) && b.note.length < 20) return;
-    // 説明は近い仲間にも当てはまることがあるので、同じ属の種は並べない。科の説明と似た内容なら、同じ科の種も並べない
-    const gen = x => k(x, '属'), wide = sameText(b, fam(b)), ok = x => x !== b && gen(x) !== gen(b) && !(wide && x.parent === b.parent);
-    const d = [...take(some(IN.get(b.parent), 60).filter(ok), 2, sw)]; d.push(...rivals(b, '科', 3 - d.length, x => ok(x) ? sw(x) : 0, SP).filter(ok)); if (d.length < 3) return;
-    if (d.some(x => sameText(b, x) || x.parent === b.parent && (!x.note || b.note.length < 20))) return;
-    return { q: `最もよく当てはまるものはどれ？「${b.note}」`, a: b.id, c: [b, ...d].map(x => opt(x)), f: b.parent, w: d.some(x => x.parent === b.parent) ? 1.5 : 1, e: `${short(b)}（${short(fam(b))}）。` };
+  // 特徴の○×。半分は説明のまま、半分は説明の1か所を反対の内容に変えた文（data/marubatsu.psv。全件を読んで選んだもの）を出す。
+  // まちがいの文を作れる種と科だけを使うので、出たこと自体は手がかりにならない
+  const MB = (STUDY || {}).mb || {}, hasMB = t => !!MB[t.id] || !!MB[t.parent];
+  const feature = b => {
+    const f = MB[b.id] && (!MB[b.parent] || Math.random() < .8) ? b : fam(b), m = MB[f.id]; if (!m || !f.note) return;
+    const ok = Math.random() < .5, n = short(f);
+    return { b: b.id, tf: 1, q: `次の${n}の説明は、○か×か？「${ok ? f.note : f.note.replace(m[0], m[1])}」`, a: ok ? 'o' : 'x', c: [{ i: 'o', r: b.id, t: '○ 正しい', s: '' }, { i: 'x', r: b.id, t: '× まちがい', s: '' }], f: b.parent, w: 1, e: ok ? `${n}の正しい説明です。` : `「${m[1]}」がまちがいで、正しくは「${m[0]}」。正しい説明は「${f.note}」` };
   };
   const write = b => fam(b).nameless ? null : ({ b: b.id, q: `${b.ja}は何科？ 科名を書いてください。`, a: b.parent, c: [], in: 1, f: b.parent, w: has(short(b), short(fam(b))) ? .01 : has(short(b), 'ネズミ科') || [...new Set((IX[3].get(b.cls[3]) || []).map(x => x.parent))].some(i => i !== b.parent && has(short(b), short(M.get(i)))) ? 3 : 1, e: `${short(b)}は${both(b)}（${fam(b).sci}）。${b.pf ? '以前の科名でも正解にします。' : ''}` });
 
@@ -230,8 +226,8 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
       const cand = [], lawOf = {}, lawW = {};
       for (let i = 0; i < 60; i++) {
         const ar = pick(Object.keys(by), a => areaW(a, o, cat)); if (!ar) break;
-        const b = cat === '法令' || cat === '分布' || cat === '生息' ? pick((lawOf[ar] ||= by[ar].filter(cat === '法令' ? lawQ : cat === '生息' ? t => t.ar : t => t.rl || t.st)), cat === '法令' ? lawWt(lawW[ar] ||= {}, lawOf[ar]) : sw) : pick(by[ar], sw); if (!b) continue;
-        const x = cat === '生態' ? trait(ids) : cat === '特徴' ? feature(b, pool) : cat === '記述' ? write(b) : cat === '写真' ? photo(b) : cat === '法令' ? listed(b, pool) : cat === '識別' ? tell(ids) : cat === '生息' ? region4(b) : cat === '分布' ? where(b) : cat === '学名' ? sci(b, pool) : cat === '近縁' ? near(b, pool) :
+        const b = cat === '法令' || cat === '分布' || cat === '生息' || cat === '特徴' ? pick((lawOf[ar] ||= by[ar].filter(cat === '法令' ? lawQ : cat === '生息' ? t => t.ar : cat === '特徴' ? hasMB : t => t.rl || t.st)), cat === '法令' ? lawWt(lawW[ar] ||= {}, lawOf[ar]) : sw) : pick(by[ar], sw); if (!b) continue;
+        const x = cat === '生態' ? trait(ids) : cat === '特徴' ? feature(b) : cat === '記述' ? write(b) : cat === '写真' ? photo(b) : cat === '法令' ? listed(b, pool) : cat === '識別' ? tell(ids) : cat === '生息' ? region4(b) : cat === '分布' ? where(b) : cat === '学名' ? sci(b, pool) : cat === '近縁' ? near(b, pool) :
           pick([same, odd, which], f => f === same ? 5 : f === odd ? 3 : cat === '属' ? .8 : cat === '綱' ? 1.2 : 2.5)(cat, b, pool);
         if (x && x.w > 0 && !recent.includes(key(x, cat))) { x.ar = area.get(x.b || x.photo || x.c.find(c => c.i === x.a).r); cand.push(x) }
       }
@@ -239,14 +235,14 @@ g.Quiz = function (T, RN, TR, LAW, STUDY) {
       const best = {}; for (const c of cand) best[c.ar] = Math.max(best[c.ar] || 0, c.w);
       const ar = pick(Object.keys(best), a => areaW(a, o, cat) * Math.min(1, best[a])), x = ar && pick(cand.filter(c => c.ar === ar), c => c.w); if (!x || (x.w < .1 && turn < 11)) continue;
       recent.push(key(x, cat)); if (recent.length > 40) recent.shift();
-      past.push(x.ar); if (past.length > 20) past.shift(); x.k = cat; x.c = mix(x.c); return x;
+      past.push(x.ar); if (past.length > 20) past.shift(); x.k = cat; if (!x.tf) x.c = mix(x.c); return x;
     }
     return null;
   };
   const norm = v => kata(v.toLowerCase()).replace(/\s/g, '').replace(/科$/, '');
   const judge = (q, v) => { const f = M.get(q.a); return [norm(short(f)), norm(f.sci), norm(M.get(q.b)?.pf || f.sci)].includes(norm(v)) };
   // 前に間違えた問題のうち、今は出していない形のもの
-  const old = q => (q.k === '学名' && M.has(q.a) && !named(M.get(q.a))) || q.k === '共通' ? !COM.some(c => c.q === q.q) : q.k === '法令' && (/次のどれに指定/.test(q.q) || !LAW.some((l, i) => asked(i) && q.q.includes(l.name)) || /条件付|国際希少/.test(q.q));
+  const old = q => (q.k === '特徴' && !q.tf) || (q.k === '学名' && M.has(q.a) && !named(M.get(q.a))) || q.k === '共通' ? !COM.some(c => c.q === q.q) : q.k === '法令' && (/次のどれに指定/.test(q.q) || !LAW.some((l, i) => asked(i) && q.q.includes(l.name)) || /条件付|国際希少/.test(q.q));
   return { make, judge, old, tier, giveaway, areas: Object.keys(AREA).filter(a => a !== '植物'), cats: Object.keys(CAT), has, alike, area };
 };
 })(typeof window === 'undefined' ? globalThis : window);

@@ -180,6 +180,7 @@ WHERE a.ja = '鳥綱' AND s.rank = '種';
 | `jawiki.psv` `jawiki_genus.psv` | 日本語版Wikipediaの記事の有無（全件）。`tools/check_wiki.html`、`check_wiki_names.html`、`check_wiki_ranks.html` で調べる |
 | `photo_ids.psv` | 目で見て選んだ写真の番号。候補は `tools/collect_photos.html` で集める |
 | `articles.psv` `wiki.psv` `photos.psv` `inat.psv` | 開く記事、記事や写真がない種、写真の差し替え、iNaturalistの写真 |
+| `marubatsu.psv` | 特徴の○×の、まちがいの言葉。和名\|説明の中の正しい言葉\|反対の言葉。足すときは、変えた文が本当にまちがいになるかを1件ずつ読む（例: イルカは「尻びれがない」も正しい）。説明を直して言葉が合わなくなると `build.py` が止まる |
 | `similar.psv` `traits.psv` `common.psv` `latin.psv` | 識別点、生態の問い、共通問題、学名の直訳 |
 | `note_src.psv` | 説明の出典がWikipediaでないもの |
 
@@ -244,7 +245,8 @@ const q = Z.make({ pool, kind: 'mix', tiers: 1, common: 1, photo: false });
 | 門・綱・目・科・属 | 同じ仲間を選ぶ、仲間外れを選ぶ、「何科？」 |
 | 近縁 | もっとも近いものを選ぶ。共通の祖先の深さで決める |
 | 学名 | 和名から学名、学名から和名 |
-| 生態・識別・特徴 | `traits.psv`、`similar.psv`、説明文から |
+| 生態・識別 | `traits.psv`、`similar.psv` から |
+| 特徴 | 説明文が正しいかを○×で答える。○は説明のまま、×は説明の1か所を反対の内容に変えた文（`marubatsu.psv`、843件）。4択にはしない（ほかの種にも当てはまると迷うため） |
 | 生息・分布 | 北海道・本州・四国・九州、固有種、渡り、レッドリスト |
 | 法令 | 国内希少、特定外来、天然記念物、特別天然記念物だけ |
 | 記述 | 科名を書く。ひらがな、学名、前の科名でも正解 |
@@ -266,7 +268,7 @@ const q = Z.make({ pool, kind: 'mix', tiers: 1, common: 1, photo: false });
 - 注記のある目、`oh` か `on` のある科では、目を問わない。
 - `pf` のある魚は、新旧の科名のどちらかが重なる種を誤答にしない。
 - 別の属名が使われている種では、属を問わない。
-- 説明から選ぶ問題では、同じ属の種と、説明の似た種を並べない。
+- 特徴の○×では、写真を答えの前に出さない（色などの答えが見えるため）。
 - 地域で旅鳥にも冬鳥・夏鳥にもなる鳥（`MIXED`）は、渡りの問題の誤答にしない。
 - 場所だけの指定は、法令問題の正解にも誤答にも使わない。
 
