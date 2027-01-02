@@ -27,7 +27,7 @@
 | [GBIF](https://www.gbif.org/)（各データ提供者） | `data/gbif.psv`（どの種を足すかを、日本の出現記録の件数で選んだ） | 記録ごとに CC0 1.0 か [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)。非営利限定のデータは使っていない | 出典を表示。記録そのもの（場所、日付、写真）は入れていない。2027年1月1日に持ち主が抽出したもので、データ提供者の一覧とダウンロードのDOIは手元にない。受け取ったら書く |
 | 環境省の一覧とレッドリスト | `data/laws.psv`、`data/redlist.psv` | [公共データ利用規約 第1.0版](https://www.env.go.jp/mail.html)。同上 | 環境省の各資料（URLは `docs/laws.json` と `data/redlist.psv`）を加工して作成 |
 | 法令（種の保存法施行令など） | `data/laws.psv` | 法令の条文や告示は著作権の対象にならない | 出典を表示 |
-| [日本産魚類全種目録 ver. 44](https://www.museum.kagoshima-u.ac.jp/staff/motomura/jaf.html)（本村浩之、2026年） | `data/fish44.psv`（1,368種の和名・学名・科・目）、`data/fish.psv`（2020年版） | エクセル版は「利用は自由ですが，できればご一報ください」。引用の形が決まっている | 下の「引用」。収録種の名前だけを使い、分布や備考の欄は入れていない |
+| [日本産魚類全種目録 ver. 44](https://www.museum.kagoshima-u.ac.jp/staff/motomura/jaf.html)（本村浩之、2026年） | `data/fish44.psv`（1,387種の和名・学名・科・目）、`data/fish.psv`（2020年版） | エクセル版は「利用は自由ですが，できればご一報ください」。引用の形が決まっている | 下の「引用」。収録種の名前だけを使い、分布や備考の欄は入れていない |
 | [日本鳥類目録 改訂第8版 掲載鳥類リスト](https://ornithology.jp/checklist.html)（日本鳥学会、2024年10月8日 ver.1） | `data/checklist.psv` の OSJ、`data/genus.psv` の O | ファイルの注意書きに「利用者の責任において二次的に加工して使用することができます」とある | 出典を表示。和名・学名・科だけを使う |
 | [日本産爬虫両生類標準和名リスト 2026年7月2日版](https://herpetology.jp/wamei/index_j.php)（日本爬虫両棲類学会） | `data/checklist.psv` の H | 典拠を示さず自由に使える | 出典を表示 |
 
@@ -38,6 +38,8 @@
 | 資料 | 使っている所 | 条件と扱い |
 |---|---|---|
 | [世界哺乳類標準和名リスト 2021年度版](https://www.mammalogy.jp/list/index.html)（日本哺乳類学会） | `data/mammal_checked.txt`（同じだった508種の名簿） | **リストの再配布と、改変したものの出版は禁止。** 表は入れない。ほかの資料から付けた名前が同じだったという結果だけを持つ |
+| [資源評価対象魚種一覧](https://www.fra.go.jp/shigen/fisheries_resources/stock_assessment_result/enshi_kokushi_betsu.html)（水産研究・教育機構、令和8年7月15日現在） | `data/fra.txt`（載っている種の名前） | 種名だけを使い、別名、海域、系群の表は写していない |
+| [国際漁業資源の現況](https://kokushi.fra.go.jp/)（水産庁、水産研究・教育機構） | 海外の水産資源の学名、`data/notes_wiki.psv` の2種の説明 | 事実だけを自分の言葉で書いた。文章、図、写真は写していない |
 | [日本産クモ類目録](https://www.asahi-net.or.jp/~dp7a-tnkw/japan.pdf)（谷川明男） | `data/more.psv` の一部（82種） | 条件は未確認。名前の確認だけ |
 | [BISMaL](https://www.godac.jamstec.go.jp/bismal/j/)（海洋研究開発機構） | `data/more.psv` の JA（37種） | データの権利は元の提供者にある。名前の確認だけ |
 | 大学、博物館、自治体の目録や論文など | `data/more.psv`（資料の記号は `tools/build.py` の `SRC`、URLは `docs/index.html` の `SRCS`） | 1資料につき数種から数十種。名前の確認だけ |

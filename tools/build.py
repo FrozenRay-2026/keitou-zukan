@@ -72,7 +72,7 @@ def add(ja, sci, src, **kw):
         if old.split()[-1][:5] == use.split()[-1][:5] or FISH[short(ja)][3]: sci = '/'.join(dict.fromkeys([use, *sci.split('/')]))
         else: sci = use
     if ja in JA: return next((x for x in S if x['ja'] == ja), None)
-    if short(ja) in SH and src != 'hand' and not re.search('（(植物|貝|昆虫|藻|鳥)）', ja): return SH[short(ja)]
+    if short(ja) in SH and src != 'hand' and not re.search('（(植物|貝|昆虫|藻|鳥|魚)）', ja): return SH[short(ja)]
     t, n = find(sci); man = 0
     if not t: n = sci.split('/')[0]
     tri = len(re.sub(r' (subsp|var|ssp)\.', '', n).split()) > 2
@@ -206,6 +206,11 @@ SRC = {'OSJ': '日本鳥類目録 改訂第8版 掲載鳥類リスト（日本�
   'NI': '侵入生物データベース（国立環境研究所）',
   'FU': '福岡県レッドデータブック',
   'TU': '筑波大学のカタツムリ図鑑（佐伯ほか、2020年）',
+  'GI': 'GBIFの日本の記録（CC0とCC BY、2027年1月1日に抽出）',
+  'HR': '北海道立総合研究機構の資料',
+  'HK': '噴火湾およびその沖合におけるクロザコエビの産卵と成長（武藤ほか、水産海洋研究、1992年）',
+  'KH2': '国立科学博物館の動物プランクトンのデータベース',
+  'KG': '国際漁業資源の現況（水産庁、水産研究・教育機構）',
   'GB': '博物館の標本データ（GBIF日本ノード）',
   'EH': '愛媛県のクモガタ類の種名一覧（愛媛県の公開資料）',
   'CB': '千葉県の多足類の記録（萩野、千葉県立中央博物館自然誌研究報告、2016年）'}
@@ -471,6 +476,15 @@ for x in out:
     elif w: x.pop('wiki', None)
     if to: x['wt'] = to
 if JW: raise SystemExit('jawiki.psv に、サイトにない名前がある: ' + '、'.join(JW))
+# 水産資源の評価対象（水産研究・教育機構の一覧）
+FR = {l.strip() for l in open(R/'data/fra.txt', encoding='utf8') if l[0] != '#' and l.strip()}; fn = collections.defaultdict(list)
+for x in out:
+    if x['rank'] == '種':
+        for k in {x['ja'], *re.split('[（）]', x['ja'])} - {''}: fn[k].append(x)
+for n in FR:
+    c = [x for x in fn[n] if x['ja'] == n] or [x for x in fn[n] if x['cls'][0] == 'Animalia' and x['cls'][2] != 'Aves']
+    if len(c) != 1: raise SystemExit(f'fra.txt の相手が決まらない: {n} {[x["ja"] for x in c]}')
+    c[0]['fr'] = 1
 # くわしい説明（日本語版Wikipediaの要約）。別ファイルにする
 DS = {}; fj = {x['ja']: x for x in out if x['rank'] == '種'}; fs = collections.defaultdict(list)
 for x in fj.values(): fs[short(x['ja'])].append(x)

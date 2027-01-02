@@ -38,7 +38,7 @@ class T(unittest.TestCase):
         for t in P: self.assertRegex(t['ph'], r'^[ic]\d+$'); self.assertNotIn('np', t)
         self.assertEqual(T['オオタニシ']['cls'][3], 'Viviparida')
         D = json.loads((R/'docs/desc.json').read_text('utf8')); I = {str(t['id']) for t in T.values() if 'na' not in t}
-        self.assertGreaterEqual(len(D), 5205); self.assertFalse(set(D) - I, '記事のない種に要約がある')
+        self.assertGreaterEqual(len(D), 5217); self.assertFalse(set(D) - I, '記事のない種に要約がある')
         for d in D.values(): self.assertFalse([w for v in d.values() for w in ('見分け', '照合', '　') if w in v]); self.assertTrue(all(len(v) < 160 for v in d.values()), d)
         for n in ('スズメ', 'カンタン', 'クロサギ'): self.assertNotIn('na', T[n])
         self.assertEqual(T['クロサギ']['wiki'], 'クロサギ (鳥)'); self.assertIn('na', T['ヘキチョウ']); self.assertFalse([n for n, t in T.items() if 'na' in t and 'wt' in t])
@@ -133,8 +133,12 @@ class T(unittest.TestCase):
     def test_homonyms(self):  # 同じ綴りの別分類群と取り違えていないか
         self.assertIn('脊索動物', line('脊椎動物')); self.assertEqual(line('カワゲラ目')[1], '昆虫綱'); self.assertIn('カワゲラ目', line('カワゲラ科'))
     def test_checklist(self):
-        self.assertEqual(sum('checked' in x for x in D), 7793)
+        self.assertEqual(sum('checked' in x for x in D), 7824)
         self.assertEqual(J['ニホンスッポン']['sci'], 'Pelodiscus japonicus'); self.assertIn('Astur gentilis', J['オオタカ']['alt'])
+    def test_fra(self):  # 水産資源の評価対象は全部あり、クイズに出る。同じ名前の木や鳥と取り違えない
+        F = [x for x in D if x.get('fr')]; self.assertEqual(len(F), 245)
+        for x in F: self.assertFalse(x.get('rare'), x['ja']); self.assertEqual(x['cls'][0], 'Animalia'); self.assertNotEqual(x['cls'][2], 'Aves')
+        self.assertIn('小型のカモ', J['シマアジ（鳥）']['note']); self.assertIn('アジ', J['シマアジ（魚）']['note']); self.assertEqual(J['サワラ']['cls'][0], 'Plantae'); self.assertEqual(J['キハダ']['cls'][0], 'Plantae')
     def test_gbif(self):  # GBIFから足した種は、分類に目があり、記事と写真を確かめるまでクイズに出さない
         G = [l.split('|') for l in (R/'data/gbif.psv').read_text('utf8').splitlines() if l[:1] != '#']; self.assertEqual(len(G), 1378); P = {x['id']: x for x in D}
         for ja, sci, _ in G:
